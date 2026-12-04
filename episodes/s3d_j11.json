@@ -1,0 +1,2144 @@
+{
+ "out_name": "petitbourg_jour11",
+ "day": 11,
+ "date": "2026-12-05",
+ "rev": 1,
+ "flat": true,
+ "lots_extra": [
+  {
+   "key": "d9_-6_0",
+   "fn": "maison_p",
+   "i": -3,
+   "j": -6,
+   "kw": {
+    "wall": [
+     0.7,
+     0.88,
+     0.95
+    ],
+    "roof": [
+     0.5,
+     0.25,
+     0.6
+    ],
+    "feat": "pool",
+    "villa_": true,
+    "label": "LCRT"
+   },
+   "owner": "@l.crt99",
+   "coat": [
+    0.25,
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "key": "d9_-6_1",
+   "fn": "maison_p",
+   "i": -2,
+   "j": -6,
+   "kw": {
+    "wall": [
+     0.95,
+     0.6,
+     0.7
+    ],
+    "roof": [
+     0.9,
+     0.5,
+     0.1
+    ],
+    "feat": "pool",
+    "villa_": true,
+    "label": "ENZO"
+   },
+   "owner": "@enzo.barrios71",
+   "coat": [
+    0.48125,
+    0.58125,
+    0.7437499999999999
+   ]
+  },
+  {
+   "key": "d9_-6_2",
+   "fn": "maison_p",
+   "i": -1,
+   "j": -6,
+   "kw": {
+    "wall": [
+     0.98,
+     0.95,
+     0.8
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ],
+    "feat": "pool",
+    "villa_": true,
+    "label": "ROBIN T"
+   },
+   "owner": "@rbn.tln",
+   "coat": [
+    0.7125,
+    0.2875,
+    0.5625
+   ]
+  },
+  {
+   "key": "d9_-6_3",
+   "fn": "maison_p",
+   "i": 0,
+   "j": -6,
+   "kw": {
+    "wall": [
+     0.75,
+     0.95,
+     0.75
+    ],
+    "roof": [
+     0.7,
+     0.2,
+     0.3
+    ],
+    "feat": "pool",
+    "villa_": true,
+    "label": "ADAM"
+   },
+   "owner": "@adam51693",
+   "coat": [
+    0.31875,
+    0.61875,
+    0.38125
+   ]
+  },
+  {
+   "key": "d9_-6_4",
+   "fn": "maison_p",
+   "i": 1,
+   "j": -6,
+   "kw": {
+    "wall": [
+     0.95,
+     0.8,
+     0.4
+    ],
+    "roof": [
+     0.8,
+     0.25,
+     0.2
+    ],
+    "feat": "pool",
+    "villa_": true,
+    "label": "ANIS"
+   },
+   "owner": "@anis.aimeur",
+   "coat": [
+    0.55,
+    0.325,
+    0.825
+   ]
+  },
+  {
+   "key": "d9_-6_5",
+   "fn": "maison_p",
+   "i": 2,
+   "j": -6,
+   "kw": {
+    "wall": [
+     0.95,
+     0.6,
+     0.7
+    ],
+    "roof": [
+     0.9,
+     0.5,
+     0.1
+    ],
+    "feat": "pool",
+    "villa_": true,
+    "label": "MELVINE"
+   },
+   "owner": "@melvine799",
+   "coat": [
+    0.78125,
+    0.65625,
+    0.64375
+   ]
+  },
+  {
+   "key": "d9_-6_6",
+   "fn": "maison_p",
+   "i": 3,
+   "j": -6,
+   "kw": {
+    "wall": [
+     0.98,
+     0.95,
+     0.8
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ],
+    "feat": "pool",
+    "villa_": true,
+    "label": "MARLON"
+   },
+   "owner": "@marlon.sanchez019",
+   "coat": [
+    0.3875,
+    0.3625,
+    0.4625
+   ]
+  },
+  {
+   "key": "d9_-7_0",
+   "fn": "maison_p",
+   "i": -3,
+   "j": -7,
+   "kw": {
+    "wall": [
+     0.95,
+     0.8,
+     0.4
+    ],
+    "roof": [
+     0.8,
+     0.25,
+     0.2
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "THÉO"
+   },
+   "owner": "@th3o_792",
+   "coat": [
+    0.25,
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "key": "d9_-7_1",
+   "fn": "maison_p",
+   "i": -2,
+   "j": -7,
+   "kw": {
+    "wall": [
+     0.85,
+     0.7,
+     0.95
+    ],
+    "roof": [
+     0.3,
+     0.35,
+     0.8
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "JAMAL"
+   },
+   "owner": "@jamal93k0",
+   "coat": [
+    0.48125,
+    0.58125,
+    0.7437499999999999
+   ]
+  },
+  {
+   "key": "d9_-7_2",
+   "fn": "maison_p",
+   "i": -1,
+   "j": -7,
+   "kw": {
+    "wall": [
+     0.98,
+     0.95,
+     0.8
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "LOUTRE"
+   },
+   "owner": "@_loutre3",
+   "coat": [
+    0.7125,
+    0.2875,
+    0.5625
+   ]
+  },
+  {
+   "key": "d9_-7_3",
+   "fn": "maison_p",
+   "i": 0,
+   "j": -7,
+   "kw": {
+    "wall": [
+     0.75,
+     0.95,
+     0.75
+    ],
+    "roof": [
+     0.7,
+     0.2,
+     0.3
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "USSER"
+   },
+   "owner": "@usssser.000000",
+   "coat": [
+    0.31875,
+    0.61875,
+    0.38125
+   ]
+  },
+  {
+   "key": "d9_-7_4",
+   "fn": "maison_p",
+   "i": 1,
+   "j": -7,
+   "kw": {
+    "wall": [
+     0.95,
+     0.6,
+     0.7
+    ],
+    "roof": [
+     0.9,
+     0.5,
+     0.1
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "GHOST"
+   },
+   "owner": "@ghostledur94",
+   "coat": [
+    0.55,
+    0.325,
+    0.825
+   ]
+  },
+  {
+   "key": "d9_-7_5",
+   "fn": "maison_p",
+   "i": 2,
+   "j": -7,
+   "kw": {
+    "wall": [
+     0.7,
+     0.88,
+     0.95
+    ],
+    "roof": [
+     0.5,
+     0.25,
+     0.6
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "RAY"
+   },
+   "owner": "@ray__584",
+   "coat": [
+    0.78125,
+    0.65625,
+    0.64375
+   ]
+  },
+  {
+   "key": "d9_-7_6",
+   "fn": "maison_p",
+   "i": 3,
+   "j": -7,
+   "kw": {
+    "wall": [
+     0.95,
+     0.8,
+     0.4
+    ],
+    "roof": [
+     0.8,
+     0.25,
+     0.2
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "MATHÉO"
+   },
+   "owner": "@matheo01_02",
+   "coat": [
+    0.3875,
+    0.3625,
+    0.4625
+   ]
+  },
+  {
+   "key": "d9_-8_0",
+   "fn": "maison_p",
+   "i": -3,
+   "j": -8,
+   "kw": {
+    "wall": [
+     0.98,
+     0.95,
+     0.8
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "ECKOW"
+   },
+   "owner": "@eckow_39",
+   "coat": [
+    0.25,
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "key": "d9_-8_1",
+   "fn": "maison_p",
+   "i": -2,
+   "j": -8,
+   "kw": {
+    "wall": [
+     0.98,
+     0.95,
+     0.8
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "ELIOTT"
+   },
+   "owner": "@eliott_51300",
+   "coat": [
+    0.48125,
+    0.58125,
+    0.7437499999999999
+   ]
+  },
+  {
+   "key": "d9_-8_2",
+   "fn": "maison_p",
+   "i": -1,
+   "j": -8,
+   "kw": {
+    "wall": [
+     0.75,
+     0.95,
+     0.75
+    ],
+    "roof": [
+     0.7,
+     0.2,
+     0.3
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "YLAN"
+   },
+   "owner": "@ylan.75",
+   "coat": [
+    0.7125,
+    0.2875,
+    0.5625
+   ]
+  },
+  {
+   "key": "d9_-8_3",
+   "fn": "maison_p",
+   "i": 0,
+   "j": -8,
+   "kw": {
+    "wall": [
+     0.7,
+     0.88,
+     0.95
+    ],
+    "roof": [
+     0.5,
+     0.25,
+     0.6
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "LINA"
+   },
+   "owner": "@linaeden8",
+   "coat": [
+    0.31875,
+    0.61875,
+    0.38125
+   ]
+  },
+  {
+   "key": "d9_-8_4",
+   "fn": "maison_p",
+   "i": 1,
+   "j": -8,
+   "kw": {
+    "wall": [
+     0.98,
+     0.95,
+     0.8
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "YONKO"
+   },
+   "owner": "@yonko_75",
+   "coat": [
+    0.55,
+    0.325,
+    0.825
+   ]
+  },
+  {
+   "key": "d9_-8_5",
+   "fn": "maison_p",
+   "i": 2,
+   "j": -8,
+   "kw": {
+    "wall": [
+     0.98,
+     0.95,
+     0.8
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "ROBIN"
+   },
+   "owner": "@robinfichaux",
+   "coat": [
+    0.78125,
+    0.65625,
+    0.64375
+   ]
+  },
+  {
+   "key": "d9_-8_6",
+   "fn": "maison_p",
+   "i": 3,
+   "j": -8,
+   "kw": {
+    "wall": [
+     0.85,
+     0.7,
+     0.95
+    ],
+    "roof": [
+     0.3,
+     0.35,
+     0.8
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "MAYRON"
+   },
+   "owner": "@mgpap2",
+   "coat": [
+    0.3875,
+    0.3625,
+    0.4625
+   ]
+  },
+  {
+   "key": "d9_-9_0",
+   "fn": "maison_p",
+   "i": -3,
+   "j": -9,
+   "kw": {
+    "wall": [
+     1,
+     0.78,
+     0.55
+    ],
+    "roof": [
+     0.4,
+     0.3,
+     0.25
+    ],
+    "feat": "pool",
+    "villa_": false,
+    "label": "NOÉ"
+   },
+   "owner": "@nono14mn",
+   "coat": [
+    0.25,
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "key": "d9_-9_1",
+   "fn": "maison_p",
+   "i": -2,
+   "j": -9,
+   "kw": {
+    "wall": [
+     0.75,
+     0.95,
+     0.75
+    ],
+    "roof": [
+     0.7,
+     0.2,
+     0.3
+    ],
+    "feat": "techno",
+    "villa_": false,
+    "label": "ANDRIA"
+   },
+   "owner": "@andriaasaura",
+   "coat": [
+    0.48125,
+    0.58125,
+    0.7437499999999999
+   ]
+  },
+  {
+   "key": "d9_-9_2",
+   "fn": "maison_p",
+   "i": -1,
+   "j": -9,
+   "kw": {
+    "wall": [
+     0.75,
+     0.95,
+     0.75
+    ],
+    "roof": [
+     0.7,
+     0.2,
+     0.3
+    ],
+    "feat": "dog",
+    "villa_": false,
+    "label": "LOLA"
+   },
+   "owner": "@lola.humbert0",
+   "coat": [
+    0.7125,
+    0.2875,
+    0.5625
+   ]
+  },
+  {
+   "key": "d9_-9_3",
+   "fn": "maison_p",
+   "i": 0,
+   "j": -9,
+   "kw": {
+    "wall": [
+     0.75,
+     0.95,
+     0.75
+    ],
+    "roof": [
+     0.7,
+     0.2,
+     0.3
+    ],
+    "feat": "cloud",
+    "villa_": false,
+    "label": "ALICIA"
+   },
+   "owner": "@alicia.gnst",
+   "coat": [
+    0.31875,
+    0.61875,
+    0.38125
+   ]
+  },
+  {
+   "key": "d9_-9_4",
+   "fn": "maison_p",
+   "i": 1,
+   "j": -9,
+   "kw": {
+    "wall": [
+     0.95,
+     0.6,
+     0.7
+    ],
+    "roof": [
+     0.9,
+     0.5,
+     0.1
+    ],
+    "feat": "kitty",
+    "villa_": false,
+    "label": "JUJU"
+   },
+   "owner": "@juju851903",
+   "coat": [
+    0.55,
+    0.325,
+    0.825
+   ]
+  },
+  {
+   "key": "d9_-9_5",
+   "fn": "maison_p",
+   "i": 2,
+   "j": -9,
+   "kw": {
+    "wall": [
+     0.7,
+     0.88,
+     0.95
+    ],
+    "roof": [
+     0.5,
+     0.25,
+     0.6
+    ],
+    "feat": "bear",
+    "villa_": false,
+    "label": "FANNY"
+   },
+   "owner": "@fanny8694",
+   "coat": [
+    0.78125,
+    0.65625,
+    0.64375
+   ]
+  },
+  {
+   "key": "d9_-9_6",
+   "fn": "maison_p",
+   "i": 3,
+   "j": -9,
+   "kw": {
+    "wall": [
+     0.95,
+     0.6,
+     0.7
+    ],
+    "roof": [
+     0.9,
+     0.5,
+     0.1
+    ],
+    "feat": "trex",
+    "villa_": false,
+    "label": "H K"
+   },
+   "owner": "@hk_le_goat78",
+   "coat": [
+    0.3875,
+    0.3625,
+    0.4625
+   ]
+  },
+  {
+   "key": "d10_-10_0",
+   "fn": "maison_p",
+   "i": -3,
+   "j": -10,
+   "kw": {
+    "wall": [
+     0.95,
+     0.8,
+     0.4
+    ],
+    "roof": [
+     0.8,
+     0.25,
+     0.2
+    ],
+    "feat": "car",
+    "villa_": false,
+    "label": "FAN CLUB"
+   },
+   "owner": "@la_fan_de_mj",
+   "coat": [
+    0.25,
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "key": "d10_-10_1",
+   "fn": "maison_p",
+   "i": -2,
+   "j": -10,
+   "kw": {
+    "wall": [
+     1,
+     0.7,
+     0.85
+    ],
+    "roof": [
+     1,
+     0.35,
+     0.6
+    ],
+    "feat": "pool",
+    "villa_": false,
+    "label": "MAISON ROSE"
+   },
+   "owner": "@intrvbll_mcn06k",
+   "coat": [
+    0.48125,
+    0.58125,
+    0.7437499999999999
+   ]
+  },
+  {
+   "key": "d10_-10_2",
+   "fn": "maison_p",
+   "i": -1,
+   "j": -10,
+   "kw": {
+    "wall": [
+     0.85,
+     0.7,
+     0.95
+    ],
+    "roof": [
+     0.3,
+     0.35,
+     0.8
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "SELIM"
+   },
+   "owner": "@selim.star.du.29",
+   "coat": [
+    0.7125,
+    0.2875,
+    0.5625
+   ]
+  },
+  {
+   "key": "d10_-10_3",
+   "fn": "maison_p",
+   "i": 0,
+   "j": -10,
+   "kw": {
+    "wall": [
+     0.95,
+     0.8,
+     0.4
+    ],
+    "roof": [
+     0.8,
+     0.25,
+     0.2
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "DANIELA"
+   },
+   "owner": "@incognitalvs95",
+   "coat": [
+    0.31875,
+    0.61875,
+    0.38125
+   ]
+  },
+  {
+   "key": "d10_-10_4",
+   "fn": "maison_p",
+   "i": 1,
+   "j": -10,
+   "kw": {
+    "wall": [
+     1,
+     0.78,
+     0.55
+    ],
+    "roof": [
+     0.4,
+     0.3,
+     0.25
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "LOLMAN"
+   },
+   "owner": "@lolman7224",
+   "coat": [
+    0.55,
+    0.325,
+    0.825
+   ]
+  },
+  {
+   "key": "d10_-10_5",
+   "fn": "maison_p",
+   "i": 2,
+   "j": -10,
+   "kw": {
+    "wall": [
+     0.75,
+     0.95,
+     0.75
+    ],
+    "roof": [
+     0.7,
+     0.2,
+     0.3
+    ],
+    "feat": "garage",
+    "villa_": false,
+    "label": "MAX"
+   },
+   "owner": "@maxzhomme",
+   "coat": [
+    0.78125,
+    0.65625,
+    0.64375
+   ]
+  },
+  {
+   "key": "d10_-10_6",
+   "fn": "maison_p",
+   "i": 3,
+   "j": -10,
+   "kw": {
+    "wall": [
+     1,
+     0.78,
+     0.55
+    ],
+    "roof": [
+     0.4,
+     0.3,
+     0.25
+    ],
+    "feat": "",
+    "villa_": false,
+    "label": "GLOBEX"
+   },
+   "owner": "@globexzkillyou",
+   "coat": [
+    0.3875,
+    0.3625,
+    0.4625
+   ]
+  },
+  {
+   "key": "d10_-11_0",
+   "fn": "commerce",
+   "i": -3,
+   "j": -11,
+   "kw": {
+    "kind": "resto",
+    "label": "RESTAURANT",
+    "wall": [
+     0.95,
+     0.8,
+     0.4
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ]
+   },
+   "owner": "@corentin2727",
+   "coat": [
+    0.25,
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "key": "d10_-11_1",
+   "fn": "commerce",
+   "i": -2,
+   "j": -11,
+   "kw": {
+    "kind": "resto",
+    "label": "CHEZ LES CAZO",
+    "wall": [
+     0.75,
+     0.95,
+     0.75
+    ],
+    "roof": [
+     0.5,
+     0.25,
+     0.6
+    ]
+   },
+   "owner": "@etan_115",
+   "coat": [
+    0.48125,
+    0.58125,
+    0.7437499999999999
+   ]
+  },
+  {
+   "key": "d10_-11_2",
+   "fn": "commerce",
+   "i": -1,
+   "j": -11,
+   "kw": {
+    "kind": "shop",
+    "label": "EPICERIE",
+    "wall": [
+     0.7,
+     0.88,
+     0.95
+    ],
+    "roof": [
+     0.4,
+     0.3,
+     0.25
+    ]
+   },
+   "owner": "@yani..21",
+   "coat": [
+    0.7125,
+    0.2875,
+    0.5625
+   ]
+  },
+  {
+   "key": "d10_-11_3",
+   "fn": "commerce",
+   "i": 0,
+   "j": -11,
+   "kw": {
+    "kind": "shop",
+    "label": "EPICERIE NOE",
+    "wall": [
+     0.75,
+     0.95,
+     0.75
+    ],
+    "roof": [
+     0.5,
+     0.25,
+     0.6
+    ]
+   },
+   "owner": "@noe.titom",
+   "coat": [
+    0.31875,
+    0.61875,
+    0.38125
+   ]
+  },
+  {
+   "key": "d10_-11_4",
+   "fn": "commerce",
+   "i": 1,
+   "j": -11,
+   "kw": {
+    "kind": "boite",
+    "label": "BOITE DE NUIT",
+    "wall": [
+     0.75,
+     0.95,
+     0.75
+    ],
+    "roof": [
+     0.5,
+     0.25,
+     0.6
+    ]
+   },
+   "owner": "@lt_31k",
+   "coat": [
+    0.55,
+    0.325,
+    0.825
+   ]
+  },
+  {
+   "key": "d10_-11_5",
+   "fn": "commerce",
+   "i": 2,
+   "j": -11,
+   "kw": {
+    "kind": "defile",
+    "label": "DEFILE DE MODE",
+    "wall": [
+     0.98,
+     0.95,
+     0.8
+    ],
+    "roof": [
+     0.9,
+     0.5,
+     0.1
+    ]
+   },
+   "owner": "@soline5868",
+   "coat": [
+    0.78125,
+    0.65625,
+    0.64375
+   ]
+  },
+  {
+   "key": "d10_-11_6",
+   "fn": "commerce",
+   "i": 3,
+   "j": -11,
+   "kw": {
+    "kind": "hotel",
+    "label": "HOTEL DE NAVET",
+    "wall": [
+     1,
+     0.78,
+     0.55
+    ],
+    "roof": [
+     0.8,
+     0.25,
+     0.2
+    ]
+   },
+   "owner": "@_navet_8",
+   "coat": [
+    0.3875,
+    0.3625,
+    0.4625
+   ]
+  },
+  {
+   "key": "d10_-12_0",
+   "fn": "commerce",
+   "i": -3,
+   "j": -12,
+   "kw": {
+    "kind": "bib",
+    "label": "BIBLIOTHEQUE",
+    "wall": [
+     0.95,
+     0.8,
+     0.4
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ]
+   },
+   "owner": "@aze7482",
+   "coat": [
+    0.25,
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "key": "d10_-12_1",
+   "fn": "commerce",
+   "i": -2,
+   "j": -12,
+   "kw": {
+    "kind": "theatre",
+    "label": "THEATRE",
+    "wall": [
+     0.85,
+     0.7,
+     0.95
+    ],
+    "roof": [
+     0.7,
+     0.2,
+     0.3
+    ]
+   },
+   "owner": "@3ldrisius",
+   "coat": [
+    0.48125,
+    0.58125,
+    0.7437499999999999
+   ]
+  },
+  {
+   "key": "d10_-12_2",
+   "fn": "commerce",
+   "i": -1,
+   "j": -12,
+   "kw": {
+    "kind": "equestre",
+    "label": "CENTRE EQUESTRE",
+    "wall": [
+     0.95,
+     0.6,
+     0.7
+    ],
+    "roof": [
+     0.3,
+     0.35,
+     0.8
+    ]
+   },
+   "owner": "@lola.laplusdepenssiere",
+   "coat": [
+    0.7125,
+    0.2875,
+    0.5625
+   ]
+  },
+  {
+   "key": "d10_-12_3",
+   "fn": "commerce",
+   "i": 0,
+   "j": -12,
+   "kw": {
+    "kind": "usine",
+    "label": "USINE",
+    "wall": [
+     1,
+     0.78,
+     0.55
+    ],
+    "roof": [
+     0.8,
+     0.25,
+     0.2
+    ]
+   },
+   "owner": "@valentin.begu41",
+   "coat": [
+    0.31875,
+    0.61875,
+    0.38125
+   ]
+  },
+  {
+   "key": "d10_-12_4",
+   "fn": "commerce",
+   "i": 1,
+   "j": -12,
+   "kw": {
+    "kind": "refuge",
+    "label": "REFUGE ANIMAUX",
+    "wall": [
+     0.85,
+     0.7,
+     0.95
+    ],
+    "roof": [
+     0.7,
+     0.2,
+     0.3
+    ]
+   },
+   "owner": "@malo..02234",
+   "coat": [
+    0.55,
+    0.325,
+    0.825
+   ]
+  },
+  {
+   "key": "d10_-12_5",
+   "fn": "commerce",
+   "i": 2,
+   "j": -12,
+   "kw": {
+    "kind": "concess",
+    "label": "CONCESSIONNAIRE",
+    "wall": [
+     0.95,
+     0.6,
+     0.7
+    ],
+    "roof": [
+     0.3,
+     0.35,
+     0.8
+    ]
+   },
+   "owner": "@sadow3430",
+   "coat": [
+    0.78125,
+    0.65625,
+    0.64375
+   ]
+  },
+  {
+   "key": "d10_-12_6",
+   "fn": "commerce",
+   "i": 3,
+   "j": -12,
+   "kw": {
+    "kind": "shop",
+    "label": "PECHE",
+    "wall": [
+     0.95,
+     0.6,
+     0.7
+    ],
+    "roof": [
+     0.3,
+     0.35,
+     0.8
+    ]
+   },
+   "owner": "@thefisher_14",
+   "coat": [
+    0.3875,
+    0.3625,
+    0.4625
+   ]
+  },
+  {
+   "key": "d10_-13_0",
+   "fn": "commerce",
+   "i": -3,
+   "j": -13,
+   "kw": {
+    "kind": "fleurs",
+    "label": "FLEURISTE",
+    "wall": [
+     0.98,
+     0.95,
+     0.8
+    ],
+    "roof": [
+     0.9,
+     0.5,
+     0.1
+    ]
+   },
+   "owner": "@jonathancouty418",
+   "coat": [
+    0.25,
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "key": "d10_-13_1",
+   "fn": "commerce",
+   "i": -2,
+   "j": -13,
+   "kw": {
+    "kind": "moto",
+    "label": "MOTOS",
+    "wall": [
+     0.98,
+     0.95,
+     0.8
+    ],
+    "roof": [
+     0.9,
+     0.5,
+     0.1
+    ]
+   },
+   "owner": "@nathanminier5",
+   "coat": [
+    0.48125,
+    0.58125,
+    0.7437499999999999
+   ]
+  },
+  {
+   "key": "d10_-13_2",
+   "fn": "commerce",
+   "i": -1,
+   "j": -13,
+   "kw": {
+    "kind": "fusee",
+    "label": "FUSEE",
+    "wall": [
+     0.95,
+     0.8,
+     0.4
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ]
+   },
+   "owner": "@vixo4824",
+   "coat": [
+    0.7125,
+    0.2875,
+    0.5625
+   ]
+  },
+  {
+   "key": "d10_-13_3",
+   "fn": "commerce",
+   "i": 0,
+   "j": -13,
+   "kw": {
+    "kind": "banque",
+    "label": "BANQUE",
+    "wall": [
+     0.95,
+     0.8,
+     0.4
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ]
+   },
+   "owner": "@at_30k4",
+   "coat": [
+    0.31875,
+    0.61875,
+    0.38125
+   ]
+  },
+  {
+   "key": "d10_-13_4",
+   "fn": "commerce",
+   "i": 1,
+   "j": -13,
+   "kw": {
+    "kind": "roue",
+    "label": "PARC D'ATTRACTIONS",
+    "wall": [
+     0.95,
+     0.8,
+     0.4
+    ],
+    "roof": [
+     0.2,
+     0.5,
+     0.4
+    ]
+   },
+   "owner": "@ayso_345",
+   "coat": [
+    0.55,
+    0.325,
+    0.825
+   ]
+  },
+  {
+   "key": "d10_-13_5",
+   "fn": "commerce",
+   "i": 2,
+   "j": -13,
+   "kw": {
+    "kind": "burger",
+    "label": "BURGER",
+    "wall": [
+     0.95,
+     0.6,
+     0.7
+    ],
+    "roof": [
+     0.3,
+     0.35,
+     0.8
+    ]
+   },
+   "owner": "@manon.spellig",
+   "coat": [
+    0.78125,
+    0.65625,
+    0.64375
+   ]
+  },
+  {
+   "key": "d10_-13_6",
+   "fn": "commerce",
+   "i": 3,
+   "j": -13,
+   "kw": {
+    "kind": "poulet",
+    "label": "POULET FRIT",
+    "wall": [
+     1,
+     0.78,
+     0.55
+    ],
+    "roof": [
+     0.8,
+     0.25,
+     0.2
+    ]
+   },
+   "owner": "@jasminekitty60",
+   "coat": [
+    0.3875,
+    0.3625,
+    0.4625
+   ]
+  },
+  {
+   "key": "d11_-14_0",
+   "fn": "commerce",
+   "i": -1,
+   "j": -14,
+   "kw": {
+    "kind": "resto",
+    "label": "BAR A RACLETTE",
+    "wall": [
+     1,
+     0.85,
+     0.45
+    ],
+    "roof": [
+     0.75,
+     0.3,
+     0.15
+    ]
+   },
+   "owner": "@lauraaaa_641",
+   "coat": [
+    0.95,
+    0.55,
+    0.2
+   ]
+  },
+  {
+   "key": "d11_-14_1",
+   "fn": "commerce",
+   "i": 0,
+   "j": -14,
+   "kw": {
+    "kind": "theatre",
+    "label": "SALLE DE CONCERT",
+    "wall": [
+     0.55,
+     0.35,
+     0.8
+    ],
+    "roof": [
+     0.2,
+     0.15,
+     0.3
+    ]
+   },
+   "owner": "@marius_en_vrai",
+   "coat": [
+    0.3,
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "key": "d11_-14_2",
+   "fn": "maison_p",
+   "i": 1,
+   "j": -14,
+   "kw": {
+    "wall": [
+     0.98,
+     0.98,
+     0.95
+    ],
+    "roof": [
+     0.25,
+     0.3,
+     0.45
+    ],
+    "feat": "car",
+    "villa_": true,
+    "label": "VILLA 927"
+   },
+   "owner": "@user_927.7",
+   "coat": [
+    0.2,
+    0.6,
+    0.6
+   ]
+  }
+ ],
+ "people": [
+  {
+   "tag": "@dogigta6",
+   "coat": [
+    0.9,
+    0.1,
+    0.1
+   ],
+   "lot": "f1"
+  },
+  {
+   "tag": "@in_aya38k",
+   "coat": [
+    0.8,
+    0.2,
+    0.3
+   ],
+   "lot": "cine"
+  },
+  {
+   "tag": "@technodger",
+   "coat": [
+    0.95,
+    0.5,
+    0.1
+   ],
+   "lot": "garage"
+  },
+  {
+   "tag": "@f1veeee5 + Donut",
+   "coat": [
+    0.2,
+    0.7,
+    0.4
+   ],
+   "lot": "vet"
+  },
+  {
+   "tag": "@colettedelplanque5",
+   "coat": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "lot": "infirm"
+  }
+ ],
+ "highlight": [
+  "jour",
+  "onze",
+  "réveille",
+  "Riox",
+  "Zazy",
+  "circuit",
+  "raclette",
+  "concert",
+  "loi",
+  "bio"
+ ],
+ "description": "Jour 11 🏡 Petitbourg se réveille ! Le maire construit les demandes qui attendaient depuis le début. Le commentaire avec le plus de likes devient la loi de demain 📜 #petitbourg #jour11 #village #dessinanime #pourtoi",
+ "pinned_comment": "📜 Le commentaire avec le plus de likes sera construit DEMAIN. Que veux-tu dans Petitbourg ?",
+ "scenes": [
+  {
+   "lines": [
+    "Jour onze ! Petitbourg se réveille, et le maire a lu tous vos commentaires. Aujourd'hui, on construit les demandes qui attendaient depuis le début !"
+   ],
+   "shots": [
+    {
+     "c0": [
+      0,
+      10,
+      0
+     ],
+     "c1": [
+      0,
+      10,
+      0
+     ],
+     "d0": 240,
+     "d1": 120,
+     "a0": -28,
+     "a1": 22,
+     "e0": 34,
+     "e1": 20,
+     "w": 1
+    }
+   ],
+   "show": [
+    "mayor"
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "JOUR 11",
+     "color": "red",
+     "y": 110,
+     "size": 72
+    },
+    {
+     "type": "label",
+     "text": "PETITBOURG SE REVEILLE",
+     "color": "orange",
+     "y": 250,
+     "size": 54
+    },
+    {
+     "type": "label",
+     "text": "VOS DEMANDES OUBLIEES",
+     "color": "green",
+     "y": 370,
+     "size": 44
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Riox, ta maison du singe est enfin là, avec une piscine géante ouverte à tout le village : deux euros l'entrée, et l'argent va à la mairie !"
+   ],
+   "shots": [
+    {
+     "lot": "singe",
+     "d0": 90,
+     "d1": 64,
+     "a0": -22,
+     "a1": 10,
+     "e0": 26,
+     "e1": 16,
+     "dy": -12,
+     "cz": 2.5,
+     "w": 1
+    },
+    {
+     "lot": "singe",
+     "d0": 60,
+     "d1": 78,
+     "a0": 18,
+     "a1": -12,
+     "e0": 14,
+     "e1": 20,
+     "dy": -14,
+     "cz": 2.5,
+     "w": 1
+    }
+   ],
+   "new": [
+    "singe"
+   ],
+   "show": [
+    "o_singe"
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "JOUR 11",
+     "color": "red",
+     "y": 110,
+     "size": 72
+    },
+    {
+     "type": "label",
+     "text": "MAISON DU SINGE",
+     "color": "orange",
+     "y": 250,
+     "size": 54
+    },
+    {
+     "type": "label",
+     "text": "PISCINE POUR TOUS",
+     "color": "green",
+     "y": 370,
+     "size": 44
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Zazy la demande depuis le jour deux : voici l'ultra villa, avec ses deux supervoitures. Et les cinq cent mille euros promis ? La mairie attend ton virement !"
+   ],
+   "shots": [
+    {
+     "lot": "zazy",
+     "d0": 80,
+     "d1": 56,
+     "a0": -20,
+     "a1": 10,
+     "e0": 24,
+     "e1": 14,
+     "dy": -12,
+     "cz": 2.5,
+     "w": 1
+    },
+    {
+     "lot": "zazy",
+     "d0": 52,
+     "d1": 70,
+     "a0": 16,
+     "a1": -12,
+     "e0": 12,
+     "e1": 18,
+     "dy": -14,
+     "cz": 2.5,
+     "w": 1
+    }
+   ],
+   "new": [
+    "zazy"
+   ],
+   "show": [
+    "o_zazy"
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "JOUR 11",
+     "color": "red",
+     "y": 110,
+     "size": 72
+    },
+    {
+     "type": "label",
+     "text": "ULTRA VILLA",
+     "color": "orange",
+     "y": 250,
+     "size": 54
+    },
+    {
+     "type": "label",
+     "text": "DE ZAZY",
+     "color": "green",
+     "y": 370,
+     "size": 44
+    }
+   ]
+  },
+  {
+   "lines": [
+    "La maison du chien de b95j, juste à côté de la maison des chats, comme demandé !"
+   ],
+   "shots": [
+    {
+     "lot": "chien",
+     "d0": 64,
+     "d1": 48,
+     "a0": -20,
+     "a1": 8,
+     "e0": 22,
+     "e1": 16,
+     "dy": -10,
+     "cz": 3,
+     "w": 1
+    },
+    {
+     "lot": "chats",
+     "d0": 64,
+     "d1": 50,
+     "a0": 14,
+     "a1": -10,
+     "e0": 20,
+     "e1": 14,
+     "dy": -10,
+     "cz": 3,
+     "w": 1
+    }
+   ],
+   "new": [
+    "chien"
+   ],
+   "show": [
+    "o_chien"
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "JOUR 11",
+     "color": "red",
+     "y": 110,
+     "size": 72
+    },
+    {
+     "type": "label",
+     "text": "MAISON DU CHIEN",
+     "color": "orange",
+     "y": 250,
+     "size": 54
+    },
+    {
+     "type": "label",
+     "text": "A COTE DES CHATS",
+     "color": "green",
+     "y": 370,
+     "size": 44
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Et le circuit de F1 ouvre ses portes : Dogigta devient le premier pilote de Petitbourg !"
+   ],
+   "shots": [
+    {
+     "lot": "f1",
+     "d0": 130,
+     "d1": 95,
+     "a0": -24,
+     "a1": 12,
+     "e0": 34,
+     "e1": 22,
+     "dy": -16,
+     "cz": 2,
+     "w": 1
+    },
+    {
+     "lot": "f1",
+     "d0": 80,
+     "d1": 100,
+     "a0": 20,
+     "a1": -14,
+     "e0": 18,
+     "e1": 26,
+     "dy": -16,
+     "cz": 2,
+     "w": 1
+    }
+   ],
+   "new": [
+    "f1"
+   ],
+   "show": [
+    "o_f1",
+    "p0"
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "JOUR 11",
+     "color": "red",
+     "y": 110,
+     "size": 72
+    },
+    {
+     "type": "label",
+     "text": "CIRCUIT DE F1",
+     "color": "orange",
+     "y": 250,
+     "size": 54
+    },
+    {
+     "type": "label",
+     "text": "PREMIER PILOTE",
+     "color": "green",
+     "y": 370,
+     "size": 44
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Nouveaux lieux : le bar à raclette de Laura, la salle de concert de Marius, et la villa avec voiture de User 927 !"
+   ],
+   "shots": [
+    {
+     "lot": "d11_-14_0",
+     "d0": 58,
+     "d1": 46,
+     "a0": -20,
+     "a1": 8,
+     "e0": 22,
+     "e1": 16,
+     "dy": -10,
+     "cz": 3,
+     "w": 1
+    },
+    {
+     "lot": "d11_-14_1",
+     "d0": 58,
+     "d1": 46,
+     "a0": 10,
+     "a1": -16,
+     "e0": 22,
+     "e1": 16,
+     "dy": -10,
+     "cz": 3,
+     "w": 1
+    },
+    {
+     "lot": "d11_-14_2",
+     "d0": 58,
+     "d1": 46,
+     "a0": -20,
+     "a1": 8,
+     "e0": 22,
+     "e1": 16,
+     "dy": -10,
+     "cz": 3,
+     "w": 1
+    }
+   ],
+   "new": [
+    "d11_-14_0",
+    "d11_-14_1",
+    "d11_-14_2"
+   ],
+   "show": [
+    "o_d11_-14_0",
+    "o_d11_-14_1",
+    "o_d11_-14_2"
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "JOUR 11",
+     "color": "red",
+     "y": 110,
+     "size": 72
+    },
+    {
+     "type": "label",
+     "text": "NOUVEAUX LIEUX",
+     "color": "orange",
+     "y": 250,
+     "size": 54
+    },
+    {
+     "type": "label",
+     "text": "RACLETTE ET CONCERT",
+     "color": "green",
+     "y": 370,
+     "size": 44
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Et de nouveaux métiers : Inaya travaille au cinéma, Technodger devient garagiste, Donut est soigné à la clinique vétérinaire, et Colette devient auxiliaire de vie !"
+   ],
+   "shots": [
+    {
+     "lot": "cine",
+     "d0": 64,
+     "d1": 48,
+     "a0": -18,
+     "a1": 8,
+     "e0": 16,
+     "e1": 10,
+     "dy": -14,
+     "cz": 2.5,
+     "w": 1
+    },
+    {
+     "lot": "garage",
+     "d0": 64,
+     "d1": 48,
+     "a0": -18,
+     "a1": 8,
+     "e0": 16,
+     "e1": 10,
+     "dy": -14,
+     "cz": 2.5,
+     "w": 1
+    },
+    {
+     "lot": "vet",
+     "d0": 64,
+     "d1": 48,
+     "a0": -18,
+     "a1": 8,
+     "e0": 16,
+     "e1": 10,
+     "dy": -14,
+     "cz": 2.5,
+     "w": 1
+    },
+    {
+     "lot": "infirm",
+     "d0": 64,
+     "d1": 48,
+     "a0": -18,
+     "a1": 8,
+     "e0": 16,
+     "e1": 10,
+     "dy": -14,
+     "cz": 2.5,
+     "w": 1
+    }
+   ],
+   "show": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "JOUR 11",
+     "color": "red",
+     "y": 110,
+     "size": 72
+    },
+    {
+     "type": "label",
+     "text": "NOUVEAUX METIERS",
+     "color": "orange",
+     "y": 250,
+     "size": 54
+    },
+    {
+     "type": "label",
+     "text": "BIENVENUE AU TRAVAIL",
+     "color": "green",
+     "y": 370,
+     "size": 44
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Petitbourg reprend : un épisode chaque jour ! Le commentaire avec le plus de likes devient la loi de demain. Écris ta demande, et rejoins le groupe du village, le lien est en bio !"
+   ],
+   "shots": [
+    {
+     "c0": [
+      0,
+      10,
+      0
+     ],
+     "c1": [
+      0,
+      10,
+      0
+     ],
+     "d0": 240,
+     "d1": 120,
+     "a0": -28,
+     "a1": 22,
+     "e0": 34,
+     "e1": 20,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "JOUR 11",
+     "color": "red",
+     "y": 110,
+     "size": 72
+    },
+    {
+     "type": "label",
+     "text": "LA LOI DE DEMAIN ?",
+     "color": "orange",
+     "y": 250,
+     "size": 54
+    },
+    {
+     "type": "label",
+     "text": "TOP COMMENTAIRE",
+     "color": "green",
+     "y": 370,
+     "size": 44
+    }
+   ]
+  }
+ ]
+}
