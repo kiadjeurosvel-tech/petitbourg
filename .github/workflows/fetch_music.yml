@@ -1,0 +1,20 @@
+name: Télécharger musique
+on:
+  workflow_dispatch:
+    inputs:
+      url1: { description: "URL mp3 variante 1", required: true }
+      url2: { description: "URL mp3 variante 2", required: false, default: "" }
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { U1: "${{ github.event.inputs.url1 }}", U2: "${{ github.event.inputs.url2 }}" }
+        run: |
+          mkdir -p assets/audio/candidates
+          curl -sSfL -o assets/audio/candidates/variante_1.mp3 "$U1"
+          [ -n "$U2" ] && curl -sSfL -o assets/audio/candidates/variante_2.mp3 "$U2" || true
+          git config user.name "petitbourg-bot"; git config user.email "bot@users.noreply.github.com"
+          git add assets/audio/candidates && git commit -qm "musique : variantes candidates [skip ci]" && git push -q origin HEAD:main
