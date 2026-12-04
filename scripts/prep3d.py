@@ -35,7 +35,7 @@ for i, s in enumerate(scenes):
     if s.get("new"): sfx.append({"t": t0 + 6 / FPS, "s": "pop", "v": 0.7})
     if s.get("show"): sfx.append({"t": t0 + 4 / FPS, "s": "tick", "v": 0.45})
     for e in s.get("sfx", []): sfx.append({"t": t0 + e.get("dt", 0), "s": e["s"], "v": e.get("v", 0.7)})
-json.dump({"music": ep.get("music", "theme"), "music_vol": ep.get("music_vol", 0.13), "events": sfx}, open(out + "/sfx.json", "w"))
+json.dump({"music": ep.get("music", "theme" if ep.get("day", 1) % 2 else "theme2"), "music_vol": ep.get("music_vol", 0.13), "events": sfx}, open(out + "/sfx.json", "w"))
 # ---- sous-titres
 caps = R.build_captions(text, starts, DUR, ep.get("highlight", []))
 def tc(t): h = int(t // 3600); m = int(t % 3600 // 60); return f"{h}:{m:02d}:{t % 60:05.2f}"
