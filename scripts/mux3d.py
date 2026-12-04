@@ -1,12 +1,45 @@
-"""mux3d.py work_dir frames_dir out.mp4 : assemble frames + overlays + subtitles + voice"""
+"""mux3d.py work_dir frames_dir out.mp4 : assemble images + surcouches + sous-titres + voix + musique + bruitages"""
 import sys, json, subprocess, os
-w, fr, out = sys.argv[1:4]; ov = json.load(open(w + "/overlays.json")); dur = json.load(open(w + "/timing.json"))["dur"]
-cmd = ["ffmpeg", "-loglevel", "error", "-y", "-framerate", "15", "-i", fr + "/f_%04d.png"]
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+AUD = os.path.join(ROOT, "assets", "audio")
+w, fr, out = sys.argv[1:4]
+ov = json.load(open(w + "/overlays.json")); tm = json.load(open(w + "/timing.json")); dur = tm["dur"]
+fps = int(tm.get("fps", 15)); ofps = fps if fps >= 24 else 30
+sfx = json.load(open(w + "/sfx.json")) if os.path.exists(w + "/sfx.json") else {"events": []}
+
+cmd = ["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", fr + "/f_%04d.png"]
 for o in ov: cmd += ["-i", w + "/" + o["png"]]
+ia = len(ov) + 1
 cmd += ["-i", w + "/voice.mp3"]
-f = ["[0:v]scale=1080:1920:flags=lanczos,fps=30,eq=saturation=1.6:contrast=1.15:brightness=-0.03:gamma=1.05[b0]"]
+music = os.path.join(AUD, sfx.get("music", "theme") + ".mp3")
+has_music = os.path.exists(music)
+if has_music: cmd += ["-stream_loop", "-1", "-i", music]
+ev = [e for e in sfx.get("events", []) if os.path.exists(os.path.join(AUD, e["s"] + ".mp3"))]
+for e in ev: cmd += ["-i", os.path.join(AUD, e["s"] + ".mp3")]
+
+f = [f"[0:v]scale=1080:1920:flags=lanczos,fps={ofps},eq=saturation=1.6:contrast=1.15:brightness=-0.03:gamma=1.05[b0]"]
 for i, o in enumerate(ov):
     f.append(f"[b{i}][{i+1}:v]overlay={o['x']}:{o['y']}:enable='between(t,{o['t0']:.2f},{o['t1']:.2f})'[b{i+1}]")
 f.append(f"[b{len(ov)}]ass={w}/subs.ass:fontsdir=assets,format=yuv420p[v]")
-cmd += ["-filter_complex", ";".join(f), "-map", "[v]", "-map", f"{len(ov)+1}:a", "-t", f"{dur:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k", out]
+
+# audio : voix devant, musique en fond (baisse automatiquement sous la voix), bruitages par-dessus
+mix = [f"[{ia}:a]aresample=44100,volume=1.0,asplit=2[voice][key]"]
+parts = ["[voice]"]
+n = ia + 1
+if has_music:
+    mv = float(sfx.get("music_vol", 0.13))
+    mix.append(f"[{n}:a]aresample=44100,volume={mv},atrim=0:{dur:.2f},afade=t=in:d=0.6,afade=t=out:st={max(0, dur-1.5):.2f}:d=1.5[mraw]")
+    mix.append("[mraw][key]sidechaincompress=threshold=0.04:ratio=4:attack=20:release=400[music]")
+    parts.append("[music]"); n += 1
+else:
+    mix.append("[key]anullsink")
+for k, e in enumerate(ev):
+    d = int(max(0, e["t"]) * 1000)
+    mix.append(f"[{n+k}:a]aresample=44100,volume={e.get('v', 0.7)},adelay={d}|{d}[s{k}]")
+    parts.append(f"[s{k}]")
+mix.append("".join(parts) + f"amix=inputs={len(parts)}:duration=longest:normalize=0,alimiter=limit=0.95[a]")
+f += mix
+
+cmd += ["-filter_complex", ";".join(f), "-map", "[v]", "-map", "[a]", "-t", f"{dur:.2f}",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-r", str(ofps), "-c:a", "aac", "-b:a", "160k", out]
 subprocess.run(cmd, check=True)

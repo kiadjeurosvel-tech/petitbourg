@@ -17,3 +17,9 @@ Avatars : `assets/avatars/<pseudo>.png` (uniquement si ce n'est pas un vrai visa
 
 ## Test local sans voix
 `python3 engine/render.py docs/example_jour2.json out --dry --preview 1,10,20`
+
+## Qualité (déc. 2026)
+- Rendu 3D à **24 im/s en 720×1280** (champ `fps` / `res` d'un épisode pour changer ; anciens épisodes = 15 im/s), caméra adoucie, flou de mouvement.
+- Son : musique `assets/audio/theme.mp3` (baisse automatiquement sous la voix) + bruitages (`whoosh` à chaque scène, `pop` pour un lieu, `tick` pour un habitant, `stamp`/`coins` via `"sfx": [{"s": "stamp", "dt": 1.0}]` dans une scène). Régénérer : `python3 scripts/make_audio.py`. Remplacer la musique : déposer un autre `theme.mp3`.
+- Voix plus expressive (`engine/render.py` → `VOICE_SETTINGS`).
+- Objectif **≤ 60 s** : `prep3d.py` avertit au-delà. Au-delà de 6–7 pseudos, les mettre en cartes à l'écran plutôt que les lire.

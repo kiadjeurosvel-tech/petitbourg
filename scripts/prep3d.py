@@ -23,8 +23,19 @@ else:
 DUR = dur + 2.0
 ts = []
 for i, s in enumerate(scenes): ts.append(0.0 if i == 0 else max(0.0, starts[s["_first"]] - 0.15))
-tm = {"dur": DUR, "scenes": [{"t0": ts[i], "t1": ts[i + 1] if i + 1 < len(ts) else DUR} for i in range(len(ts))]}
+FPS = int(ep.get("fps", 24))
+tm = {"dur": DUR, "fps": FPS, "scenes": [{"t0": ts[i], "t1": ts[i + 1] if i + 1 < len(ts) else DUR} for i in range(len(ts))]}
 json.dump(tm, open(out + "/timing.json", "w"))
+if DUR > 62: print(f"ATTENTION : épisode de {DUR:.0f} s (objectif ≤ 60 s). Raccourcis le texte ou mets les pseudos en cartes.")
+# ---- bruitages : whoosh à chaque changement de scène, pop quand un lieu apparaît, tick quand un habitant apparaît
+sfx = []
+for i, s in enumerate(scenes):
+    t0 = tm["scenes"][i]["t0"]
+    if i: sfx.append({"t": max(0, t0 - 0.12), "s": "whoosh", "v": 0.5})
+    if s.get("new"): sfx.append({"t": t0 + 6 / FPS, "s": "pop", "v": 0.7})
+    if s.get("show"): sfx.append({"t": t0 + 4 / FPS, "s": "tick", "v": 0.45})
+    for e in s.get("sfx", []): sfx.append({"t": t0 + e.get("dt", 0), "s": e["s"], "v": e.get("v", 0.7)})
+json.dump({"music": ep.get("music", "theme"), "music_vol": ep.get("music_vol", 0.13), "events": sfx}, open(out + "/sfx.json", "w"))
 # ---- sous-titres
 caps = R.build_captions(text, starts, DUR, ep.get("highlight", []))
 def tc(t): h = int(t // 3600); m = int(t % 3600 // 60); return f"{h}:{m:02d}:{t % 60:05.2f}"

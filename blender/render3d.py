@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import lib3d as L
 A = sys.argv[sys.argv.index("--") + 1:]
 EP, TM, OUT, MODE = json.load(open(A[0])), json.load(open(A[1])), A[2], A[3]
-FPS = 15; CELL = 80
+FPS = int(TM.get("fps", 15)); CELL = 80; SF = FPS / 15.0  # SF : facteur d'échelle des animations (écrites pour 15 im/s)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 for eng in ('BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE'):
@@ -14,7 +14,10 @@ for eng in ('BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE'):
 for k, v in (("taa_render_samples", 6), ("use_gtao", True), ("gtao_distance", 2.5), ("use_soft_shadows", True), ("shadow_cascade_size", '1024'), ("shadow_cube_size", '1024')):
     try: setattr(sc.eevee, k, v)
     except Exception: pass
-sc.render.resolution_x, sc.render.resolution_y = 540, 960
+RES = int(EP.get("res", 720 if FPS >= 24 else 540)); sc.render.resolution_x, sc.render.resolution_y = RES, RES * 16 // 9
+for _o, _k, _v in ((sc.render, "use_motion_blur", True), (sc.render, "motion_blur_shutter", 0.35), (sc.eevee, "use_motion_blur", True), (sc.eevee, "motion_blur_shutter", 0.35)):
+    try: setattr(_o, _k, _v)
+    except Exception: pass
 sc.render.fps = FPS; sc.render.image_settings.file_format = 'PNG'
 try: sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
 except Exception: pass
@@ -159,10 +162,11 @@ def kf(o, prop, f, v=None, interp='LINEAR', idx=-1):
 def pop(o, f0):
     for p in (f0 - 1, ):
         kf(o, "scale", 1, (.001, .001, .001)); kf(o, "scale", f0 - 1, (.001, .001, .001))
-    kf(o, "scale", f0 + 4, (1.12, 1.12, 1.12)); kf(o, "scale", f0 + 8, (1, 1, 1))
+    kf(o, "scale", f0 + round(4 * SF), (1.12, 1.12, 1.12), 'BEZIER'); kf(o, "scale", f0 + round(8 * SF), (1, 1, 1), 'BEZIER')
 def hide0(o): o.scale = (.001, .001, .001)
 
 scenes = EP["scenes"]; TS = TM["scenes"]; NF = F(TM["dur"])
+CAM_I = 'BEZIER' if FPS >= 24 else 'LINEAR'  # caméra adoucie (accélère / ralentit) en mode fluide
 sc.frame_start, sc.frame_end = 1, NF
 pend = {}
 for s in scenes:
@@ -170,9 +174,9 @@ for s in scenes:
     for k in s.get("show", []): pend[k] = True; hide0(C[k] if k in C else mayor)
 for si, s in enumerate(scenes):
     f0 = F(TS[si]["t0"]); f1 = F(TS[si]["t1"])
-    for k in s.get("new", []): pop(roots[k], f0 + 6)
+    for k in s.get("new", []): pop(roots[k], f0 + round(6 * SF))
     for k in s.get("gone", []): kf(roots[k], "scale", f0 + 5, (1, 1, 1)); kf(roots[k], "scale", f0 + 6, (.001, .001, .001))
-    for k in s.get("show", []): pop(C.get(k, mayor) if k != "mayor" else mayor, f0 + 4)
+    for k in s.get("show", []): pop(C.get(k, mayor) if k != "mayor" else mayor, f0 + round(4 * SF))
     for k in s.get("hide", []):
         o = C.get(k, mayor); kf(o, "scale", f0, (1, 1, 1)); kf(o, "scale", f0 + 1, (.001, .001, .001))
     shots = s["shots"]; wts = [sh.get("w", 1) for sh in shots]; tot = sum(wts); acc = 0; fr = f0
@@ -186,8 +190,8 @@ for si, s in enumerate(scenes):
         if "c1z" in sh: c1 = (c1[0], c1[1], sh["c1z"])
         for e, c, kk in ((a, c0, "0"), (b, c1, "1")):
             d = sh["d" + kk] if "d" + kk in sh else sh["d0"]; az = math.radians(sh.get("a" + kk, sh.get("a0", 0))); el = math.radians(sh.get("e" + kk, sh.get("e0", 8)))
-            kf(cam, "location", e, (c[0] + d * math.sin(az) * math.cos(el), c[1] - d * math.cos(az) * math.cos(el), c[2] + d * math.sin(el)))
-            kf(tgt, "location", e, c)
+            kf(cam, "location", e, (c[0] + d * math.sin(az) * math.cos(el), c[1] - d * math.cos(az) * math.cos(el), c[2] + d * math.sin(el)), CAM_I)
+            kf(tgt, "location", e, c, CAM_I)
         mp = sh.get("mayor")
         if mp:
             if isinstance(mp, str): mx, my = lotp(mp, -2.6, -7.5)
@@ -195,8 +199,8 @@ for si, s in enumerate(scenes):
             mayor.location = (mx, my, 0); kf(mayor, "location", a, None, 'CONSTANT', 0); kf(mayor, "location", a, None, 'CONSTANT', 1)
 # idle bobbing
 for o in list(C.values()) + [mayor]:
-    ph = random.randint(0, 8)
-    for f, z in ((1 + ph, 0), (5 + ph, .07), (9 + ph, 0)):
+    ph = random.randint(0, round(8 * SF))
+    for f, z in ((1 + ph, 0), (1 + ph + round(4 * SF), .07), (1 + ph + round(8 * SF), 0)):
         o.location.z = z; o.keyframe_insert("location", frame=f, index=2)
     try:
         fc = [c for c in fcs(o) if c.data_path == "location" and c.array_index == 2][0]; fc.modifiers.new('CYCLES')

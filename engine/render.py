@@ -13,6 +13,8 @@ import city as CT
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 AV_DIR = os.path.join(ROOT, "assets", "avatars")
 DEFAULT_VOICE = "TX3LPaxmHKxFdv7VOQHJ"   # "Liam" — voice of Jour 1 & 2
+# voix plus expressive (stabilité plus basse + style) ; même coût en crédits
+VOICE_SETTINGS = {"stability": 0.38, "similarity_boost": 0.75, "style": 0.35, "use_speaker_boost": True}
 
 COLORS = {"green": (60, 170, 50), "blue": (40, 90, 160), "red": RED, "white": WHITE, "olive": (80, 100, 50),
           "navy": (30, 40, 90), "brown": (150, 90, 50), "black": BLACK, "orange": (230, 120, 30)}
@@ -33,7 +35,7 @@ def tts(text, voice, out_mp3, dry=False):
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps",
         data=json.dumps({"text": text, "model_id": "eleven_multilingual_v2",
-                         "voice_settings": {"stability": 0.5, "similarity_boost": 0.75}}).encode(),
+                         "voice_settings": VOICE_SETTINGS}).encode(),
         headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=180) as r:
         j = json.loads(r.read())
