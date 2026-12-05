@@ -14,6 +14,8 @@ cmd += ["-i", w + "/voice.mp3"]
 music = os.path.join(AUD, sfx.get("music", "theme") + ".mp3")
 has_music = os.path.exists(music)
 if has_music: cmd += ["-stream_loop", "-1", "-i", music]
+song = sfx.get("song")
+if song: cmd += ["-i", os.path.join(AUD, song["file"] + ".mp3")]
 ev = [e for e in sfx.get("events", []) if os.path.exists(os.path.join(AUD, e["s"] + ".mp3"))]
 for e in ev: cmd += ["-i", os.path.join(AUD, e["s"] + ".mp3")]
 
@@ -28,9 +30,14 @@ parts = ["[voice]"]
 n = ia + 1
 if has_music:
     mv = float(sfx.get("music_vol", 0.13))
-    mix.append(f"[{n}:a]aresample=44100,volume={mv},atrim=0:{dur:.2f},afade=t=in:d=0.6,afade=t=out:st={max(0, dur-1.5):.2f}:d=1.5[mraw]")
+    mend = float(sfx.get("music_until") or dur)
+    mix.append(f"[{n}:a]aresample=44100,volume={mv},atrim=0:{dur:.2f},afade=t=in:d=0.6,afade=t=out:st={max(0, mend-1.5):.2f}:d=1.5[mraw]")
     mix.append("[mraw][key]sidechaincompress=threshold=0.04:ratio=4:attack=20:release=400[music]")
     parts.append("[music]"); n += 1
+if song:
+    d = int(song["t"] * 1000); st = float(song.get("start", 0)); sdur = float(song["dur"])
+    mix.append(f"[{n}:a]aresample=44100,atrim={st}:{st + sdur},asetpts=PTS-STARTPTS,volume={song.get('vol', 1.0)},afade=t=in:d=0.3,afade=t=out:st={max(0, sdur - 1.2)}:d=1.2,adelay={d}|{d}[song]")
+    parts.append("[song]"); n += 1
 else:
     mix.append("[key]anullsink")
 for k, e in enumerate(ev):

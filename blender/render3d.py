@@ -132,6 +132,46 @@ if EP.get("crowd"):
     _t = lotp("mairie", 7.5, -9.5)[:2]
     C["o_mall"].location = (_t[0], _t[1], 0)
 
+# --- CONCERT : scène, lumières, foule qui danse, confettis (épisodes avec une scène "concert": true)
+CONC_I = next((i for i, s_ in enumerate(EP["scenes"]) if s_.get("concert")), None)
+DANCERS, CONF, LEDM, SPOTS = [], [], [], []
+if CONC_I is not None:
+    ck = EP["concert_lot"]; cx, cy = pos[ck]; SY = cy - 13
+    def emis(c, st):
+        m = bpy.data.materials.new("em"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+        e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (c[0], c[1], c[2], 1); e.inputs[1].default_value = st
+        o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(e.outputs[0], o.inputs[0]); return m
+    def setm(ob, m): ob.data.materials.clear(); ob.data.materials.append(m); return ob
+    stg = L.root("stage")
+    L.box(stg, cx, SY, 0, 26, 9, 1.1, (.1, .1, .13)); L.box(stg, cx, SY + 4.2, 1.1, 26, .6, 10, (.08, .05, .14))
+    L.box(stg, cx, SY, 11, 28, 1, .8, (.2, .2, .22))
+    for sx_ in (-13.5, 13.5): L.box(stg, cx + sx_, SY, 0, .8, .8, 11.5, (.2, .2, .22))
+    LEDC = [(1, .1, .6), (.1, .8, 1), (1, .85, .1), (.3, 1, .3), (.7, .2, 1), (1, .4, .1)]
+    for k in range(6):
+        m = emis(LEDC[k], 6); LEDM.append(m); setm(L.box(stg, cx - 10 + k * 4, SY + 3.8, 1.6, 2.2, .3, 8.8), m)
+    setm(L.box(stg, cx, SY - 4.6, 1.0, 26, .3, .25), emis((1, .85, .3), 8))
+    for k, (sx_, col) in enumerate(((-11, (1, .2, .7)), (-4, (.2, .8, 1)), (4, (1, .85, .2)), (11, (.4, 1, .3)))):
+        ld = bpy.data.lights.new("spot%d" % k, 'SPOT'); ld.energy = 9000; ld.color = col; ld.spot_size = math.radians(38); ld.spot_blend = .4
+        lo = bpy.data.objects.new("spot%d" % k, ld); sc.collection.objects.link(lo); lo.location = (cx + sx_, SY - 1, 11)
+        SPOTS.append(lo)
+    for k, col in enumerate(((1, .3, .8), (.3, .7, 1))):
+        ld = bpy.data.lights.new("wash%d" % k, 'POINT'); ld.energy = 25000; ld.color = col
+        lo = bpy.data.objects.new("wash%d" % k, ld); sc.collection.objects.link(lo); lo.location = (cx + (-12 if k == 0 else 12), SY - 22, 9)
+    tags = EP.get("concert_crowd", [])
+    _cc = [(.9, .3, .3), (.3, .6, .9), (.95, .8, .2), (.4, .8, .4), (.8, .4, .8), (.95, .55, .2), (.3, .85, .85)]
+    n_ = 0
+    for r_ in range(4):
+        for c_ in range(10):
+            t_ = tags[n_] if n_ < len(tags) else None
+            o = L.person2d("dz%d" % n_, coat=_cc[n_ % 7], hair=hair(n_ + 2), pants=(.2, .2, .3), tag=t_)
+            o.location = (cx - 22 + c_ * 4.8 + (r_ % 2) * 2.4 + random.uniform(-.6, .6), SY - 10 - r_ * 4.6, 0); DANCERS.append((o, r_)); n_ += 1
+    sg = EP.get("concert_singer", {"tag": "Marius", "coat": [.3, .3, .8]})
+    o = L.person2d("singer", coat=tuple(sg["coat"]), hair=hair(1), pants=(.1, .1, .15), tag=sg["tag"], s=1.25)
+    o.location = (cx, SY - 1.5, 1.1); DANCERS.append((o, -1))
+    for k in range(140):
+        ob = L._fin(L._obj('cube', 0, (0, 0, 0), (.55, .08, .35)), None, LEDC[k % 6], .5)
+        ob.location = (cx + random.uniform(-24, 24), SY - 6 - random.uniform(0, 24), 18); CONF.append(ob)
+
 lg('built'); joinall(); lg('joined')
 
 # --- animation helpers
@@ -205,6 +245,49 @@ for o in list(C.values()) + [mayor]:
     try:
         fc = [c for c in fcs(o) if c.data_path == "location" and c.array_index == 2][0]; fc.modifiers.new('CYCLES')
     except Exception: pass
+
+# --- animation du concert (sur le tempo du morceau)
+if CONC_I is not None:
+    cf0 = F(TS[CONC_I]["t0"]); cf1 = F(TM["dur"]); BPM_ = float(EP.get("song", {}).get("bpm", 105)); BF = FPS * 60.0 / BPM_
+    for o, r_ in DANCERS:
+        kf(o, "scale", 1, (.001, .001, .001), 'CONSTANT'); kf(o, "scale", cf0 - 1, (.001, .001, .001), 'CONSTANT')
+        ph = 0 if r_ < 0 else (BF / 2 if r_ % 2 else 0) + random.uniform(0, 1.5)
+        hop = .9 if r_ < 0 else random.uniform(.5, 1.1); f = cf0 + ph
+        while f < cf1:
+            o.location.z = (1.1 if r_ < 0 else 0); o.keyframe_insert("location", frame=int(f), index=2)
+            o.scale = (1.08, 1.08, .9); o.keyframe_insert("scale", frame=int(f))
+            o.location.z = (1.1 if r_ < 0 else 0) + hop; o.keyframe_insert("location", frame=int(f + BF / 2), index=2)
+            o.scale = (.93, .93, 1.12); o.keyframe_insert("scale", frame=int(f + BF / 2))
+            f += BF
+    for m in LEDM:
+        inp = m.node_tree.nodes["Emission"].inputs[1]; f = cf0; k = 0
+        inp.default_value = 0.3; inp.keyframe_insert("default_value", frame=1); inp.keyframe_insert("default_value", frame=cf0 - 1)
+        while f < cf1:
+            inp.default_value = 14 if k % 2 == 0 else 3; inp.keyframe_insert("default_value", frame=int(f)); f += BF / 2; k += 1
+    for k, lo in enumerate(SPOTS):
+        lo.data.energy = 0; lo.data.keyframe_insert("energy", frame=cf0 - 1); lo.data.energy = 9000; lo.data.keyframe_insert("energy", frame=cf0 + 2)
+        f = cf0; s_ = 1 if k % 2 else -1
+        while f < cf1:
+            lo.rotation_euler = (math.radians(35), math.radians(28 * s_), 0); lo.keyframe_insert("rotation_euler", frame=int(f))
+            s_ = -s_; f += BF * 2
+    for w_ in ("wash0", "wash1"):
+        ld = bpy.data.lights[w_]; e0 = ld.energy; ld.energy = 0; ld.keyframe_insert("energy", frame=cf0 - 1); ld.energy = e0; ld.keyframe_insert("energy", frame=cf0 + 6)
+    so.data.keyframe_insert("energy", frame=cf0 - 1); so.data.energy = .35; so.data.keyframe_insert("energy", frame=cf0 + 8)
+    bg = sc.world.node_tree.nodes["Background"]
+    bg.inputs[1].keyframe_insert("default_value", frame=cf0 - 1); bg.inputs[0].keyframe_insert("default_value", frame=cf0 - 1)
+    bg.inputs[1].default_value = .18; bg.inputs[0].default_value = (.08, .05, .22, 1)
+    bg.inputs[1].keyframe_insert("default_value", frame=cf0 + 8); bg.inputs[0].keyframe_insert("default_value", frame=cf0 + 8)
+    PER = int(FPS * 3.2)
+    for ob in CONF:
+        x_, y_ = ob.location.x, ob.location.y; off = random.randint(0, PER)
+        ob.scale = (.001, .001, .001); ob.keyframe_insert("scale", frame=cf0 - 1); ob.scale = (.55, .08, .35); ob.keyframe_insert("scale", frame=cf0)
+        for fr_, z_, rr_ in ((cf0 + off, 20, 0), (cf0 + off + PER, -1, 9)):
+            ob.location = (x_ + random.uniform(-2, 2), y_, z_); ob.keyframe_insert("location", frame=fr_)
+            ob.rotation_euler = (rr_, rr_ * .7, rr_ * 1.3); ob.keyframe_insert("rotation_euler", frame=fr_)
+        try:
+            for fc_ in fcs(ob):
+                if fc_.data_path in ("location", "rotation_euler"): fc_.modifiers.new('CYCLES')
+        except Exception: pass
 
 if MODE == "preview":
     fl = []

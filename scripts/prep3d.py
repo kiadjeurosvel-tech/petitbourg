@@ -21,8 +21,16 @@ else:
         os.makedirs(os.path.dirname(cache), exist_ok=True); shutil.copy(mp3, cache + ".mp3")
         json.dump({"text": text, "timing": [dur, starts]}, open(cache + ".json", "w"))
 DUR = dur + 2.0
+# ---- chanson (concert) : les scènes "song" viennent après la voix et durent le temps du morceau
+SONG = ep.get("song")
 ts = []
-for i, s in enumerate(scenes): ts.append(0.0 if i == 0 else max(0.0, starts[s["_first"]] - 0.15))
+for i, s in enumerate(scenes):
+    if s.get("song"): continue
+    ts.append(0.0 if i == 0 else max(0.0, starts[s["_first"]] - 0.15))
+if SONG:
+    t_song = dur + 0.5; sd = float(SONG["dur"]); nsong = sum(1 for s in scenes if s.get("song"))
+    for k in range(nsong): ts.append(t_song + sd * k / nsong)
+    DUR = t_song + sd + float(SONG.get("tail", 1.5))
 FPS = int(ep.get("fps", 24))
 tm = {"dur": DUR, "fps": FPS, "scenes": [{"t0": ts[i], "t1": ts[i + 1] if i + 1 < len(ts) else DUR} for i in range(len(ts))]}
 json.dump(tm, open(out + "/timing.json", "w"))
@@ -35,7 +43,8 @@ for i, s in enumerate(scenes):
     if s.get("new"): sfx.append({"t": t0 + 6 / FPS, "s": "pop", "v": 0.7})
     if s.get("show"): sfx.append({"t": t0 + 4 / FPS, "s": "tick", "v": 0.45})
     for e in s.get("sfx", []): sfx.append({"t": t0 + e.get("dt", 0), "s": e["s"], "v": e.get("v", 0.7)})
-json.dump({"music": ep.get("music", "theme" if ep.get("day", 1) % 2 else "theme2"), "music_vol": ep.get("music_vol", 0.13), "events": sfx}, open(out + "/sfx.json", "w"))
+json.dump({"song": ({"file": SONG["file"], "t": t_song, "start": SONG.get("start", 0), "dur": sd, "vol": SONG.get("vol", 1.0)} if SONG else None),
+           "music_until": (t_song if SONG else None), "music": ep.get("music", "theme" if ep.get("day", 1) % 2 else "theme2"), "music_vol": ep.get("music_vol", 0.13), "events": sfx}, open(out + "/sfx.json", "w"))
 # ---- sous-titres
 caps = R.build_captions(text, starts, DUR, ep.get("highlight", []))
 def tc(t): h = int(t // 3600); m = int(t % 3600 // 60); return f"{h}:{m:02d}:{t % 60:05.2f}"
