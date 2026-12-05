@@ -46,7 +46,7 @@ for i, s in enumerate(scenes):
 json.dump({"song": ({"file": SONG["file"], "t": t_song, "start": SONG.get("start", 0), "dur": sd, "vol": SONG.get("vol", 1.0)} if SONG else None),
            "music_until": (t_song if SONG else None), "music": ep.get("music", "theme" if ep.get("day", 1) % 2 else "theme2"), "music_vol": ep.get("music_vol", 0.13), "events": sfx}, open(out + "/sfx.json", "w"))
 # ---- sous-titres
-caps = R.build_captions(text, starts, DUR, ep.get("highlight", []))
+caps = R.build_captions(text, starts, (dur + 0.4) if SONG else DUR, ep.get("highlight", []))
 def tc(t): h = int(t // 3600); m = int(t % 3600 // 60); return f"{h}:{m:02d}:{t % 60:05.2f}"
 ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
        "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding",
