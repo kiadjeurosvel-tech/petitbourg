@@ -216,4 +216,10 @@ if MODE == "preview":
         lg(f"frame {f} cam={tuple(round(v,1) for v in cam.matrix_world.translation)} tgt={tuple(round(v,1) for v in tgt.matrix_world.translation)}")
         bpy.ops.render.render(write_still=True); lg("rendered")
 else:
-    sc.render.filepath = OUT + "/f_"; bpy.ops.render.render(animation=True)
+    _ch = os.environ.get("PB_CHUNK", "")  # "k/N" : ne rendre qu'une tranche (rendu parallèle)
+    if _ch:
+        _k, _n = map(int, _ch.split("/")); _sz = -(-NF // _n)
+        sc.frame_start, sc.frame_end = 1 + _k * _sz, min(NF, (_k + 1) * _sz)
+        lg(f"tranche {_k}/{_n} : images {sc.frame_start}-{sc.frame_end}")
+    if sc.frame_start <= sc.frame_end:
+        sc.render.filepath = OUT + "/f_"; bpy.ops.render.render(animation=True)

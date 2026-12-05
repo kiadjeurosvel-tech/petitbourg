@@ -1,10 +1,12 @@
 name: Épisode 3D
+# Rendu parallèle : 1 job « prep » (voix une seule fois) → N jobs de rendu (tranches d'images) → 1 job « montage »
 on:
   workflow_dispatch:
     inputs:
       files: { description: "fichiers (séparés par espace), vide = tous s3d_*", required: false, default: "" }
       mode: { description: "full ou preview", required: false, default: "full" }
       voix: { description: "oui ou non (non = vidéo muette, sans ElevenLabs)", required: false, default: "oui" }
+      tranches: { description: "nombre de jobs de rendu en parallèle", required: false, default: "12" }
   push:
     paths: ["episodes/s3d_*.json", "blender/**", "scripts/prep3d.py", "scripts/mux3d.py"]
 permissions:
@@ -12,13 +14,19 @@ permissions:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { files: "${{ steps.p.outputs.files }}", mode: "${{ steps.p.outputs.mode }}" }
+    outputs:
+      files: ${{ steps.p.outputs.files }}
+      mode: ${{ steps.p.outputs.mode }}
+      chunks: ${{ steps.p.outputs.chunks }}
+      n: ${{ steps.p.outputs.n }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
       - id: p
         run: |
           MODE="${{ github.event.inputs.mode }}"; [ -z "$MODE" ] && MODE=full
+          N="${{ github.event.inputs.tranches }}"; [ -z "$N" ] && N=12
+          [ "$MODE" = "preview" ] && N=1
           F="${{ github.event.inputs.files }}"
           if [ -z "$F" ]; then
             if [ "${{ github.event_name }}" = "push" ] && git diff --name-only HEAD~1 HEAD | grep -qE '^episodes/s3d_'; then
@@ -27,14 +35,14 @@ jobs:
             else F=$(ls episodes/s3d_*.json | tr '\n' ' '); fi
           fi
           echo "files=$(python3 -c "import json,sys;print(json.dumps(sys.argv[1].split()))" "$F")" >> $GITHUB_OUTPUT
+          echo "chunks=$(python3 -c "import json;print(json.dumps(list(range($N))))")" >> $GITHUB_OUTPUT
+          echo "n=$N" >> $GITHUB_OUTPUT
           echo "mode=$MODE" >> $GITHUB_OUTPUT
-  render:
+
+  prep:
     needs: plan
     if: needs.plan.outputs.files != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 330
-    env:
-      RMODE: ${{ needs.plan.outputs.mode }}
     strategy:
       fail-fast: false
       matrix:
@@ -42,17 +50,49 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Installation
-        timeout-minutes: 15
-        env: { DEBIAN_FRONTEND: noninteractive, NEEDRESTART_MODE: a }
-        run: sudo -E apt-get update -qq && sudo -E apt-get install -y -qq -o Dpkg::Options::=--force-confold blender ffmpeg xvfb libgl1-mesa-dri libegl1 && pip install -q --break-system-packages pillow numpy || pip install -q pillow numpy
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q --break-system-packages pillow numpy || pip install -q pillow numpy
+      - id: n
+        run: echo "name=$(basename ${{ matrix.file }} .json)" >> $GITHUB_OUTPUT
       - name: Voix, textes, surcouches
         env: { ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}" }
         run: |
           DRY=""; [ "${{ needs.plan.outputs.mode }}" = "preview" ] && DRY="--dry"; [ "${{ github.event.inputs.voix }}" = "non" ] && DRY="--dry"
           python3 scripts/prep3d.py ${{ matrix.file }} work $DRY
-      - name: Rendu 3D
+      - uses: actions/upload-artifact@v4
+        with: { name: "work-${{ steps.n.outputs.name }}", path: work, retention-days: 3 }
+      - name: Sauver la voix
+        run: |
+          git config user.name "petitbourg-bot"; git config user.email "bot@users.noreply.github.com"
+          git add episodes/voice_cache 2>/dev/null || true
+          git commit -qm "cache voix 3d [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+
+  render:
+    needs: [plan, prep]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        file: ${{ fromJson(needs.plan.outputs.files) }}
+        chunk: ${{ fromJson(needs.plan.outputs.chunks) }}
+    env:
+      RMODE: ${{ needs.plan.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installation
+        timeout-minutes: 15
+        env: { DEBIAN_FRONTEND: noninteractive, NEEDRESTART_MODE: a }
+        run: sudo -E apt-get update -qq && sudo -E apt-get install -y -qq -o Dpkg::Options::=--force-confold blender ffmpeg xvfb libgl1-mesa-dri libegl1 && pip install -q --break-system-packages pillow numpy || pip install -q pillow numpy
+      - id: n
+        run: echo "name=$(basename ${{ matrix.file }} .json)" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with: { name: "work-${{ steps.n.outputs.name }}", path: work }
+      - name: Rendu 3D (tranche ${{ matrix.chunk }})
+        env: { PB_CHUNK: "${{ matrix.chunk }}/${{ needs.plan.outputs.n }}" }
         run: |
           [ "$RMODE" != "preview" ] && RMODE=full
+          [ "$RMODE" = "preview" ] && unset PB_CHUNK
           mkdir -p fr; xvfb-run -a blender -b -noaudio -P blender/render3d.py -- ${{ matrix.file }} work/timing.json fr $RMODE 2>&1 | grep -v "^Fra:\|^Time:\|Saved:" | tail -40
       - name: Aperçu (planche)
         if: needs.plan.outputs.mode == 'preview'
@@ -66,22 +106,37 @@ jobs:
           for i, f in enumerate(fs): im.paste(Image.open(f).resize((w, h)), ((i % cols) * w, (i // cols) * h))
           im.save("sheet.jpg", quality=85)
           PY
-          N=$(basename ${{ matrix.file }} .json)
+          N=${{ steps.n.outputs.name }}
           gh release delete "prev_$N" --yes --cleanup-tag 2>/dev/null || true
           gh release create "prev_$N" sheet.jpg --title "prev_$N" --notes "aperçu"
-      - name: Montage + publication
+      - uses: actions/upload-artifact@v4
         if: needs.plan.outputs.mode != 'preview'
+        with: { name: "fr-${{ steps.n.outputs.name }}-${{ matrix.chunk }}", path: fr, retention-days: 2, compression-level: 0 }
+
+  montage:
+    needs: [plan, render]
+    if: needs.plan.outputs.mode != 'preview'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        file: ${{ fromJson(needs.plan.outputs.files) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installation
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - id: n
+        run: echo "name=$(basename ${{ matrix.file }} .json)" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with: { name: "work-${{ steps.n.outputs.name }}", path: work }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "fr-${{ steps.n.outputs.name }}-*", path: fr, merge-multiple: true }
+      - name: Montage + publication
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
+          ls fr | wc -l
           N=$(python3 -c "import json;print(json.load(open('${{ matrix.file }}'))['out_name'])")
           [ "${{ github.event.inputs.voix }}" = "non" ] && N="${N}_sansvoix"
           python3 scripts/mux3d.py work fr $N.mp4
           gh release delete "$N" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$N" $N.mp4 --title "$N" --notes-file work/description.txt
-      - name: Sauver la voix
-        if: always()
-        run: |
-          git config user.name "petitbourg-bot"; git config user.email "bot@users.noreply.github.com"
-          git add episodes/voice_cache 2>/dev/null || true
-          git commit -qm "cache voix 3d" || exit 0
-          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
