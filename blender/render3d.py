@@ -148,8 +148,8 @@ if CONC_I is not None:
     for sx_ in (-13.5, 13.5): L.box(stg, cx + sx_, SY, 0, .8, .8, 11.5, (.2, .2, .22))
     LEDC = [(1, .1, .6), (.1, .8, 1), (1, .85, .1), (.3, 1, .3), (.7, .2, 1), (1, .4, .1)]
     for k in range(6):
-        m = emis(LEDC[k], 6); LEDM.append(m); setm(L.box(stg, cx - 10 + k * 4, SY + 3.8, 1.6, 2.2, .3, 8.8), m)
-    setm(L.box(stg, cx, SY - 4.6, 1.0, 26, .3, .25), emis((1, .85, .3), 8))
+        m = emis(LEDC[k], 6); LEDM.append(m); setm(L.box(stg, cx - 10 + k * 4, SY + 3.8, 1.6, 2.2, .3, 8.8, LEDC[k]), m)
+    setm(L.box(stg, cx, SY - 4.6, 1.0, 26, .3, .25, (1, .85, .3)), emis((1, .85, .3), 8))
     for k, (sx_, col) in enumerate(((-11, (1, .2, .7)), (-4, (.2, .8, 1)), (4, (1, .85, .2)), (11, (.4, 1, .3)))):
         ld = bpy.data.lights.new("spot%d" % k, 'SPOT'); ld.energy = 9000; ld.color = col; ld.spot_size = math.radians(38); ld.spot_blend = .4
         lo = bpy.data.objects.new("spot%d" % k, ld); sc.collection.objects.link(lo); lo.location = (cx + sx_, SY - 1, 11)
