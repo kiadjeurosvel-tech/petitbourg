@@ -73,7 +73,7 @@ for k, (fn, i, j, kw) in LOTS.items():
     r = fn(k, **kw); x, y = P(i, j); r.location = (x, y, 0); roots[k] = r; pos[k] = (x, y)
 for i in range(-3, 4):
     for j in range(0, 9):
-        if (i, j) in used: continue
+        if (i, j) in used or (EP.get("xmas") and (i, j) == (0, 3)): continue
         r = L.filler(f"f{i}_{j}", i * 31 + j); r.location = P(i, j) + (0,)
 L.roads([CELL * i + CELL / 2 for i in range(-5, 4)], [CELL * j + CELL / 2 for j in range(-14, 10)], -300, 300, -1200, 720)
 
@@ -171,6 +171,58 @@ if CONC_I is not None:
     for k in range(140):
         ob = L._fin(L._obj('cube', 0, (0, 0, 0), (.55, .08, .35)), None, LEDC[k % 6], .5)
         ob.location = (cx + random.uniform(-24, 24), SY - 6 - random.uniform(0, 24), 18); CONF.append(ob)
+
+# --- NOËL : neige au sol, flocons, sapin géant, guirlandes lumineuses, lumière du soir
+XM = []  # matériaux qui scintillent
+if EP.get("xmas"):
+    def emis2(c, st):
+        m = bpy.data.materials.new("xm"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+        e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (c[0], c[1], c[2], 1); e.inputs[1].default_value = st
+        o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(e.outputs[0], o.inputs[0]); return m
+    for key_, m_ in list(L._M.items()):   # herbe et feuillages -> neige
+        r_, g_, b_ = key_[:3]
+        if g_ > .45 and g_ > r_ + .12 and g_ > b_ + .12:
+            m_.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.9, .93, 1, 1)
+    def prim(kind, **kw):
+        getattr(bpy.ops.mesh, "primitive_%s_add" % kind)(**kw); return bpy.context.active_object
+    tx, ty = P(0, 3); tr = L.root("sapin"); tr.location = (tx, ty, 0); roots["sapin"] = tr; pos["sapin"] = (tx, ty)
+    dg = L.mat((.04, .3, .1), .6)
+    o = prim("cylinder", vertices=12, radius=1.2, depth=3, location=(0, 0, 1.5)); o.data.materials.append(L.mat((.35, .2, .1))); o.parent = tr
+    for k, (r1, z0, h) in enumerate(((10, 2.5, 10), (8, 8.5, 9), (6, 14, 8), (4, 19, 7))):
+        o = prim("cone", vertices=24, radius1=r1, radius2=0, depth=h, location=(0, 0, z0 + h / 2)); o.data.materials.append(dg); o.parent = tr
+    star = prim("ico_sphere", subdivisions=1, radius=1.6, location=(0, 0, 27)); star.data.materials.append(emis2((1, .85, .2), 18)); star.parent = tr
+    BC = [(1, .1, .15), (1, .8, .1), (.2, .5, 1), (1, .3, .8), (.9, .9, 1)]
+    for k in range(3): XM.append(emis2(BC[k], 10))
+    for k in range(150):   # guirlande en spirale + boules
+        t_ = k / 150.0; z = 3 + t_ * 22; rad = 10 * (1 - (z - 2.5) / 24.5) + .3; an = t_ * 6 * 2 * math.pi
+        o = prim("uv_sphere", segments=8, ring_count=6, radius=.28 if k % 3 else .55, location=(rad * math.cos(an), rad * math.sin(an), z))
+        o.data.materials.append(XM[k % 3] if k % 3 else L.mat(BC[(k // 3) % 5], .2, .6)); o.parent = tr
+    for b_ in range(6):   # cadeaux
+        a_ = b_ * 1.05; o = prim("cube", size=2, location=(13 * math.cos(a_), 13 * math.sin(a_), 1)); o.data.materials.append(L.mat(BC[b_ % 5], .4)); o.parent = tr
+    # lampadaires décorés aux carrefours
+    lp = L.root("deco"); xs_ = [CELL * i + CELL / 2 for i in range(-5, 4)]; ys_ = [CELL * j + CELL / 2 for j in range(-14, 10)]
+    pm = L.mat((.15, .15, .18)); bms = [emis2(c, 12) for c in ((1, .15, .2), (1, .8, .2), (.2, .9, .3), (.3, .6, 1))]
+    for xi, x_ in enumerate(xs_):
+        for yi, y_ in enumerate(ys_):
+            for dx_, dy_ in ((-7, -7), (7, 7)):
+                o = prim("cylinder", vertices=6, radius=.18, depth=6, location=(x_ + dx_, y_ + dy_, 3)); o.data.materials.append(pm); o.parent = lp
+                for q in range(3):
+                    o = prim("uv_sphere", segments=6, ring_count=4, radius=.45, location=(x_ + dx_, y_ + dy_, 4.6 + q * .9)); o.data.materials.append(bms[(xi + yi + q) % 4]); o.parent = lp
+    # flocons attachés à la caméra
+    sn = L.mat((1, 1, 1), .3)
+    for k in range(260):
+        d_ = random.uniform(5, 45); o = prim("ico_sphere", subdivisions=1, radius=random.uniform(.035, .09) * (1 + d_ / 25), location=(0, 0, 0))
+        o.data.materials.append(sn); o.parent = cam
+        o.location = (random.uniform(-.45, .45) * d_, random.uniform(-.9, .9) * d_, -d_); XM.append(("flake", o, d_))
+    # lumière de fin d'après-midi
+    sun.energy = 2.2; sun.color = (1, .78, .6); so.rotation_euler = (math.radians(72), math.radians(8), math.radians(35))
+    w.node_tree.nodes["Background"].inputs[0].default_value = (.32, .4, .7, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .55
+    try:   # halo lumineux (glow) sur les lumières
+        sc.use_nodes = True; nt = sc.node_tree; rl = nt.nodes.get("Render Layers") or nt.nodes.new("CompositorNodeRLayers")
+        cp = nt.nodes.get("Composite") or nt.nodes.new("CompositorNodeComposite"); gl = nt.nodes.new("CompositorNodeGlare")
+        gl.glare_type = 'FOG_GLOW'; gl.threshold = 1.0; gl.size = 7
+        nt.links.new(rl.outputs[0], gl.inputs[0]); nt.links.new(gl.outputs[0], cp.inputs[0])
+    except Exception as ex: lg("glare: %s" % ex)
 
 lg('built'); joinall(); lg('joined')
 
@@ -287,6 +339,30 @@ if CONC_I is not None:
         try:
             for fc_ in fcs(ob):
                 if fc_.data_path in ("location", "rotation_euler"): fc_.modifiers.new('CYCLES')
+        except Exception: pass
+
+# --- animation Noël : guirlandes qui scintillent, flocons qui tombent
+if EP.get("xmas"):
+    NF_ = F(TM["dur"]); per = max(4, int(FPS * .7))
+    for k, m in enumerate([x for x in XM if not isinstance(x, tuple)]):
+        inp = m.node_tree.nodes["Emission"].inputs[1]; f = 1 + k * per // 3; on = True
+        while f < NF_:
+            inp.default_value = 14 if on else 2; inp.keyframe_insert("default_value", frame=f); on = not on; f += per
+    for x in XM:
+        if not isinstance(x, tuple): continue
+        _, o, d_ = x; per2 = int(FPS * random.uniform(4, 7))
+        o.location.y = .9 * d_; o.keyframe_insert("location", frame=1, index=1)
+        o.location.y = -.9 * d_; o.keyframe_insert("location", frame=1 + per2, index=1)
+        try:
+            for fc_ in fcs(o):
+                if fc_.data_path == "location":
+                    for p_ in fc_.keyframe_points: p_.interpolation = 'LINEAR'
+                    fc_.modifiers.new('CYCLES')
+        except Exception: pass
+        # décalage de phase aléatoire
+        try:
+            for fc_ in fcs(o):
+                for p_ in fc_.keyframe_points: p_.co.x += random.randint(0, per2); p_.handle_left.x = p_.co.x; p_.handle_right.x = p_.co.x
         except Exception: pass
 
 if MODE == "preview":
