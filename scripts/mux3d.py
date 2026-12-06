@@ -34,12 +34,12 @@ if has_music:
     mix.append(f"[{n}:a]aresample=44100,volume={mv},atrim=0:{dur:.2f},afade=t=in:d=0.6,afade=t=out:st={max(0, mend-1.5):.2f}:d=1.5[mraw]")
     mix.append("[mraw][key]sidechaincompress=threshold=0.04:ratio=4:attack=20:release=400[music]")
     parts.append("[music]"); n += 1
+else:
+    mix.append("[key]anullsink")
 if song:
     d = int(song["t"] * 1000); st = float(song.get("start", 0)); sdur = float(song["dur"])
     mix.append(f"[{n}:a]aresample=44100,atrim={st}:{st + sdur},asetpts=PTS-STARTPTS,volume={song.get('vol', 1.0)},afade=t=in:d=0.3,afade=t=out:st={max(0, sdur - 1.2)}:d=1.2,adelay={d}|{d}[song]")
     parts.append("[song]"); n += 1
-else:
-    mix.append("[key]anullsink")
 for k, e in enumerate(ev):
     d = int(max(0, e["t"]) * 1000)
     mix.append(f"[{n+k}:a]aresample=44100,volume={e.get('v', 0.7)},adelay={d}|{d}[s{k}]")
