@@ -214,8 +214,8 @@ if EP.get("xmas"):
         d_ = random.uniform(5, 45); o = L.sph(cam, 0, 0, 0, random.uniform(.035, .09) * (1 + d_ / 25), (1, 1, 1), seg=6)
         o.location = (random.uniform(-.45, .45) * d_, random.uniform(-.9, .9) * d_, -d_); XM.append(("flake", o, d_))
     # lumière de fin d'après-midi
-    sun.energy = 2.2; sun.color = (1, .78, .6); so.rotation_euler = (math.radians(72), math.radians(8), math.radians(35))
-    w.node_tree.nodes["Background"].inputs[0].default_value = (.32, .4, .7, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .55
+    sun.energy = 3.2; sun.color = (1, .82, .65); so.rotation_euler = (math.radians(72), math.radians(8), math.radians(35))
+    w.node_tree.nodes["Background"].inputs[0].default_value = (.35, .5, .9, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .7
     try:   # halo lumineux (glow) sur les lumières
         sc.use_nodes = True; nt = sc.node_tree; rl = nt.nodes.get("Render Layers") or nt.nodes.new("CompositorNodeRLayers")
         cp = nt.nodes.get("Composite") or nt.nodes.new("CompositorNodeComposite"); gl = nt.nodes.new("CompositorNodeGlare")
