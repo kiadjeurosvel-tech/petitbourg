@@ -19,10 +19,12 @@ if song: cmd += ["-i", os.path.join(AUD, song["file"] + ".mp3")]
 ev = [e for e in sfx.get("events", []) if os.path.exists(os.path.join(AUD, e["s"] + ".mp3"))]
 for e in ev: cmd += ["-i", os.path.join(AUD, e["s"] + ".mp3")]
 
+CLEAN = os.environ.get("PB_CLEAN") == "1"   # version sans textes (surcouches + sous-titres)
+if CLEAN: ov = []
 f = [f"[0:v]scale=1080:1920:flags=lanczos,fps={ofps},eq=saturation=1.6:contrast=1.15:brightness=-0.03:gamma=1.05[b0]"]
 for i, o in enumerate(ov):
     f.append(f"[b{i}][{i+1}:v]overlay={o['x']}:{o['y']}:enable='between(t,{o['t0']:.2f},{o['t1']:.2f})'[b{i+1}]")
-f.append(f"[b{len(ov)}]ass={w}/subs.ass:fontsdir=assets,format=yuv420p[v]")
+f.append(f"[b{len(ov)}]format=yuv420p[v]" if CLEAN else f"[b{len(ov)}]ass={w}/subs.ass:fontsdir=assets,format=yuv420p[v]")
 
 # audio : voix devant, musique en fond (baisse automatiquement sous la voix), bruitages par-dessus
 mix = [f"[{ia}:a]aresample=44100,volume=1.0,asplit=2[voice][key]"]

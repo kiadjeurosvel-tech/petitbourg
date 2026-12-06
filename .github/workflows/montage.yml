@@ -5,6 +5,7 @@ on:
     inputs:
       run_id: { description: "id du run de rendu", required: true }
       file: { description: "fichier épisode", required: true }
+      clean: { description: "1 = sans textes", required: false, default: "0" }
 permissions:
   contents: write
   actions: read
@@ -25,6 +26,7 @@ jobs:
         run: |
           ls fr | wc -l
           N=$(python3 -c "import json;print(json.load(open('${{ github.event.inputs.file }}'))['out_name'])")
-          python3 scripts/mux3d.py work fr $N.mp4
+          [ "${{ github.event.inputs.clean }}" = "1" ] && N="${N}_propre"
+          PB_CLEAN="${{ github.event.inputs.clean }}" python3 scripts/mux3d.py work fr $N.mp4
           gh release delete "$N" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$N" $N.mp4 --title "$N" --notes-file work/description.txt
