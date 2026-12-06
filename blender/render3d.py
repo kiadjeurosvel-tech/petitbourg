@@ -195,24 +195,23 @@ if EP.get("xmas"):
     for k in range(3): XM.append(emis2(BC[k], 10))
     for k in range(150):   # guirlande en spirale + boules
         t_ = k / 150.0; z = 3 + t_ * 22; rad = 10 * (1 - (z - 2.5) / 24.5) + .3; an = t_ * 6 * 2 * math.pi
-        o = prim("uv_sphere", segments=8, ring_count=6, radius=.28 if k % 3 else .55, location=(rad * math.cos(an), rad * math.sin(an), z))
-        o.data.materials.append(XM[k % 3] if k % 3 else L.mat(BC[(k // 3) % 5], .2, .6)); o.parent = tr
+        o = L.sph(tr, rad * math.cos(an), rad * math.sin(an), z, .28 if k % 3 else .55, BC[(k // 3) % 5], seg=8)
+        if k % 3: o.data.materials.clear(); o.data.materials.append(XM[k % 3])
     for b_ in range(6):   # cadeaux
-        a_ = b_ * 1.05; o = prim("cube", size=2, location=(13 * math.cos(a_), 13 * math.sin(a_), 1)); o.data.materials.append(L.mat(BC[b_ % 5], .4)); o.parent = tr
+        a_ = b_ * 1.05; L.box(tr, 13 * math.cos(a_), 13 * math.sin(a_), 0, 2, 2, 2, BC[b_ % 5])
     # lampadaires décorés aux carrefours
     lp = L.root("deco"); xs_ = [CELL * i + CELL / 2 for i in range(-5, 4)]; ys_ = [CELL * j + CELL / 2 for j in range(-14, 10)]
     pm = L.mat((.15, .15, .18)); bms = [emis2(c, 12) for c in ((1, .15, .2), (1, .8, .2), (.2, .9, .3), (.3, .6, 1))]
     for xi, x_ in enumerate(xs_):
         for yi, y_ in enumerate(ys_):
             for dx_, dy_ in ((-7, -7), (7, 7)):
-                o = prim("cylinder", vertices=6, radius=.18, depth=6, location=(x_ + dx_, y_ + dy_, 3)); o.data.materials.append(pm); o.parent = lp
+                L.cyl(lp, x_ + dx_, y_ + dy_, 0, .18, 6, (.15, .15, .18), v=6)
                 for q in range(3):
-                    o = prim("uv_sphere", segments=6, ring_count=4, radius=.45, location=(x_ + dx_, y_ + dy_, 4.6 + q * .9)); o.data.materials.append(bms[(xi + yi + q) % 4]); o.parent = lp
+                    o = L.sph(lp, x_ + dx_, y_ + dy_, 4.6 + q * .9, .45, (1, 1, 1), seg=6); o.data.materials.clear(); o.data.materials.append(bms[(xi + yi + q) % 4])
     # flocons attachés à la caméra
     sn = L.mat((1, 1, 1), .3)
     for k in range(260):
-        d_ = random.uniform(5, 45); o = prim("ico_sphere", subdivisions=1, radius=random.uniform(.035, .09) * (1 + d_ / 25), location=(0, 0, 0))
-        o.data.materials.append(sn); o.parent = cam
+        d_ = random.uniform(5, 45); o = L.sph(cam, 0, 0, 0, random.uniform(.035, .09) * (1 + d_ / 25), (1, 1, 1), seg=6)
         o.location = (random.uniform(-.45, .45) * d_, random.uniform(-.9, .9) * d_, -d_); XM.append(("flake", o, d_))
     # lumière de fin d'après-midi
     sun.energy = 2.2; sun.color = (1, .78, .6); so.rotation_euler = (math.radians(72), math.radians(8), math.radians(35))
