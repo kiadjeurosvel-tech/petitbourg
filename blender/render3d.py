@@ -141,7 +141,8 @@ DANCERS, CONF, LEDM, SPOTS = [], [], [], []
 if CONC_I is not None:
     ck = EP["concert_lot"]; cx, cy = pos[ck]; SY = cy + EP.get("concert_dy", -13)
     for k_, o_ in list(C.items()):   # on libère le terrain du concert
-        if abs(o_.location.x - cx) < 30 and abs(o_.location.y - cy) < 25 and k_ != "mayor": o_.hide_render = True; o_.hide_viewport = True
+        if abs(o_.location.x - cx) < 30 and abs(o_.location.y - cy) < 25 and k_ != "mayor":
+            for q_ in [o_] + list(o_.children_recursive): q_.hide_render = True; q_.hide_viewport = True
     def emis(c, st):
         m = bpy.data.materials.new("em"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
         e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (c[0], c[1], c[2], 1); e.inputs[1].default_value = st
@@ -175,7 +176,7 @@ if CONC_I is not None:
     o.location = (cx, SY - 1.5, 1.1); DANCERS.append((o, -1))
     if EP.get("santa"):   # le Père Noël danse au premier rang, à côté de la scène
         o = L.person2d("santa_dz", coat=(.85, .08, .1), hair=(1, 1, 1), pants=(.85, .08, .1), hat="santa", tag="PERE NOEL", s=1.15)
-        o.location = (cx + 7, SY - 6, 0); DANCERS.append((o, 0))
+        o.location = (cx + 5.5, SY - 1.5, 1.1); DANCERS.append((o, -1))
     if EP.get("deco_basket") and "basket" in pos:   # salle de basket décorée
         bx, by = pos["basket"]; db = L.root("deco_basket"); GC = [(1, .1, .15), (.1, .9, .3), (1, .85, .2), (.3, .6, 1)]
         gm = [emis(c, 10) for c in GC]
