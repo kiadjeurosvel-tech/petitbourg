@@ -1,0 +1,21 @@
+name: Récupérer un pack 3D
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "URL du zip", required: true }
+      dest: { description: "dossier dans assets/3d", required: true }
+permissions: { contents: write }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p "assets/3d/${{ inputs.dest }}" /tmp/z
+          curl -sSL -A "Mozilla/5.0" -o /tmp/z/p.zip "${{ inputs.url }}"
+          file /tmp/z/p.zip; unzip -q -o /tmp/z/p.zip -d /tmp/z/x
+          find /tmp/z/x -type f | sed 's|/tmp/z/x/||' | sort > "assets/3d/${{ inputs.dest }}/LISTE.txt"
+          find /tmp/z/x -type f \( -iname "*.glb" -o -iname "*.gltf" -o -iname "*.bin" -o -iname "*.png" -o -iname "*.txt" -o -iname "*.md" \) -exec cp --parents {} "assets/3d/${{ inputs.dest }}/" \;
+          du -sh "assets/3d/${{ inputs.dest }}"
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add assets/3d && git commit -m "pack 3D ${{ inputs.dest }} [skip ci]" && git push
