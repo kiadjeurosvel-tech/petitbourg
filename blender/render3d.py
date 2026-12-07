@@ -116,6 +116,9 @@ for _n, (_c, _t, _no, _col, _dx, _dy) in enumerate([("tm1", "Noa", 7, (.95, .5, 
     mk(_c, _t, lotp("basket", _dx, _dy + 2), coat=_col, hair=hair(_n), pants=(.15, .15, .2), number=_no)
 mk("tao", "Tao", lotp("basket", 1, 0), coat=(.95, .5, .1), hair=hair(3), pants=(.15, .15, .2), number=23)
 mk("coach_kvn", "Coach @kvnmlt30", (sx - 7, sy - 12), coat=(.1, .1, .12), pants=(.1, .1, .12), hair=hair(2))
+if EP.get("santa_at"):   # le Père Noël (avec sa hotte)
+    _sa = mk("santa", "PERE NOEL", EP["santa_at"], coat=(.85, .08, .1), hair=(1, 1, 1), pants=(.85, .08, .1), hat="santa", s=1.15)
+    L.sph(_sa, 1.3, .35, 1.9, .9, (.45, .28, .12), seg=10)
 mk("xy", "Xy", lotp("terrain", -2, 0), coat=(.2, .7, .3), hair=hair(0), pants=(1, 1, 1), number=10)
 for _k, _d in enumerate(EP.get("people", [])):
     _r, _c = divmod(_k % 12, 6)
@@ -136,7 +139,9 @@ if EP.get("crowd"):
 CONC_I = next((i for i, s_ in enumerate(EP["scenes"]) if s_.get("concert")), None)
 DANCERS, CONF, LEDM, SPOTS = [], [], [], []
 if CONC_I is not None:
-    ck = EP["concert_lot"]; cx, cy = pos[ck]; SY = cy - 13
+    ck = EP["concert_lot"]; cx, cy = pos[ck]; SY = cy + EP.get("concert_dy", -13)
+    for k_, o_ in list(C.items()):   # on libère le terrain du concert
+        if abs(o_.location.x - cx) < 30 and abs(o_.location.y - cy) < 25 and k_ != "mayor": o_.hide_render = True; o_.hide_viewport = True
     def emis(c, st):
         m = bpy.data.materials.new("em"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
         e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (c[0], c[1], c[2], 1); e.inputs[1].default_value = st
@@ -166,8 +171,23 @@ if CONC_I is not None:
             o = L.person2d("dz%d" % n_, coat=_cc[n_ % 7], hair=hair(n_ + 2), pants=(.2, .2, .3), tag=t_)
             o.location = (cx - 22 + c_ * 4.8 + (r_ % 2) * 2.4 + random.uniform(-.6, .6), SY - 10 - r_ * 4.6, 0); DANCERS.append((o, r_)); n_ += 1
     sg = EP.get("concert_singer", {"tag": "Marius", "coat": [.3, .3, .8]})
-    o = L.person2d("singer", coat=tuple(sg["coat"]), hair=hair(1), pants=(.1, .1, .15), tag=sg["tag"], s=1.25)
+    o = L.person2d("singer", coat=tuple(sg["coat"]), hair=tuple(sg.get("hair", hair(1))), pants=(.1, .1, .15), tag=sg["tag"], s=1.25)
     o.location = (cx, SY - 1.5, 1.1); DANCERS.append((o, -1))
+    if EP.get("santa"):   # le Père Noël danse au premier rang, à côté de la scène
+        o = L.person2d("santa_dz", coat=(.85, .08, .1), hair=(1, 1, 1), pants=(.85, .08, .1), hat="santa", tag="PERE NOEL", s=1.15)
+        o.location = (cx + 7, SY - 6, 0); DANCERS.append((o, 0))
+    if EP.get("deco_basket") and "basket" in pos:   # salle de basket décorée
+        bx, by = pos["basket"]; db = L.root("deco_basket"); GC = [(1, .1, .15), (.1, .9, .3), (1, .85, .2), (.3, .6, 1)]
+        gm = [emis(c, 10) for c in GC]
+        for k in range(21):
+            o = L.sph(db, bx - 20 + k * 2, by + 2 + 14.5, 9.7, .38, (1, 1, 1), seg=6); setm(o, gm[k % 4])
+        for sx_ in (-20, 20):
+            for k in range(13):
+                o = L.sph(db, bx + sx_, by + 2 - 10 + k * 2, 9.4, .38, (1, 1, 1), seg=6); setm(o, gm[(k + 1) % 4])
+        L.sign(db, "JOYEUX NOEL", bx, by + 2 + 13.2, 7.5, 7.2, 2.3, (.05, .35, .12), (1, .9, .2))
+        for tx_ in (-26, 26):
+            for kk, (r1, z0, hh) in enumerate(((3.2, 0, 3.5), (2.4, 2.6, 3), (1.5, 4.8, 2.6))):
+                L.cone4(db, bx + tx_, by - 18, z0, r1 * 2, r1 * 2, hh, (.05, .35, .12)) if hasattr(L, "cone4") else None
     for k in range(140):
         ob = L._fin(L._obj('cube', 0, (0, 0, 0), (.55, .08, .35)), None, LEDC[k % 6], .5)
         ob.location = (cx + random.uniform(-24, 24), SY - 6 - random.uniform(0, 24), 18); CONF.append(ob)
