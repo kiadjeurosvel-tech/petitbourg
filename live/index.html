@@ -142,13 +142,15 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
   <p>Réglage à faire une seule fois. La clé reste sur ce téléphone.</p>
   <label>Pseudo TikTok (sans @)<input id="iuser" value="petitbourg.village" autocapitalize="off" autocorrect="off"></label>
   <label>Clé Euler Stream<input id="ikey" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
+  <button id="btest" class="alt">🔊 Tester la voix du maire</button>
+  <p id="vstat">Voix du maire : appuie sur « Tester » pour vérifier le son.</p>
   <button id="bstart">▶ Démarrer (chat en direct)</button>
   <button id="bdemo" class="alt">🎮 Mode démo (sans chat)</button>
   <p>Pendant le live : appuie 3 fois en haut à gauche de l'écran pour revenir ici.</p>
 </div>
 </div>
 
-<audio id="music" src="../assets/audio/jinglebells.mp3" loop preload="auto"></audio>
+<audio id="music" src="../assets/audio/jinglebells.mp3?v=2" loop preload="auto"></audio>
 <audio id="sstamp" src="../assets/audio/stamp.mp3" preload="auto"></audio>
 <audio id="spop" src="../assets/audio/pop.mp3" preload="auto"></audio>
 
@@ -177,9 +179,18 @@ const VOX={p:[["papiers1","Papiers, s'il vous plaît !"],["papiers2","Hmm… voy
  ok:[["ok1","Ho ho ! Bienvenue à Petitbourg !"],["ok2","Accepté ! Un habitant de plus !"],["ok3","Entrez, entrez, joyeux Noël !"],["ok4","Parfait ! Le village vous attend !"]],
  no:[["non1","Refoulé ! Revenez avec un cadeau !"],["non2","Hmm… non, pas aujourd'hui !"],["non3","Dehors ! Motif trop louche !"]],
  g:[["cadeau","Un cadeau ? Passez devant, mon ami !"]]};
-const AUD={};Object.values(VOX).flat().forEach(([f])=>{const a=new Audio("../assets/audio/maire/"+f+".mp3");a.preload="auto";AUD[f]=a});
-function say(kind){const [f,t]=pick(VOX[kind]);bubble(t);const a=AUD[f],mu=$("music");try{mu.volume=.1;a.currentTime=0;a.volume=1;a.play().catch(()=>{});a.onended=()=>{mu.volume=.3}}catch(e){}}
-function unlockAudio(){Object.values(AUD).forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})})}
+// lecture fiable sur téléphone : Web Audio, débloqué au toucher de « Démarrer »
+const VBUF={};let ACX=null,vLoaded=0;
+async function loadVoices(){
+  ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();
+  try{await ACX.resume()}catch(e){}
+  const all=Object.values(VOX).flat();
+  await Promise.all(all.map(async([f])=>{if(VBUF[f])return;try{const r=await fetch("../assets/audio/maire/"+f+".mp3?v=2");const b=await r.arrayBuffer();VBUF[f]=await new Promise((ok,ko)=>ACX.decodeAudioData(b,ok,ko));vLoaded++}catch(e){}}));
+  $("vstat").textContent=vLoaded?("🔊 voix du maire prête ("+vLoaded+"/"+all.length+")"):"🔇 voix introuvable";
+}
+function say(kind){const [f,t]=pick(VOX[kind]);bubble(t);const mu=$("music");
+  if(!ACX||!VBUF[f])return; try{if(ACX.state!=="running")ACX.resume();const src=ACX.createBufferSource(),g=ACX.createGain();g.gain.value=1.6;src.buffer=VBUF[f];src.connect(g).connect(ACX.destination);mu.volume=.08;src.onended=()=>{mu.volume=.3};src.start()}catch(e){}}
+function unlockAudio(){loadVoices()}
 const DEMO_N=["lea_77","maxou","sarah.bzh","yanis_off","ines.mtl","tom_23","kenza","noah.rx","jade_sn","lucas.fr","amina","theo_34","mamadou.k","chloe.lyn"];
 const DEMO_M=["je viens pour le concert 🎤","je veux voir le Père Noël","j'apporte des croissants","je cherche du chocolat chaud","je viens jouer au basket 🏀","je veux une maison !","c'est l'anniv de ma mamie","je suis perdu 😂","je veux patiner ⛸️"];
 const CARS=["#ff3348","#2b7de9","#1fc25c","#ffb21f","#9b59ff","#18c6b8","#ff6fd0","#ff7a1f"];
@@ -261,6 +272,7 @@ function start(isDemo){
   if(isDemo)status("🎮 mode démo");else connect(); layout();
 }
 $("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key");
+$("btest").onclick=async()=>{await loadVoices();say("ok")};
 $("bstart").onclick=()=>start(false); $("bdemo").onclick=()=>start(true);
 let taps=0,tt=0;$("hide").onclick=()=>{taps=(Date.now()-tt<700)?taps+1:1;tt=Date.now();if(taps>=3){$("setup").style.display="flex";demo=true;try{ws&&ws.close()}catch(e){}}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{})});
