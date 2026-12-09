@@ -172,7 +172,14 @@ const JOBS=["Boulanger de bûches 🎂","Lutin stagiaire 🧝","Testeur de choco
 const OK=[["VISA ACCORDÉ","Bienvenue !"],["ACCEPTÉ","Le maire valide ✅"],["HABITANT","Officiellement !"]];
 const NO=[["REFOULÉ","Reviens avec un cadeau 🎁"],["REFOULÉ","Motif trop louche 🤨"],["EN ATTENTE","Le maire réfléchit…"]];
 const BIG_OK=["BIENVENUE !","ACCEPTÉ !","JOYEUX NOËL !"],BIG_NO=["REFOULÉ !","DEHORS !","PAS SI VITE !"];
-const SAY_OK=["Bienvenue ! 🎉","Entre, entre !","Joyeux Noël ! 🎄","Un de plus ! 🏡"],SAY_NO=["Hmm… non.","Pas si vite ! ✋","Dehors ! 😤","Papiers louches…"];
+// voix du maire (ElevenLabs, voix Liam) : fichier → texte de la bulle
+const VOX={p:[["papiers1","Papiers, s'il vous plaît !"],["papiers2","Hmm… voyons voir ça…"],["papiers3","Approchez, approchez !"]],
+ ok:[["ok1","Ho ho ! Bienvenue à Petitbourg !"],["ok2","Accepté ! Un habitant de plus !"],["ok3","Entrez, entrez, joyeux Noël !"],["ok4","Parfait ! Le village vous attend !"]],
+ no:[["non1","Refoulé ! Revenez avec un cadeau !"],["non2","Hmm… non, pas aujourd'hui !"],["non3","Dehors ! Motif trop louche !"]],
+ g:[["cadeau","Un cadeau ? Passez devant, mon ami !"]]};
+const AUD={};Object.values(VOX).flat().forEach(([f])=>{const a=new Audio("../assets/audio/maire/"+f+".mp3");a.preload="auto";AUD[f]=a});
+function say(kind){const [f,t]=pick(VOX[kind]);bubble(t);const a=AUD[f],mu=$("music");try{mu.volume=.1;a.currentTime=0;a.volume=1;a.play().catch(()=>{});a.onended=()=>{mu.volume=.3}}catch(e){}}
+function unlockAudio(){Object.values(AUD).forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})})}
 const DEMO_N=["lea_77","maxou","sarah.bzh","yanis_off","ines.mtl","tom_23","kenza","noah.rx","jade_sn","lucas.fr","amina","theo_34","mamadou.k","chloe.lyn"];
 const DEMO_M=["je viens pour le concert 🎤","je veux voir le Père Noël","j'apporte des croissants","je cherche du chocolat chaud","je viens jouer au basket 🏀","je veux une maison !","c'est l'anniv de ma mamie","je suis perdu 😂","je veux patiner ⛸️"];
 const CARS=["#ff3348","#2b7de9","#1fc25c","#ffb21f","#9b59ff","#18c6b8","#ff6fd0","#ff7a1f"];
@@ -205,13 +212,13 @@ async function step(){
   $("pnum").textContent="N° "+String(num).padStart(4,"0"); $("pname").textContent="@"+q.user; $("pmotif").textContent="« "+q.motif+" »";
   $("pjob").textContent=pick(JOBS); $("mrz").textContent=("P<PBG<<"+q.user.toUpperCase().replace(/[^A-Z0-9]/g,"<")+"<<<<<<<<<<<<<<<<<<<<").slice(0,34);
   const a=$("ava"); if(q.avatar){a.style.backgroundImage=`url("${q.avatar}")`;a.textContent=""}else{a.style.backgroundImage="";a.textContent=pick(["😀","😎","🤠","🥳","🧑‍🎄","🤓","😇","🦸"])}
-  p.classList.add("in"); bubble("Papiers, s'il vous plaît…"); await sleep(1900);
+  p.classList.add("in"); say("p"); await sleep(2100);
   const m=q.motif.toLowerCase(), noel=/no[eë]l|sapin|cadeau|p[eè]re|chocolat|concert|maire/.test(m);
   const ok=noel||R()<.78, v=ok?OK[num%3]:NO[num%3];
   st.innerHTML=v[0]+"<small>"+v[1]+"</small>"; st.style.color=st.style.borderColor=ok?"#12923f":"#d11a2a";
-  st.classList.add("on"); play("sstamp",.9); bubble(ok?pick(SAY_OK):pick(SAY_NO)); verdict(ok?pick(BIG_OK):pick(BIG_NO),ok);
+  st.classList.add("on"); play("sstamp",.9); say(ok?"ok":"no"); verdict(ok?pick(BIG_OK):pick(BIG_NO),ok);
   if(ok){confetti();accepted++;store.set(DAY,accepted);$("cnum").textContent=accepted}
-  await sleep(1100);
+  await sleep(1900);
   q.el.querySelector(".tag").style.opacity=0;
   if(ok){$("gate").classList.add("up");await sleep(350);q.el.style.top="16vh";q.el.style.width="4vw";q.el.style.opacity=0}
   else{q.el.style.transform="translateX(-50%) rotate(180deg)";await sleep(500);q.el.style.top="70vh";q.el.style.width="44vw";q.el.style.opacity=0}
@@ -243,13 +250,13 @@ function connect(){
   ws.onopen=()=>status("🟢 chat connecté");
   ws.onmessage=async ev=>{let t=ev.data;if(t instanceof Blob)t=await t.text();let j;try{j=JSON.parse(t)}catch(e){return}
     const out=[];scan(j,out,0);
-    out.forEach(([n,m,av,kind])=>{if(kind==="gift"){lastReal=Date.now();const q=queue.find(x=>x.id===String(n).toLowerCase());if(q&&queue.indexOf(q)>1){queue.splice(queue.indexOf(q),1);queue.splice(1,0,q);layout();bubble("🎁 Priorité !")}else add(n,m,av,true)}else add(n,m,av,true)})};
+    out.forEach(([n,m,av,kind])=>{if(kind==="gift"){lastReal=Date.now();const q=queue.find(x=>x.id===String(n).toLowerCase());if(q&&queue.indexOf(q)>1){queue.splice(queue.indexOf(q),1);queue.splice(1,0,q);layout();say("g")}else add(n,m,av,true)}else add(n,m,av,true)})};
   ws.onclose=e=>{status("🔴 coupé ("+(e.code||"")+") – reconnexion…");if(!demo)setTimeout(connect,5000)};
   ws.onerror=()=>status("🔴 erreur de connexion");
 }
 function start(isDemo){
   demo=isDemo; store.set("pb_user",$("iuser").value.trim()); store.set("pb_key",$("ikey").value.trim());
-  $("setup").style.display="none"; const mu=$("music"); mu.volume=.3; mu.play().catch(()=>{});
+  $("setup").style.display="none"; unlockAudio(); const mu=$("music"); mu.volume=.3; mu.play().catch(()=>{});
   if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});
   if(isDemo)status("🎮 mode démo");else connect(); layout();
 }
