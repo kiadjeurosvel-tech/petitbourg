@@ -246,7 +246,7 @@ async function step(){
   const ok=!bad&&(noel||R()<.78), v=ok?OK[num%3]:NO[num%3];
   st.innerHTML=v[0]+"<small>"+v[1]+"</small>"; st.style.color=st.style.borderColor=ok?"#12923f":"#d11a2a";
   st.classList.add("on"); play("sstamp",.9); say(ok?"ok":"no"); verdict(ok?pick(BIG_OK):pick(BIG_NO),ok);
-  if(ok){confetti();accepted++;store.set(DAY,accepted);$("cnum").textContent=accepted}
+  if(ok){confetti();accepted++;if(!demo)store.set(DAY,accepted);$("cnum").textContent=accepted}
   await sleep(1900);
   q.el.querySelector(".tag").style.opacity=0;
   if(ok){$("gate").classList.add("up");await sleep(350);q.el.style.top="16vh";q.el.style.width="4vw";q.el.style.opacity=0}
@@ -292,7 +292,7 @@ function start(isDemo){
   demo=isDemo; store.set("pb_user",$("iuser").value.trim()); store.set("pb_key",$("ikey").value.trim());
   $("setup").style.display="none"; unlockAudio(); const mu=$("music"); mu.volume=.3; mu.play().catch(()=>{});
   if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});
-  if(isDemo)status("🎮 mode démo");else{if($("idbg").checked)$("dbg").style.display="block";connect()} layout();
+  if(isDemo)status("🎮 mode démo");else{accepted=0;store.set(DAY,0);$("cnum").textContent=0;if($("idbg").checked)$("dbg").style.display="block";connect()} layout();
 }
 $("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key");
 $("btest").onclick=async()=>{unlockAudio();await loadVoices();say("ok");await sleep(2600);await readAloud("Petitbourg village dit : bonjour tout le monde !")};
