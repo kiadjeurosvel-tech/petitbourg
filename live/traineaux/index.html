@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0e1840"><title>La course de traîneaux de Petitbourg</title>
+<style>
+:root{--gold:#ffd54a;--red:#ff3348;--green:#1fc25c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0e1840;font-family:"Arial Black","Arial Rounded MT Bold",system-ui,sans-serif;color:#fff}
+#app{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(180deg,#0e1840 0%,#29407e 28%,#7a9bd6 39%,#e9f1ff 39.2%,#fff 100%)}
+.flake{position:absolute;top:-10px;pointer-events:none;animation:fall linear infinite;z-index:8}
+@keyframes fall{to{transform:translateY(105vh) translateX(25px)}}
+#mts{position:absolute;left:0;right:0;top:30vh;height:18vh;z-index:1}
+#top{position:absolute;top:3.5vh;left:3vw;right:3vw;display:flex;gap:2vw;align-items:center;z-index:7}
+#title{flex:1;min-width:0;background:linear-gradient(180deg,#2f8bff,#1450c8);border:3px solid var(--gold);border-radius:12px;padding:.7vh 2vw;font-size:3.5vw;text-align:center;box-shadow:0 5px 0 #0b2e78;white-space:nowrap}
+#timer{background:#0d0d22d9;border:2px solid var(--gold);border-radius:12px;padding:.4vh 2.4vw;text-align:center;line-height:1.05}
+#timer b{display:block;font-size:5.6vw;color:var(--gold)}#timer span{font-size:2.2vw}
+#status{position:absolute;top:.3vh;right:2vw;font:2.4vw system-ui;background:rgba(0,0,0,.55);padding:.2vh 2vw;border-radius:99px;z-index:10}
+#host{position:absolute;top:11vh;left:3vw;right:3vw;height:14vh;display:flex;gap:3vw;align-items:center;z-index:6}
+#hostbox{width:22vw;height:14vh;background:linear-gradient(180deg,#9fd4ff,#e6f5ff);border:3px solid #222;border-radius:12px;overflow:hidden;position:relative;flex:none;box-shadow:0 4px 0 #0008}
+.mayor{position:absolute;bottom:-14%;left:50%;width:92%;transform:translateX(-50%);transform-origin:50% 100%}
+.mayor.talk{animation:talk .25s 6 alternate}@keyframes talk{to{transform:translateX(-50%) rotate(-5deg) scale(1.04)}}
+#mic{position:absolute;bottom:4%;right:6%;font-size:5vw}
+#bubble{flex:1;background:#fff;color:#16161d;border:3px solid #222;border-radius:14px;padding:1vh 3vw;font-size:3.7vw;min-height:7vh;display:flex;align-items:center;position:relative}
+#bubble:before{content:"";position:absolute;left:-2.2vh;top:40%;border:1.1vh solid transparent;border-right-color:#222}
+#track{position:absolute;left:0;right:0;top:41vh;bottom:24vh;z-index:4}
+.lane{position:absolute;left:3vw;right:3vw;height:7.4vh;border-bottom:2px dashed #b8c8e8}
+.lane .n{position:absolute;left:0;top:.2vh;font-size:2.6vw;color:#5a6a90;font-family:system-ui;font-weight:900}
+#finish{position:absolute;top:0;bottom:0;right:6vw;width:3vw;background:repeating-linear-gradient(0deg,#111 0 1.5vh,#fff 1.5vh 3vh),repeating-linear-gradient(90deg,#111 0 1.5vw,#fff 1.5vw 3vw);background-blend-mode:difference;z-index:3;border:1px solid #333}
+#finish:after{content:"🏁";position:absolute;top:-4vh;left:-1vw;font-size:6vw}
+.sled{position:absolute;left:3vw;width:22vw;height:5.4vh;transition:left .6s cubic-bezier(.3,1.3,.5,1);z-index:5}
+.sled svg{position:absolute;bottom:0;left:0;width:100%;height:4.6vh;transform:scaleX(-1);filter:drop-shadow(0 3px 2px #0005)}
+.sled b{position:absolute;top:1vh;left:100%;margin-left:1vw;font:900 3vw system-ui;background:#fff;color:#16161d;border:2px solid #16161d;border-radius:8px;padding:0 1.6vw;white-space:nowrap;max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+.sled.boost svg{animation:boost .35s 3}@keyframes boost{50%{transform:translateX(1.5vw) scale(1.08)}}
+.sled .fx{position:absolute;left:-6vw;bottom:1vh;font-size:5vw;opacity:0}
+.sled.boost .fx{animation:fx .8s}@keyframes fx{20%{opacity:1}100%{opacity:0;transform:translateX(-6vw)}}
+#board{position:absolute;left:3vw;right:3vw;top:27vh;height:11.5vh;z-index:6;display:flex;gap:2vw}
+.pan{flex:1;background:#0d0d22d9;border:2px solid #4b5cff;border-radius:10px;padding:.6vh 2vw;font:800 2.8vw/1.35 system-ui;overflow:hidden}
+.pan h4{font:900 2.8vw "Arial Black",system-ui;color:#8fa0ff;margin-bottom:.3vh}
+.pan.gold{border-color:var(--gold)}.pan.gold h4{color:var(--gold)}
+.pan div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cta{position:absolute;left:5vw;right:5vw;bottom:17vh;z-index:6;text-align:center;font-size:3.6vw;background:linear-gradient(180deg,#2bd66b,#13a04a);border:2px solid #fff;border-radius:12px;padding:.8vh 2vw;box-shadow:0 4px 0 #0b6a30;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+#big{position:absolute;left:0;right:0;top:52vh;text-align:center;z-index:9;font-size:11vw;-webkit-text-stroke:2px #000;text-shadow:0 6px 0 #000;color:var(--gold);opacity:0;transform:scale(.3);transition:.35s cubic-bezier(.2,1.8,.4,1);pointer-events:none}
+#big.on{opacity:1;transform:scale(1) rotate(-3deg)}
+.conf{position:absolute;width:2vw;height:1vh;z-index:9;animation:conf 1.8s ease-out forwards}
+@keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(720deg);opacity:0}}
+#setup{position:absolute;inset:0;background:rgba(8,12,36,.96);z-index:20;display:flex;flex-direction:column;justify-content:center;padding:6vw;gap:1.8vh;font-family:system-ui}
+#setup h2{color:var(--gold);font:6.5vw "Arial Black",system-ui}
+#setup label{font-size:3.8vw;font-weight:700}
+#setup input[type=text]{width:100%;font-size:4.4vw;padding:1.3vh 3vw;border-radius:10px;border:none;margin-top:.6vh}
+#setup button{font-size:4.8vw;font-weight:900;padding:1.7vh;border:none;border-radius:14px;color:#fff;background:var(--green);box-shadow:0 5px 0 #0b6a30}
+#setup button.alt{background:#3a4fb0;box-shadow:0 5px 0 #1d2a70}
+#setup p{font-size:3.2vw;opacity:.8;line-height:1.4}
+#hide{position:absolute;top:0;left:0;width:12vw;height:6vh;z-index:15}
+#dbg{position:absolute;top:3.2vh;left:2vw;right:2vw;z-index:11;font:2.6vw/1.3 system-ui;background:rgba(0,0,0,.7);color:#9f9;padding:.4vh 2vw;border-radius:8px;white-space:pre-wrap;display:none}
+</style></head><body><div id="app">
+<svg id="mts" viewBox="0 0 100 30" preserveAspectRatio="none"><polygon points="0,30 14,8 26,22 40,2 55,24 68,10 82,26 92,12 100,20 100,30" fill="#c9d8f2"/><polygon points="40,2 45,9 36,9" fill="#fff"/><polygon points="68,10 72,15 64,15" fill="#fff"/><polygon points="14,8 18,13 10,13" fill="#fff"/></svg>
+<div id="status">⚪ hors ligne</div><div id="dbg"></div><div id="hide"></div>
+<div id="top"><div id="title">🛷 GRANDE COURSE DE PETITBOURG</div><div id="timer"><b id="tnum">3:00</b><span>COURSE N°<i id="rnum">1</i></span></div></div>
+<div id="host"><div id="hostbox"><svg id="mayor" class="mayor" viewBox="0 0 60 80"><ellipse cx="30" cy="80" rx="27" ry="24" fill="#7a4a2b"/><ellipse cx="30" cy="80" rx="20" ry="18" fill="#8a5634"/><path d="M14 58 Q30 72 46 58" stroke="#e0b21a" stroke-width="2.2" fill="none"/><circle cx="30" cy="68" r="4.2" fill="#ffd23a" stroke="#b8860b" stroke-width="1.2"/><circle cx="30" cy="35" r="17" fill="#f2c79b"/><ellipse cx="13.5" cy="37" rx="3" ry="4.2" fill="#efb98a"/><ellipse cx="46.5" cy="37" rx="3" ry="4.2" fill="#efb98a"/><path d="M14 30 Q14 20 30 20 Q46 20 46 30 L44 26 Q30 22 16 26Z" fill="#4a2a18"/><rect x="11" y="17" width="38" height="4.5" rx="2.2" fill="#0f0f14"/><rect x="18" y="0" width="24" height="19" rx="2.5" fill="#0f0f14"/><rect x="18" y="13" width="24" height="3.4" fill="#d4a21a"/><ellipse cx="24" cy="33" rx="4.2" ry="4.8" fill="#fff"/><ellipse cx="36" cy="33" rx="4.2" ry="4.8" fill="#fff"/><circle cx="24.6" cy="34" r="2.3" fill="#111"/><circle cx="36.6" cy="34" r="2.3" fill="#111"/><circle cx="25.3" cy="33.2" r=".8" fill="#fff"/><circle cx="37.3" cy="33.2" r=".8" fill="#fff"/><path d="M19.5 27 q4.5 -3 9 0 M31.5 27 q4.5 -3 9 0" stroke="#4a2a14" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="40" rx="2.8" ry="2.4" fill="#e39a72"/><path d="M18 44 q6 -6 12 -1.5 q6 -4.5 12 1.5 q-5.5 4 -12 1 q-6.5 3 -12 -1z" fill="#3e2210"/><path d="M25.5 49 q4.5 3.2 9 0" stroke="#a0302a" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="19.5" cy="42" r="2.3" fill="#ff9a9a" opacity=".55"/><circle cx="40.5" cy="42" r="2.3" fill="#ff9a9a" opacity=".55"/></svg><div id="mic">🎙️</div></div><div id="bubble">Bienvenue à la grande course de traîneaux !</div></div>
+<div id="board"><div class="pan"><h4>🏎️ EN TÊTE</h4><div id="lead"></div></div><div class="pan gold"><h4>🏆 CHAMPIONS DU JOUR</h4><div id="champ"><div>Personne encore…</div></div></div></div>
+<div id="track"><div id="finish"></div></div>
+<div id="cta">💬 Commente = ton traîneau avance · ❤️ Like = TURBO !</div>
+<div id="big"></div>
+<div id="setup"><h2>🛷 Course de traîneaux</h2>
+<p>Même réglage que la douane : ta clé est déjà retenue sur ce téléphone.</p>
+<label>Pseudo TikTok (sans @)<input type="text" id="iuser" autocapitalize="off" autocorrect="off"></label>
+<label>Clé Euler Stream<input type="text" id="ikey" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
+<label style="display:flex;gap:2vw;align-items:center"><input id="iread" type="checkbox" checked style="width:6vw;height:6vw"> Le maire commente la course à voix haute</label>
+<label style="display:flex;gap:2vw;align-items:center"><input id="idbg" type="checkbox" checked style="width:6vw;height:6vw"> Afficher le diagnostic de connexion</label>
+<button id="bstart">▶ Démarrer (chat en direct)</button><button id="bdemo" class="alt">🎮 Mode démo (sans chat)</button>
+<p>Pendant le live : appuie 3 fois en haut à gauche pour revenir ici.</p></div>
+</div>
+<audio id="music" src="../../assets/audio/jinglebells.mp3?v=2" loop preload="auto"></audio>
+<audio id="spop" src="../../assets/audio/pop.mp3" preload="auto"></audio>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),R=Math.random,pick=a=>a[Math.floor(R()*a.length)],sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+for(let i=0;i<34;i++){const f=document.createElement("div");f.className="flake";f.textContent="❄";f.style.left=R()*100+"vw";f.style.fontSize=(7+R()*12)+"px";f.style.opacity=.4+R()*.6;f.style.animationDuration=(6+R()*8)+"s";f.style.animationDelay=(-R()*12)+"s";$("app").appendChild(f)}
+const LC=["#ff3b3b","#ffd54a","#3bd16f","#3b8bff","#ff7ad9","#9b59ff","#ff7a1f","#18c6b8"];
+// ---- voix (téléphone, gratuite)
+const BAD=/(pute|putain|salope|connard|connasse|encul|nique|fdp|ntm|batard|bâtard|pd\b|nazi|n[i1]gg|fuck|bitch|shit|merde|bite\b|chatte|sexe|porn)/i;
+let FRV=null;function pickVoice(){const v=(speechSynthesis.getVoices()||[]).filter(x=>/^fr/i.test(x.lang));FRV=v.find(x=>/male|homme|thomas|daniel|google/i.test(x.name))||v[0]||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+let speaking=false;
+function talk(text,show){$("bubble").textContent=show||text;const m=$("mayor");m.classList.remove("talk");void m.offsetWidth;m.classList.add("talk");
+ return new Promise(res=>{if(!("speechSynthesis" in window)||!$("iread").checked)return setTimeout(res,1500);
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="fr-FR";if(FRV)u.voice=FRV;u.pitch=.75;u.rate=1.1;
+   const mu=$("music");mu.volume=.08;speaking=true;let d=false;const e=()=>{if(!d){d=true;speaking=false;mu.volume=.3;res()}};u.onend=e;u.onerror=e;setTimeout(e,8000);speechSynthesis.speak(u)}catch(x){res()}})}
+const nameOf=r=>r.nick||String(r.id).replace(/[._]+/g," ").replace(/\d+/g,"").trim()||"pilote";
+// ---- course
+const RACE_SEC=180,STEP_COM=4,STEP_LIKE=.6,MAXL=6;
+let racers=new Map(),raceNo=1,left=RACE_SEC,running=false,demo=false,lastLead=null,lastTalk=0,champs=[],lastAct=Date.now();
+const sledSvg=c=>`<svg viewBox="0 0 120 50"><text x="0" y="34" font-size="30">🦌</text><path d="M40 22 H96 Q104 22 104 30 V36 H40Z" fill="${c}" stroke="#222" stroke-width="2"/><path d="M36 44 H104 Q114 44 116 36" stroke="#8a5a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/><line x1="50" y1="36" x2="50" y2="44" stroke="#8a5a2a" stroke-width="3"/><line x1="92" y1="36" x2="92" y2="44" stroke="#8a5a2a" stroke-width="3"/><path d="M34 26 L40 26" stroke="#c0392b" stroke-width="2"/><rect x="70" y="10" width="14" height="12" rx="2" fill="#ffd54a" stroke="#222"/><path d="M77 10 V22 M70 16 H84" stroke="#c0392b" stroke-width="2"/></svg>`;
+function clean(s,n){s=String(s||"").replace(/[<>]/g,"").trim();return s.length>n?s.slice(0,n-1)+"…":s}
+function getRacer(id,nick,real){id=String(id||"").toLowerCase();if(!id)return null;let r=racers.get(id);
+ if(!r){r={id,nick:clean(String(nick||"").replace(/[^\p{L}\p{N} '-]/gu,"").trim(),20),p:0,c:LC[racers.size%LC.length],el:null,last:Date.now()};racers.set(id,r);r.isNew=true}
+ r.last=Date.now();return r}
+function advance(r,amt,boost){if(!running||!r)return;r.p=Math.min(100,r.p+amt);lastAct=Date.now();if(boost&&r.el){r.el.classList.remove("boost");void r.el.offsetWidth;r.el.classList.add("boost")}
+ if(r.p>=100)finish(r);render()}
+function render(){const arr=[...racers.values()].sort((a,b)=>b.p-a.p),show=arr.slice(0,MAXL),tr=$("track"),H=tr.clientHeight,W=tr.clientWidth;
+ for(const r of racers.values()){if(!show.includes(r)&&r.el){r.el.remove();r.el=null}}
+ show.forEach((r,i)=>{if(!r.el){r.el=document.createElement("div");r.el.className="sled";r.el.innerHTML=sledSvg(r.c)+`<div class="fx">💨</div><b>@${clean(r.nick||r.id,14)}</b>`;tr.appendChild(r.el);play("spop",.4)}
+  r.el.style.top=(i*(H/MAXL))+"px";r.el.style.left=`calc(3vw + ${(r.p/100)*(W*0.6)}px)`});
+ $("lead").innerHTML=arr.slice(0,4).map((r,i)=>`<div>${["🥇","🥈","🥉","4."][i]} @${clean(r.nick||r.id,13)} · ${Math.floor(r.p)}%</div>`).join("")||"<div>Commente pour partir !</div>";
+ const lead=arr[0];if(lead&&lead.p>8&&lead!==lastLead&&Date.now()-lastTalk>6000&&!speaking){lastLead=lead;lastTalk=Date.now();talk(pick(["Et c'est "+nameOf(lead)+" qui prend la tête !",nameOf(lead)+" passe en première position !","Attention, "+nameOf(lead)+" est devant tout le monde !"]))}}
+function confetti(){for(let i=0;i<60;i++){const c=document.createElement("div");c.className="conf";c.style.background=pick(LC);c.style.left="50vw";c.style.top="55vh";c.style.setProperty("--dx",(R()*100-50)+"vw");c.style.setProperty("--dy",(R()*-50+10)+"vh");$("app").appendChild(c);setTimeout(()=>c.remove(),2000)}}
+function big(t){const b=$("big");b.textContent=t;b.classList.add("on");setTimeout(()=>b.classList.remove("on"),2500)}
+async function finish(w){if(!running)return;running=false;
+ champs.unshift({name:w?(w.nick||w.id):"—",race:raceNo});if(!demo&&w){const k="pb_champs_"+new Date().toDateString();store.set(k,JSON.stringify(champs.slice(0,8)))}
+ $("champ").innerHTML=champs.slice(0,5).map(c=>`<div>🏆 Course ${c.race} : @${clean(c.name,13)}</div>`).join("");
+ if(w){confetti();big("🏆 "+clean(w.nick||w.id,12)+" !");await talk("Et le vainqueur de la course numéro "+raceNo+" est… "+nameOf(w)+" ! Bravo champion !","🏆 Victoire de @"+clean(w.nick||w.id,14)+" !")}
+ else await talk("Fin du temps ! Personne n'a franchi la ligne… On recommence !");
+ await sleep(2500);for(let s=10;s>0;s--){$("tnum").textContent="0:"+String(s).padStart(2,"0");if(s===10)talk("Nouvelle course dans dix secondes ! Commentez pour être sur la ligne de départ !","⏱️ Nouvelle course dans 10 s…");await sleep(1000)}
+ newRace()}
+function newRace(){for(const r of racers.values()){if(r.el)r.el.remove()}racers=new Map();lastLead=null;raceNo++;$("rnum").textContent=raceNo;left=RACE_SEC;running=true;big("🚦 PARTEZ !");talk("Trois, deux, un… partez ! Commentez pour avancer, likez pour le turbo !","🚦 PARTEZ ! Commente pour avancer !");render()}
+setInterval(()=>{if(!running)return;left--;$("tnum").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+ if(left<=0){const arr=[...racers.values()].sort((a,b)=>b.p-a.p);finish(arr[0]&&arr[0].p>0?arr[0]:null)}
+ else if(left===30)talk("Plus que trente secondes ! Tout le monde commente !","⏰ Plus que 30 secondes !")},1000);
+// animation quand personne n'écrit
+const IDLE=["Écrivez un commentaire pour faire avancer votre traîneau !","Likez le live : chaque like donne un turbo à votre traîneau !","Qui va gagner la course ? Écrivez votre prénom pour participer !","Un abonné égale un habitant de Petitbourg ! Abonnez-vous !","Les rennes s'impatientent… Commentez !"];
+setInterval(()=>{if(!running||speaking||$("setup").style.display!=="none"||Date.now()-lastAct<15000)return;lastAct=Date.now();talk(pick(IDLE))},2000);
+// événements
+function onComment(id,nick,text){const r=getRacer(id,nick,true);if(!r)return;
+ if(r.isNew){r.isNew=false;if(!speaking&&Date.now()-lastTalk>3000){lastTalk=Date.now();talk("Bienvenue sur la ligne de départ, "+nameOf(r)+" !")}}
+ advance(r,STEP_COM+(BAD.test(text)?-STEP_COM:0),false)}
+function onLike(id,nick,n){const r=getRacer(id,nick,true);if(!r)return;r.isNew=false;advance(r,Math.min(10,STEP_LIKE*(n||1)),true)}
+// démo
+const DN=["lea","maxou","sarah","yanis","ines","tom","kenza","noah","jade","lucas"];
+setInterval(()=>{if(!demo||!running)return;const n=pick(DN);R()<.6?onComment(n,n.charAt(0).toUpperCase()+n.slice(1),"go"):onLike(n,n.charAt(0).toUpperCase()+n.slice(1),Math.ceil(R()*8))},700);
+// ---- chat TikTok (Euler Stream, non officiel)
+let ws=null,NMSG=0,NCOM=0;function status(t){$("status").textContent=t}function dbg(t){$("dbg").textContent=t}
+function userOf(o){const u=o&&(o.user||o.author||o.sender);if(u&&typeof u==="object"&&(u.uniqueId||u.unique_id||u.nickname))return{id:u.uniqueId||u.unique_id||u.nickname,nick:u.nickname||""};return null}
+function walk(o,out,d,type){if(!o||typeof o!=="object"||d>8)return;if(Array.isArray(o)){o.forEach(x=>walk(x,out,d+1,type));return}
+ const t=o.type||type||"",u=userOf(o);
+ if(u){if(typeof o.comment==="string"||typeof o.content==="string")out.push(["c",u,o.comment||o.content]);
+  else if(/like/i.test(t)||o.likeCount!=null||o.count!=null&&/like/i.test(Object.keys(o).join()))out.push(["l",u,Number(o.likeCount||o.count||1)]);
+  else if(/gift/i.test(t)||/gift/i.test(Object.keys(o).join()))out.push(["l",u,15])}
+ for(const k in o)if(o[k]&&typeof o[k]==="object")walk(o[k],out,d+1,t)}
+function connect(){const user=$("iuser").value.trim().replace(/^@/,""),key=$("ikey").value.trim();if(!user){status("⚠️ pseudo manquant");return}
+ try{ws&&ws.close()}catch(e){}status("🟡 connexion…");
+ try{ws=new WebSocket("wss://ws.eulerstream.com?uniqueId="+encodeURIComponent(user)+(key?"&apiKey="+encodeURIComponent(key):""))}catch(e){status("🔴 erreur");return}
+ ws.onopen=()=>{status("🟢 chat connecté");dbg("connecté à @"+user)};
+ ws.onmessage=async ev=>{NMSG++;let t=ev.data;if(t instanceof Blob)t=await t.text();let j;try{j=JSON.parse(t)}catch(e){return}
+  const out=[];walk(j,out,0,"");out.forEach(([k,u,v])=>{if(k==="c"){NCOM++;onComment(u.id,u.nick,v)}else onLike(u.id,u.nick,v)});dbg("messages : "+NMSG+" · commentaires : "+NCOM)};
+ ws.onclose=e=>{const W={4404:"tu n'es pas (encore) en LIVE",4401:"clé ou pseudo refusé",4429:"trop de connexions, attends 1 min",4005:"live terminé"};status("🔴 coupé ("+e.code+")");dbg("❌ code "+e.code+" : "+(W[e.code]||"inconnu")+"\nnouvel essai dans 5 s…");if(!demo)setTimeout(connect,5000)};
+}
+function play(id,v){const a=$(id);if(!a)return;try{a.currentTime=0;a.volume=v||1;a.play().catch(()=>{})}catch(e){}}
+function start(isDemo){demo=isDemo;store.set("pb_user",$("iuser").value.trim());store.set("pb_key",$("ikey").value.trim());$("setup").style.display="none";
+ const mu=$("music");mu.volume=.3;mu.play().catch(()=>{});try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}
+ if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});
+ if(isDemo)status("🎮 mode démo");else{if($("idbg").checked)$("dbg").style.display="block";connect()}
+ raceNo=0;newRace()}
+$("iuser").value=store.get("pb_user")||"petitbourg.village";$("ikey").value=store.get("pb_key");
+try{champs=JSON.parse(store.get("pb_champs_"+new Date().toDateString())||"[]")}catch(e){}
+if(champs.length)$("champ").innerHTML=champs.slice(0,5).map(c=>`<div>🏆 Course ${c.race} : @${clean(c.name,13)}</div>`).join("");
+$("bstart").onclick=()=>start(false);$("bdemo").onclick=()=>start(true);
+let taps=0,tt=0;$("hide").onclick=()=>{taps=(Date.now()-tt<700)?taps+1:1;tt=Date.now();if(taps>=3){$("setup").style.display="flex";running=false;demo=true;try{ws&&ws.close()}catch(e){}}};
+</script></body></html>
