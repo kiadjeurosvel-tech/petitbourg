@@ -106,6 +106,7 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 <div id="lights"></div>
 <div id="status">⚪ hors ligne</div>
 <div id="hide"></div>
+<div id="dbg" style="position:absolute;top:3.2vh;left:2vw;right:2vw;z-index:11;font:2.6vw/1.3 system-ui;background:rgba(0,0,0,.7);color:#9f9;padding:.4vh 2vw;border-radius:8px;white-space:pre-wrap;display:none"></div>
 <div id="top">
   <div id="title">🎄 DOUANE DE PETITBOURG</div>
   <div id="count"><b id="cnum">0</b><span>NOUVEAUX<br>HABITANTS</span></div>
@@ -146,6 +147,7 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
   <label>Pseudo TikTok (sans @)<input id="iuser" value="petitbourg.village" autocapitalize="off" autocorrect="off"></label>
   <label>Clé Euler Stream<input id="ikey" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
   <label style="display:flex;gap:2vw;align-items:center"><input id="iread" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> Le maire lit les commentaires à voix haute</label>
+  <label style="display:flex;gap:2vw;align-items:center"><input id="idbg" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> Afficher le diagnostic de connexion (pour les tests)</label>
   <button id="btest" class="alt">🔊 Tester la voix du maire</button>
   <p id="vstat">Voix du maire : appuie sur « Tester » pour vérifier le son.</p>
   <button id="bstart">▶ Démarrer (chat en direct)</button>
@@ -258,6 +260,7 @@ setInterval(()=>{$("idle").style.opacity=(!queue.length&&!busy)?1:0},300);
 setInterval(()=>{if(demo&&queue.length<3)add(pick(DEMO_N)+"_"+Math.floor(R()*90+10),pick(DEMO_M),null,false)},3500);
 
 function status(t){$("status").textContent=t}
+let NMSG=0,NCOM=0;function dbg(t){const d=$("dbg");if(d)d.textContent=t}
 function scan(o,out,d){
   if(!o||typeof o!=="object"||d>8)return;
   if(Array.isArray(o)){o.forEach(x=>scan(x,out,d+1));return}
@@ -275,18 +278,21 @@ function connect(){
   if(!user){status("⚠️ pseudo manquant");return}
   try{ws&&ws.close()}catch(e){} status("🟡 connexion…");
   try{ws=new WebSocket("wss://ws.eulerstream.com?uniqueId="+encodeURIComponent(user)+(key?"&apiKey="+encodeURIComponent(key):""))}catch(e){status("🔴 erreur");return}
-  ws.onopen=()=>status("🟢 chat connecté");
-  ws.onmessage=async ev=>{let t=ev.data;if(t instanceof Blob)t=await t.text();let j;try{j=JSON.parse(t)}catch(e){return}
-    const out=[];scan(j,out,0);
+  ws.onopen=()=>{status("🟢 chat connecté");dbg("connecté à @"+user+", en attente des messages…")};
+  ws.onmessage=async ev=>{NMSG++;let t=ev.data;if(t instanceof Blob)t=await t.text();let j;try{j=JSON.parse(t)}catch(e){dbg("message non lisible ("+String(t).length+" car.)");return}
+    const types=(j&&j.messages?j.messages.map(m=>m.type||m.event||"?"):[Object.keys(j||{}).join(",")]).join(" ");
+    const out=[];scan(j,out,0);NCOM+=out.length;
+    dbg("messages reçus : "+NMSG+" · commentaires lus : "+NCOM+"\ndernier : "+types.slice(0,120)+(out.length?"":"\n"+JSON.stringify(j).slice(0,160)));
     out.forEach(([n,m,av,kind])=>{if(kind==="gift"){lastReal=Date.now();const q=queue.find(x=>x.id===String(n).toLowerCase());if(q&&queue.indexOf(q)>1){queue.splice(queue.indexOf(q),1);queue.splice(1,0,q);layout();say("g")}else add(n,m,av,true)}else add(n,m,av,true)})};
-  ws.onclose=e=>{status("🔴 coupé ("+(e.code||"")+") – reconnexion…");if(!demo)setTimeout(connect,5000)};
+  ws.onclose=e=>{const W={4404:"tu n'es pas (encore) en LIVE sur ce compte",4401:"clé ou pseudo refusé (vérifie la clé Euler)",4429:"trop de connexions, attends 1 minute",4005:"le live est terminé",4500:"TikTok a coupé la connexion",4556:"TikTok ne répond pas",4557:"live introuvable",1011:"erreur du serveur Euler",1006:"connexion bloquée (réseau ou clé)"};
+    status("🔴 coupé ("+(e.code||"")+")");dbg("❌ code "+e.code+" : "+(W[e.code]||"raison inconnue")+(e.reason?" – "+e.reason:"")+"\nnouvel essai dans 5 s…");if(!demo)setTimeout(connect,5000)};
   ws.onerror=()=>status("🔴 erreur de connexion");
 }
 function start(isDemo){
   demo=isDemo; store.set("pb_user",$("iuser").value.trim()); store.set("pb_key",$("ikey").value.trim());
   $("setup").style.display="none"; unlockAudio(); const mu=$("music"); mu.volume=.3; mu.play().catch(()=>{});
   if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});
-  if(isDemo)status("🎮 mode démo");else connect(); layout();
+  if(isDemo)status("🎮 mode démo");else{if($("idbg").checked)$("dbg").style.display="block";connect()} layout();
 }
 $("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key");
 $("btest").onclick=async()=>{unlockAudio();await loadVoices();say("ok");await sleep(2600);await readAloud("Petitbourg village dit : bonjour tout le monde !")};
