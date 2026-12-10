@@ -40,10 +40,10 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 #idle{position:absolute;left:6vw;right:6vw;top:15vh;z-index:6;text-align:center;background:#0d0d22d9;border:3px solid var(--gold);border-radius:16px;padding:2vh 3vw;font-size:5.4vw;color:var(--gold);transition:opacity .4s}
 #idle small{color:#fff;font-size:3.8vw;font-family:system-ui;font-weight:800}
 #verdict.on{opacity:1;transform:scale(1) rotate(-4deg)}
-#wait{position:absolute;top:36.5vh;left:3vw;z-index:6;font-size:2.7vw;background:#0d0d22d9;border:2px solid #4b5cff;padding:.7vh 2.4vw;border-radius:10px;width:36vw}
+#wait{position:absolute;top:36.5vh;left:22vw;z-index:6;font-size:2.6vw;background:#0d0d22d9;border:2px solid #4b5cff;padding:.7vh 2vw;border-radius:10px;width:32vw}
 #wait b{color:#8fa0ff;font-size:2.6vw}
 #wait div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:system-ui;font-weight:800;margin-top:.2vh}
-#cta{position:absolute;top:36.5vh;right:3vw;z-index:6;font-size:3vw;background:linear-gradient(180deg,#2bd66b,#13a04a);padding:.9vh 2.4vw;border-radius:12px;box-shadow:0 4px 0 #0b6a30;text-align:center;width:44vw;animation:pulse 1.4s infinite;border:2px solid #fff}
+#cta{position:absolute;top:36.5vh;right:2vw;z-index:6;font-size:2.8vw;background:linear-gradient(180deg,#2bd66b,#13a04a);padding:.9vh 2.4vw;border-radius:12px;box-shadow:0 4px 0 #0b6a30;text-align:center;width:41vw;animation:pulse 1.4s infinite;border:2px solid #fff}
 @keyframes pulse{50%{transform:scale(1.06)}}
 #scene{position:absolute;left:0;right:0;top:44vh;bottom:0;z-index:4}
 .car{position:absolute;left:50%;width:26vw;transform:translateX(-50%);transition:top .9s cubic-bezier(.3,.9,.4,1),width .9s cubic-bezier(.3,.9,.4,1),transform .9s,opacity .6s}
@@ -69,6 +69,12 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 #mayor{position:absolute;bottom:-12%;left:50%;width:78%;transform:translateX(-50%);transform-origin:50% 100%}
 #mayor.talk{animation:talk .25s 5 alternate}
 @keyframes talk{to{transform:translateX(-50%) rotate(-5deg) scale(1.04)}}
+#sec{position:absolute;top:36vh;left:2vw;width:18vw;height:10vh;z-index:6;background:linear-gradient(180deg,#ffe9ef,#fff);border:3px solid #222;border-radius:12px;overflow:hidden;box-shadow:0 4px 0 #0007}
+#sec .secr{position:absolute;bottom:-16%;left:50%;width:90%;transform:translateX(-50%);transform-origin:50% 100%}
+#sec .secr.talk{animation:talk2 .22s 8 alternate}@keyframes talk2{to{transform:translateX(-50%) scale(1.05) rotate(3deg)}}
+#sec b{position:absolute;top:0;left:0;right:0;background:#c8102e;font-size:2.2vw;text-align:center;line-height:2.2vh}
+#sbub{position:absolute;top:47vh;left:2vw;right:33vw;z-index:9;background:#fff;color:#16161d;border:3px solid #c8102e;border-radius:14px;padding:.8vh 3vw;font:800 3.4vw/1.3 system-ui;opacity:0;transform:translateY(1vh);transition:.25s}
+#sbub.on{opacity:1;transform:none}#sbub i{color:#c8102e;font-style:normal}
 #bubble{position:absolute;top:-1vh;right:30vw;background:#fff;color:var(--ink);font-size:3.6vw;padding:.8vh 3vw;border-radius:14px;z-index:9;opacity:0;transform:scale(.5);transition:.22s cubic-bezier(.3,1.6,.5,1);border:2px solid #222;white-space:nowrap}
 #bubble.on{opacity:1;transform:scale(1)}
 #bubble:after{content:"";position:absolute;top:30%;right:-2vh;border:1.2vh solid transparent;border-left-color:#fff}
@@ -106,6 +112,7 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 <div id="lights"></div>
 <div id="status">⚪ hors ligne</div>
 <div id="hide"></div>
+<div id="sbub"></div>
 <div id="dbg" style="position:absolute;top:3.2vh;left:2vw;right:2vw;z-index:11;font:2.6vw/1.3 system-ui;background:rgba(0,0,0,.7);color:#9f9;padding:.4vh 2vw;border-radius:8px;white-space:pre-wrap;display:none"></div>
 <div id="top">
   <div id="title">🎄 DOUANE DE PETITBOURG</div>
@@ -131,6 +138,7 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 <div id="wait"><b>🚗 FILE D'ATTENTE</b><div id="wlist"></div></div>
 <div id="cta">💬 COMMENTE<br>pour entrer à Petitbourg !</div>
 
+<div id="sec"><b>SECRÉTAIRE</b><svg class="secr" viewBox="0 0 60 80"><path d="M8 80 Q10 54 30 52 Q50 54 52 80Z" fill="#c8102e"/><path d="M14 66 H46" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 3"/><path d="M24 52 L30 60 L36 52" fill="#fff"/><ellipse cx="30" cy="30" rx="18" ry="19" fill="#5a3218"/><circle cx="30" cy="10" r="8" fill="#5a3218"/><circle cx="30" cy="34" r="14" fill="#f5cda6"/><path d="M16 28 Q20 16 30 18 Q40 16 44 28 Q38 22 30 23 Q22 22 16 28Z" fill="#5a3218"/><circle cx="24.5" cy="33" r="4.6" fill="none" stroke="#c8102e" stroke-width="1.6"/><circle cx="35.5" cy="33" r="4.6" fill="none" stroke="#c8102e" stroke-width="1.6"/><path d="M29 33 H31" stroke="#c8102e" stroke-width="1.6"/><circle cx="24.5" cy="33.5" r="1.8" fill="#222"/><circle cx="35.5" cy="33.5" r="1.8" fill="#222"/><path d="M25 42 Q30 46 35 42" stroke="#c0392b" stroke-width="2" fill="#e85a6a" stroke-linecap="round"/><circle cx="20" cy="39" r="2.2" fill="#ff9a9a" opacity=".6"/><circle cx="40" cy="39" r="2.2" fill="#ff9a9a" opacity=".6"/><path d="M14 34 Q14 18 30 18 Q46 18 46 34" stroke="#333" stroke-width="2" fill="none"/><rect x="11" y="31" width="5" height="8" rx="2" fill="#333"/><path d="M14 39 Q16 46 24 46" stroke="#333" stroke-width="1.6" fill="none"/><circle cx="24" cy="46" r="1.6" fill="#333"/></svg></div>
 <div id="scene">
   <div id="post"></div>
   <div id="gate"></div>
@@ -146,7 +154,7 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
   <p>Réglage à faire une seule fois. La clé reste sur ce téléphone.</p>
   <label>Pseudo TikTok (sans @)<input id="iuser" value="petitbourg.village" autocapitalize="off" autocorrect="off"></label>
   <label>Clé Euler Stream<input id="ikey" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
-  <label style="display:flex;gap:2vw;align-items:center"><input id="iread" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> Le maire lit les commentaires à voix haute</label>
+  <label style="display:flex;gap:2vw;align-items:center"><input id="iread" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> La secrétaire lit les commentaires à voix haute</label>
   <label style="display:flex;gap:2vw;align-items:center"><input id="idbg" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> Afficher le diagnostic de connexion (pour les tests)</label>
   <button id="btest" class="alt">🔊 Tester la voix du maire</button>
   <p id="vstat">Voix du maire : appuie sur « Tester » pour vérifier le son.</p>
@@ -166,7 +174,7 @@ const AUDIO_BASE="../assets/audio/";
 const $=id=>document.getElementById(id), R=Math.random, pick=a=>a[Math.floor(R()*a.length)];
 
 // playlist aléatoire (sans répéter le même morceau deux fois de suite)
-const PL=["jinglebells","noel","noel2","chanson_noel","theme","theme2","concert"];let plLast="";
+const PL=["jinglebells","chanson_noel","concert"];let plLast="";
 function nextTrack(){const mu=$("music");let t;do{t=pick(PL)}while(t===plLast&&PL.length>1);plLast=t;mu.src=AUDIO_BASE+t+".mp3?v=3";mu.play().catch(()=>{})}
 const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const LC=["#ff3b3b","#ffd54a","#3bd16f","#3b8bff","#ff7ad9"];
@@ -217,7 +225,18 @@ const FAQ=[[/combien/i,"__COUNT__"],[/qui es[- ]?tu|t.es qui|tu es qui|c.est qui
 const isQ=t=>/\?|^\s*(qui|quoi|comment|pourquoi|quand|o[uù]|combien|est[- ]ce|c.est quoi|tu |vous )/i.test(t);
 const isHi=t=>/^\s*(salut|bonjour|bonsoir|coucou|hello|hey|yo|wesh|cc|slt)\b[\s!.]*\S{0,12}$/i.test(t);
 function answer(t){for(const[r,a]of FAQ)if(r.test(t))return a==="__COUNT__"?("Aujourd'hui, "+accepted+" nouveaux habitants sont déjà entrés à Petitbourg !"):a;return "Excellente question ! Je la note pour le conseil municipal de Petitbourg."}
-const IDLE=["Habitants de Petitbourg ! Écrivez un commentaire pour faire entrer votre voiture dans le village !",
+const IDLE=[
+ "Bonsoir à tous ! Ici la secrétaire de la mairie. La douane de Petitbourg est ouverte !",
+ "Vous venez d'arriver ? Bienvenue ! Écrivez un commentaire et votre voiture passe la frontière !",
+ "Le maire attend ses nouveaux habitants. Qui sera le prochain ?",
+ "Petit rappel : le commentaire le plus liké sous chaque vidéo devient la loi du village !",
+ "Partagez le live à vos amis, ils pourront devenir habitants eux aussi !",
+ "Racontez-moi votre journée en commentaire, je la lis au maire !",
+ "Il neige à Petitbourg ce soir ! Qui veut un chocolat chaud ? Écrivez-le en commentaire !",
+ "Le Père Noël est dans le village ! Écrivez votre souhait de Noël en commentaire !",
+ "Les passeports sont prêts, il ne manque plus que vous ! Commentez !",
+ "Allez, on fait monter les likes pour réchauffer le village !",
+"Habitants de Petitbourg ! Écrivez un commentaire pour faire entrer votre voiture dans le village !",
  "Abonnez-vous ! Un abonné égale un habitant de Petitbourg !",
  "La douane est ouverte ! Qui veut devenir habitant ? Écrivez en commentaire !",
  "Dites-moi d'où vous venez, je tamponne votre passeport !",
@@ -225,16 +244,18 @@ const IDLE=["Habitants de Petitbourg ! Écrivez un commentaire pour faire entrer
  "Likez le live pour réchauffer le village, il fait froid ici !",
  "__COUNT__"];
 let lastAct=Date.now(),idleBusy=false;
-setInterval(async()=>{if(demo||idleBusy||busy||queue.length||$("setup").style.display!=="none"||Date.now()-lastAct<18000)return;
+setInterval(async()=>{if(demo||idleBusy||busy||queue.length||$("setup").style.display!=="none"||Date.now()-lastAct<3500)return;
   idleBusy=true;let l=pick(IDLE);if(l==="__COUNT__")l=accepted?("Déjà "+accepted+" nouveaux habitants aujourd'hui ! Et toi, tu viens ?"):"Personne à la douane… Sois le premier habitant du jour !";
-  bubble(l.length>40?l.slice(0,38)+"…":l);await readAloud(l);lastAct=Date.now();idleBusy=false},2000);
+  await readAloud(l);lastAct=Date.now();idleBusy=false},1000);
 // lecture des commentaires à voix haute (voix du téléphone, gratuite)
 const BAD=/(pute|putain|salope|connard|connasse|encul|nique|fdp|ntm|batard|bâtard|pd\b|nazi|n[i1]gg|fuck|bitch|shit|merde|bite\b|chatte|sexe|porn|http|www\.|\.com)/i;
-let FRV=null;function pickVoice(){const v=(speechSynthesis.getVoices()||[]).filter(x=>/^fr/i.test(x.lang));FRV=v.find(x=>/male|homme|thomas|daniel|google/i.test(x.name))||v[0]||null}
+let FRV=null;function pickVoice(){const v=(speechSynthesis.getVoices()||[]).filter(x=>/^fr/i.test(x.lang));FRV=v.find(x=>/amélie|amelie|audrey|aurélie|aurelie|marie|julie|léa|lea|céline|celine|virginie|female|femme|denise|hortense|google français|fr-fr-x-frc|fr-fr-x-vlf/i.test(x.name))||v[0]||null}
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function speakName(u){return String(u).replace(/[._]+/g," ").replace(/\d+/g,"").trim()||"voyageur"}
-function readAloud(text){return new Promise(res=>{if(!("speechSynthesis" in window)||!$("iread").checked)return res();
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="fr-FR";if(FRV)u.voice=FRV;u.pitch=.75;u.rate=1.05;u.volume=1;
+function secShow(t){const b=$("sbub");b.innerHTML="<i>Secrétaire :</i> "+String(t).replace(/[<>]/g,"");b.classList.add("on");const m=document.querySelector("#sec .secr");m.classList.remove("talk");void m.offsetWidth;m.classList.add("talk")}
+function secHide(){$("sbub").classList.remove("on")}
+function readAloud(text){secShow(text);return new Promise(res0=>{const res=()=>{setTimeout(secHide,600);res0()};if(!("speechSynthesis" in window)||!$("iread").checked)return res();
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="fr-FR";if(FRV)u.voice=FRV;u.pitch=1.08;u.rate=1.05;u.volume=1;
   const mu=$("music");mu.volume=.08;let done=false;const end=()=>{if(!done){done=true;mu.volume=.3;res()}};u.onend=end;u.onerror=end;setTimeout(end,9000);speechSynthesis.speak(u)}catch(e){res()}})}
 function unlockAudio(){loadVoices();try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 const DEMO_N=["lea_77","maxou","sarah.bzh","yanis_off","ines.mtl","tom_23","kenza","noah.rx","jade_sn","lucas.fr","amina","theo_34","mamadou.k","chloe.lyn"];
@@ -272,7 +293,7 @@ async function step(){
   p.classList.add("in"); lastAct=Date.now(); while(idleBusy)await sleep(200);
   const nick=q.nick||speakName(q.user), rush=queue.length>4, txt=q.motif.replace(/[«»"]/g,"");
   const bad=BAD.test(q.motif);
-  await readAloud("Salut "+nick+" !"); if(!rush) await say("p");
+  await readAloud("Monsieur le maire, voici "+nick+" !"); if(!rush) await say("p");
   if(bad){$("pmotif").textContent="« ✂️ censuré par la mairie »";await readAloud("Hum… ce message est censuré par la mairie !")}
   else if(isHi(txt)){bubble("Salut "+clean(nick,14)+" ! 👋");await readAloud("Bienvenue à toi, "+nick+" !")}
   else if(isQ(txt)){await readAloud(nick+" demande : "+txt);const a=answer(txt);bubble(a.length>40?a.slice(0,38)+"…":a);await readAloud(a)}
@@ -283,7 +304,7 @@ async function step(){
   st.innerHTML=v[0]+"<small>"+v[1]+"</small>"; st.style.color=st.style.borderColor=ok?"#12923f":"#d11a2a";
   st.classList.add("on"); play("sstamp",.9); verdict(ok?pick(BIG_OK):pick(BIG_NO),ok); await say(ok?"ok":"no");
   if(ok){confetti();accepted++;if(!demo)store.set(DAY,accepted);$("cnum").textContent=accepted}
-  if(!rush)await readAloud(ok?("Bienvenue "+nick+", tu es l'habitant numéro "+accepted+" de Petitbourg !"):("Désolé "+nick+", retente ta chance avec un autre commentaire !"));
+  if(!rush)await readAloud(ok?("C'est noté ! "+nick+" est l'habitant numéro "+accepted+" de Petitbourg !"):("Désolée "+nick+", retente ta chance avec un autre commentaire !"));
   else await sleep(600);
   q.el.querySelector(".tag").style.opacity=0;
   if(ok){$("gate").classList.add("up");await sleep(350);q.el.style.top="16vh";q.el.style.width="4vw";q.el.style.opacity=0}
