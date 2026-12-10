@@ -71,6 +71,9 @@ used = {(v[1], v[2]) for v in LOTS.values()}
 roots, pos = {}, {}
 for k, (fn, i, j, kw) in LOTS.items():
     r = fn(k, **kw); x, y = P(i, j); r.location = (x, y, 0); roots[k] = r; pos[k] = (x, y)
+ARM = None
+if "frontiere" in roots:
+    ARM = L.barriere("barriere_arm"); ARM.location = (pos["frontiere"][0] - 6, pos["frontiere"][1], 1.55)
 for i in range(-3, 4):
     for j in range(0, 9):
         if (i, j) in used or (EP.get("xmas") and (i, j) == (0, 3)): continue
@@ -122,7 +125,14 @@ if EP.get("santa_at"):   # le Père Noël (avec sa hotte)
 mk("xy", "Xy", lotp("terrain", -2, 0), coat=(.2, .7, .3), hair=hair(0), pants=(1, 1, 1), number=10)
 for _k, _d in enumerate(EP.get("people", [])):
     _r, _c = divmod(_k % 12, 6)
-    mk("p%d" % _k, _d["tag"], lotp(_d.get("lot", "mairie"), -13 + _c * 5.2 + (_r % 2) * 2.2, -11.5 - _r * 4.2)[:2], coat=tuple(_d["coat"]), hair=hair(_k), pants=(.2, .2, .3))
+    _at = lotp(_d["at"][0], _d["at"][1], _d["at"][2]) if _d.get("at") else lotp(_d.get("lot", "mairie"), -13 + _c * 5.2 + (_r % 2) * 2.2, -11.5 - _r * 4.2)[:2]
+    _p = mk("p%d" % _k, _d["tag"], _at, coat=tuple(_d["coat"]), hair=tuple(_d["hair"]) if _d.get("hair") else hair(_k), pants=tuple(_d.get("pants", (.2, .2, .3))), s=_d.get("s", 1.0))
+    if _d.get("crown"): C["crown%d" % _k] = L.crown(_p, 1.84 * _d.get("s", 1.0), _d.get("s", 1.0))
+if EP.get("fans"):   # public qui applaudit de chaque côté du tapis rouge
+    _fl, _fx, _fy = EP["fans"]["at"]; _cc = [(.9, .3, .3), (.3, .6, .9), (.95, .8, .2), (.4, .8, .4), (.8, .4, .8), (.95, .55, .2), (.3, .85, .85)]
+    for i in range(EP["fans"].get("n", 12)):
+        _sd = -1 if i % 2 else 1; _row = i // 2
+        mk("fan%d" % i, None, lotp(_fl, _fx + _sd * (4.2 + (_row % 2) * 1.6), _fy - _row * 2.4), coat=_cc[i % 7], hair=hair(i + 1), pants=(.2, .2, .3))
 mk("evan", "Coach Evan", (sx - 11, sy - 12), coat=(.1, .1, .12), pants=(.1, .1, .12), hair=hair(1))
 mk("archi", "Architecte @fan_2napoleon", (-6, 311), coat=(.3, .3, .35), hair=hair(3))
 mk("gilet", "@billiejean130", (6, 311), coat=(1, .85, .1), hair=hair(2))
@@ -315,6 +325,23 @@ for si, s in enumerate(scenes):
             if isinstance(mp, str): mx, my = lotp(mp, -2.6, -7.5)
             else: mx, my = mp[0], mp[1]
             mayor.location = (mx, my, 0); kf(mayor, "location", a, None, 'CONSTANT', 0); kf(mayor, "location", a, None, 'CONSTANT', 1)
+# déplacements (téléportation à une coupe de plan) et barrière
+_moved = {}
+for si, s in enumerate(scenes):
+    f0 = F(TS[si]["t0"]); f1 = F(TS[si]["t1"])
+    for cid, mv in list(s.get("move", {}).items()) + [(m_[0], m_[1:]) for m_ in s.get("moves", [])]:
+        o = C[cid]
+        if cid not in _moved:
+            _moved[cid] = 1; kf(o, "location", 1, None, 'CONSTANT', 0); kf(o, "location", 1, None, 'CONSTANT', 1)
+        if len(mv) > 3 and mv[3] == "shot2":   # au début du 2e plan de la scène
+            _w = [sh.get("w", 1) for sh in s["shots"]]; fm = f0 + int((f1 - f0) * _w[0] / sum(_w))
+        else: fm = f0 + int(round(mv[3] * FPS)) if len(mv) > 3 else f0
+        x_, y_ = lotp(mv[0], mv[1], mv[2]); o.location.x, o.location.y = x_, y_
+        kf(o, "location", fm, None, 'CONSTANT', 0); kf(o, "location", fm, None, 'CONSTANT', 1)
+    if s.get("lift") and ARM is not None:
+        t_ = s["lift"] if not isinstance(s["lift"], bool) else 1.0
+        kf(ARM, "rotation_euler", 1, (0, 0, 0), 'CONSTANT'); kf(ARM, "rotation_euler", f0 + int(t_ * FPS), (0, 0, 0), 'BEZIER')
+        kf(ARM, "rotation_euler", f0 + int((t_ + 1.1) * FPS), (0, math.radians(-82), 0), 'BEZIER')
 # idle bobbing
 for o in list(C.values()) + [mayor]:
     ph = random.randint(0, round(8 * SF))

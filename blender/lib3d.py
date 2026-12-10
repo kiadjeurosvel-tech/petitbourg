@@ -926,3 +926,64 @@ def commerce(name, kind="shop", label="", wall=(.9, .85, .7), roof=(.5, .3, .2))
     if kind not in ("roue",) and label: sign(r, label, 0, by - 7.2 if kind not in ("hotel", "fusee", "usine", "equestre") else by - 8.5, 7.4 if kind not in ("hotel", "usine", "fusee") else 3, min(15, 3 + len(label) * .7), 1.6, (.1, .1, .15), (1, .9, .3))
     tree(r, -17, 14, .8); tree(r, 17, 14, .8)
     return r
+
+# ------------------------------------------------------------------ Héros du LIVE : chalet de Noël + frontière
+def glow(par, x, y, z, r, c, st=10, seg=8):
+    o = sph(par, x, y, z, r, c, seg=seg); m = bpy.data.materials.new("gl"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (c[0], c[1], c[2], 1); e.inputs[1].default_value = st
+    ou = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(e.outputs[0], ou.inputs[0]); o.data.materials.clear(); o.data.materials.append(m); return o
+
+def chalet_noel(name, label="CHALET DU LIVE"):
+    r = _lot(name, 44, 40, (.9, .95, 1)); by = 7
+    box(r, 0, by, .15, 17, 10, 5.5, (.55, .34, .18), .8); gable(r, 0, by, 5.65, 17, 10, 4.2, (.92, .94, 1), .6)
+    for k in range(5): box(r, 0, by - 5.1, .6 + k * 1.05, 17, .15, .3, (.45, .27, .13))
+    box(r, 0, by - 5.15, .15, 2.2, .2, 3.2, (.32, .18, .08)); sph(r, 0, by - 5.3, 2.9, .5, (.1, .5, .15), (1, .4, 1), seg=10)
+    for sx in (-5, 5): box(r, sx, by - 5.2, 2.2, 2.4, .12, 1.8, (1, .82, .45), .1)
+    sign(r, label, 0, by - 5.4, 6.3, 9, 1.3, (.75, .08, .1), (1, .9, .4))
+    BC = [(1, .15, .2), (1, .8, .2), (.2, .9, .35), (.3, .6, 1)]
+    for k in range(18): glow(r, -8.6 + k * 1.01, by - 5.6, 5.55, .22, BC[k % 4], 12)
+    for k in range(9): glow(r, -8.8 + k * 2.2, by - 5.6, 5.0 - .25 * (k % 2), .18, BC[(k + 2) % 4], 12)
+    box(r, 6, by + 1, 9.5, 1.6, 1.6, 2.4, (.5, .5, .55))
+    # jacuzzi (grand, eau qui brille, vapeur)
+    jx, jy = 10, -4
+    cyl(r, jx, jy, .15, 3.4, 1.0, (.55, .36, .2), v=24); cyl(r, jx, jy, 1.0, 3.0, .12, (.3, .8, 1), rough=.05, v=24)
+    glow(r, jx, jy, 1.05, .6, (.5, .9, 1), 4)
+    for k in range(6): sph(r, jx - 1.6 + k * .7, jy + .4 * (k % 2), 2.4 + (k % 3) * .6, .55 + .1 * (k % 2), (1, 1, 1), seg=8)
+    for k in range(10): glow(r, jx + 3.5 * math.cos(k * .628), jy + 3.5 * math.sin(k * .628), 1.25, .16, BC[k % 4], 10)
+    # tapis rouge + poteaux dorés
+    box(r, 0, -9, .16, 3.4, 16, .05, (.78, .05, .08), .7)
+    for sy in range(-16, -1, 3):
+        for sx in (-2.4, 2.4): cyl(r, sx, sy, .15, .1, 1.1, (.9, .7, .15), v=8); sph(r, sx, sy, 1.3, .16, (1, .8, .2), seg=8)
+    for sy in range(-16, -4, 3):
+        for sx in (-2.4, 2.4): box(r, sx, sy + 1.5, .95, .06, 3, .08, (.65, .05, .08))
+    for sx in (-14, 14): tree(r, sx, 10, 1.2, (.75, .9, .95))
+    for k in range(5): box(r, -10 + k * 1.3, -2, .15, 1, 1, 1, BC[k % 4])
+    return r
+
+def frontiere(name):
+    r = _lot(name, 44, 40, (.9, .95, 1))
+    box(r, 0, 0, .14, 10, 40, .03, (.3, .3, .33), .8)
+    for k in range(-4, 5): box(r, 0, k * 4.5, .17, .3, 2, .02, (1, 1, 1))
+    box(r, 0, 1.2, .17, 10, .5, .02, (1, 1, 1))
+    box(r, -10, 3, .15, 5, 4.4, 3.6, (.95, .95, .92), .5); box(r, -10, 3, 3.75, 5.6, 5, .35, (.15, .3, .6))
+    box(r, -10, .75, 1.5, 3.4, .1, 1.5, (.6, .85, 1), .08)
+    sign(r, "DOUANE", -10, .6, 4.2, 5, 1.1, (.15, .3, .6), (1, 1, 1))
+    for sx in (-6.5, 6.5): cyl(r, sx, 8, .15, .3, 8.2, (.3, .3, .32), v=8)
+    sign(r, "FRONTIERE DE PETITBOURG", 0, 8, 6.4, 15, 1.7, (.12, .45, .18), (1, .95, .6))
+    cyl(r, 10, 4, .15, .12, 7, (.85, .85, .85), v=8); box(r, 11.1, 4, 5.6, 2.2, .05, 1.3, (.85, .1, .12))
+    box(r, -6, 0, .15, .8, .8, 1.25, (.85, .1, .12)); box(r, -6, 0, 1.4, .9, .9, .2, (1, 1, 1))
+    for sx in (-15, 15): tree(r, sx, 12, 1.1, (.75, .9, .95))
+    return r
+
+def barriere(name):
+    """bras de barrière : racine au pivot, bras vers +x (lever = rotation y négative)"""
+    r = root(name); box(r, 5.6, 0, -.2, 11.2, .3, .4, (1, 1, 1), .4)
+    for k in range(5): box(r, 1 + k * 2.2, 0, -.21, 1, .32, .42, (.85, .1, .12), .4)
+    return r
+
+def crown(par, z, s=1.0):
+    r = root("crown"); r.parent = par; r.location = (0, 0, 0)
+    cyl(r, 0, 0, z, .3 * s, .18 * s, (1, .8, .15), rough=.25, v=12)
+    for k in range(5): a = k * 1.2566; sph(r, .28 * s * math.cos(a), .28 * s * math.sin(a), z + .26 * s, .07 * s, (1, .8, .15), seg=6)
+    sph(r, 0, -.3 * s, z + .09 * s, .06 * s, (.9, .1, .2), seg=6)
+    return r
