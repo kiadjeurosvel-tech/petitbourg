@@ -12,7 +12,7 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p site/live site/assets/audio && cp -r live/. site/live/ && cp assets/audio/{jinglebells,stamp,pop}.mp3 site/assets/audio/ && cp -r assets/audio/maire site/assets/audio/ && cp hub/index.html site/index.html
+      - run: mkdir -p site/live site/assets/audio && cp -r live/. site/live/ && cp assets/audio/{jinglebells,noel,noel2,chanson_noel,theme,theme2,concert,stamp,pop}.mp3 site/assets/audio/ && cp -r assets/audio/maire site/assets/audio/ && cp hub/index.html site/index.html
       - uses: actions/configure-pages@v5
         with: { enablement: true }
       - uses: actions/upload-pages-artifact@v3

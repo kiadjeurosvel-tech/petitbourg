@@ -71,11 +71,16 @@ html,body{height:100%;overflow:hidden;background:#0e1840;font-family:"Arial Blac
 <button id="bstart">▶ Démarrer (chat en direct)</button><button id="bdemo" class="alt">🎮 Mode démo (sans chat)</button>
 <p>Pendant le live : appuie 3 fois en haut à gauche pour revenir ici.</p></div>
 </div>
-<audio id="music" src="../../assets/audio/jinglebells.mp3?v=2" loop preload="auto"></audio>
+<audio id="music" preload="auto"></audio>
 <audio id="spop" src="../../assets/audio/pop.mp3" preload="auto"></audio>
 <script>
 "use strict";
+const AUDIO_BASE="../../assets/audio/";
 const $=id=>document.getElementById(id),R=Math.random,pick=a=>a[Math.floor(R()*a.length)],sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+// playlist aléatoire (sans répéter le même morceau deux fois de suite)
+const PL=["jinglebells","noel","noel2","chanson_noel","theme","theme2","concert"];let plLast="";
+function nextTrack(){const mu=$("music");let t;do{t=pick(PL)}while(t===plLast&&PL.length>1);plLast=t;mu.src=AUDIO_BASE+t+".mp3?v=3";mu.play().catch(()=>{})}
 const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 for(let i=0;i<34;i++){const f=document.createElement("div");f.className="flake";f.textContent="❄";f.style.left=R()*100+"vw";f.style.fontSize=(7+R()*12)+"px";f.style.opacity=.4+R()*.6;f.style.animationDuration=(6+R()*8)+"s";f.style.animationDelay=(-R()*12)+"s";$("app").appendChild(f)}
 const LC=["#ff3b3b","#ffd54a","#3bd16f","#3b8bff","#ff7ad9","#9b59ff","#ff7a1f","#18c6b8"];
@@ -148,7 +153,7 @@ function connect(){const user=$("iuser").value.trim().replace(/^@/,""),key=$("ik
 }
 function play(id,v){const a=$(id);if(!a)return;try{a.currentTime=0;a.volume=v||1;a.play().catch(()=>{})}catch(e){}}
 function start(isDemo){demo=isDemo;store.set("pb_user",$("iuser").value.trim());store.set("pb_key",$("ikey").value.trim());$("setup").style.display="none";
- const mu=$("music");mu.volume=.3;mu.play().catch(()=>{});try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}
+ const mu=$("music");mu.volume=.3;mu.onended=nextTrack;nextTrack();try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}
  if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});
  if(isDemo)status("🎮 mode démo");else{if($("idbg").checked)$("dbg").style.display="block";connect()}
  raceNo=0;newRace()}

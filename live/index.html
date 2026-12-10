@@ -156,13 +156,18 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 </div>
 </div>
 
-<audio id="music" src="../assets/audio/jinglebells.mp3?v=2" loop preload="auto"></audio>
+<audio id="music" preload="auto"></audio>
 <audio id="sstamp" src="../assets/audio/stamp.mp3" preload="auto"></audio>
 <audio id="spop" src="../assets/audio/pop.mp3" preload="auto"></audio>
 
 <script>
 "use strict";
+const AUDIO_BASE="../assets/audio/";
 const $=id=>document.getElementById(id), R=Math.random, pick=a=>a[Math.floor(R()*a.length)];
+
+// playlist aléatoire (sans répéter le même morceau deux fois de suite)
+const PL=["jinglebells","noel","noel2","chanson_noel","theme","theme2","concert"];let plLast="";
+function nextTrack(){const mu=$("music");let t;do{t=pick(PL)}while(t===plLast&&PL.length>1);plLast=t;mu.src=AUDIO_BASE+t+".mp3?v=3";mu.play().catch(()=>{})}
 const store={get:k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const LC=["#ff3b3b","#ffd54a","#3bd16f","#3b8bff","#ff7ad9"];
 for(let i=0;i<13;i++){const e=document.createElement("i");e.style.background=e.style.color=LC[i%5];e.style.animationDelay=(i*.17)+"s";$("lights").appendChild(e)}
@@ -322,7 +327,7 @@ function connect(){
 }
 function start(isDemo){
   demo=isDemo; store.set("pb_user",$("iuser").value.trim()); store.set("pb_key",$("ikey").value.trim());
-  $("setup").style.display="none"; unlockAudio(); const mu=$("music"); mu.volume=.3; mu.play().catch(()=>{});
+  $("setup").style.display="none"; unlockAudio(); const mu=$("music"); mu.volume=.3; mu.onended=nextTrack;nextTrack();
   if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});
   if(isDemo)status("🎮 mode démo");else{accepted=0;store.set(DAY,0);$("cnum").textContent=0;if($("idbg").checked)$("dbg").style.display="block";connect()} layout();
 }
