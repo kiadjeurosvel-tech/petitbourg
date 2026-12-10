@@ -127,6 +127,7 @@ for _k, _d in enumerate(EP.get("people", [])):
     _r, _c = divmod(_k % 12, 6)
     _at = lotp(_d["at"][0], _d["at"][1], _d["at"][2]) if _d.get("at") else lotp(_d.get("lot", "mairie"), -13 + _c * 5.2 + (_r % 2) * 2.2, -11.5 - _r * 4.2)[:2]
     _p = mk("p%d" % _k, _d["tag"], _at, coat=tuple(_d["coat"]), hair=tuple(_d["hair"]) if _d.get("hair") else hair(_k), pants=tuple(_d.get("pants", (.2, .2, .3))), s=_d.get("s", 1.0))
+    if _d.get("girl"): L.girl(_p, tuple(_d["hair"]) if _d.get("hair") else hair(_k), tuple(_d.get("skirt", (.85, .2, .45))), s=_d.get("s", 1.0))
     if _d.get("crown"): C["crown%d" % _k] = L.crown(_p, 1.84 * _d.get("s", 1.0), _d.get("s", 1.0))
 if EP.get("fans"):   # public qui applaudit de chaque côté du tapis rouge
     _fl, _fx, _fy = EP["fans"]["at"]; _cc = [(.9, .3, .3), (.3, .6, .9), (.95, .8, .2), (.4, .8, .4), (.8, .4, .8), (.95, .55, .2), (.3, .85, .85)]

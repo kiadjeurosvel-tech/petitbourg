@@ -986,3 +986,12 @@ def crown(par, z, s=1.0):
     for k in range(5): a = k * 1.2566; sph(r, .28 * s * math.cos(a), .28 * s * math.sin(a), z + .26 * s, .07 * s, (1, .8, .15), seg=6)
     sph(r, 0, -.3 * s, z + .09 * s, .06 * s, (.9, .1, .2), seg=6)
     return r
+
+def girl(par, hair_c, skirt_c, bow_c=(1, .3, .55), s=1.0):
+    """cheveux longs, nœud et jupe ajoutés à un personnage"""
+    box(par, 0, .14 * s, .98 * s, .6 * s, .2 * s, .78 * s, hair_c, .7)
+    for sx in (-1, 1): box(par, sx * .27 * s, .02 * s, 1.12 * s, .14 * s, .3 * s, .55 * s, hair_c, .7)
+    sph(par, 0, .05 * s, 1.72 * s, .29 * s, hair_c, (1, 1, .75), seg=12)
+    for sx in (-1, 1): sph(par, sx * .14 * s, .12 * s, 1.95 * s, .11 * s, bow_c, (1.3, .6, .9), seg=8)
+    sph(par, 0, .12 * s, 1.95 * s, .06 * s, bow_c, seg=6)
+    cyl(par, 0, 0, .5 * s, .5 * s, .38 * s, skirt_c, v=16)
