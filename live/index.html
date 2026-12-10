@@ -37,6 +37,8 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 #stamp.on{transform:rotate(-14deg) scale(1);opacity:.92}
 #stamp small{display:block;font-size:2.2vw;font-family:system-ui;font-weight:800}
 #verdict{position:absolute;left:0;right:0;top:36vh;text-align:center;z-index:8;font-size:13vw;letter-spacing:1px;opacity:0;transform:scale(.3);transition:transform .35s cubic-bezier(.2,1.8,.4,1),opacity .2s;-webkit-text-stroke:2px #000;text-shadow:0 6px 0 #000,0 0 24px rgba(0,0,0,.6);pointer-events:none}
+#idle{position:absolute;left:6vw;right:6vw;top:15vh;z-index:6;text-align:center;background:#0d0d22d9;border:3px solid var(--gold);border-radius:16px;padding:2vh 3vw;font-size:5.4vw;color:var(--gold);transition:opacity .4s}
+#idle small{color:#fff;font-size:3.8vw;font-family:system-ui;font-weight:800}
 #verdict.on{opacity:1;transform:scale(1) rotate(-4deg)}
 #wait{position:absolute;top:36.5vh;left:3vw;z-index:6;font-size:2.7vw;background:#0d0d22d9;border:2px solid #4b5cff;padding:.7vh 2.4vw;border-radius:10px;width:36vw}
 #wait b{color:#8fa0ff;font-size:2.6vw}
@@ -124,6 +126,7 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 </div>
 
 <div id="verdict"></div>
+<div id="idle">🚦 La douane est ouverte !<br><small>Écris un commentaire pour<br>faire entrer ta voiture 👇</small></div>
 <div id="wait"><b>🚗 FILE D'ATTENTE</b><div id="wlist"></div></div>
 <div id="cta">💬 COMMENTE<br>pour entrer à Petitbourg !</div>
 
@@ -238,7 +241,8 @@ async function step(){
   await sleep(500); busy=false;
 }
 setInterval(step,250);
-setInterval(()=>{if((demo||Date.now()-lastReal>25000)&&queue.length<3)add(pick(DEMO_N)+"_"+Math.floor(R()*90+10),pick(DEMO_M),null,false)},3500);
+setInterval(()=>{$("idle").style.opacity=(!queue.length&&!busy)?1:0},300);
+setInterval(()=>{if(demo&&queue.length<3)add(pick(DEMO_N)+"_"+Math.floor(R()*90+10),pick(DEMO_M),null,false)},3500);
 
 function status(t){$("status").textContent=t}
 function scan(o,out,d){
