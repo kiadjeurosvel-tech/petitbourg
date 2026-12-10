@@ -145,6 +145,7 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
   <p>Réglage à faire une seule fois. La clé reste sur ce téléphone.</p>
   <label>Pseudo TikTok (sans @)<input id="iuser" value="petitbourg.village" autocapitalize="off" autocorrect="off"></label>
   <label>Clé Euler Stream<input id="ikey" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
+  <label style="display:flex;gap:2vw;align-items:center"><input id="iread" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> Le maire lit les commentaires à voix haute</label>
   <button id="btest" class="alt">🔊 Tester la voix du maire</button>
   <p id="vstat">Voix du maire : appuie sur « Tester » pour vérifier le son.</p>
   <button id="bstart">▶ Démarrer (chat en direct)</button>
@@ -193,7 +194,15 @@ async function loadVoices(){
 }
 function say(kind){const [f,t]=pick(VOX[kind]);bubble(t);const mu=$("music");
   if(!ACX||!VBUF[f])return; try{if(ACX.state!=="running")ACX.resume();const src=ACX.createBufferSource(),g=ACX.createGain();g.gain.value=1.6;src.buffer=VBUF[f];src.connect(g).connect(ACX.destination);mu.volume=.08;src.onended=()=>{mu.volume=.3};src.start()}catch(e){}}
-function unlockAudio(){loadVoices()}
+// lecture des commentaires à voix haute (voix du téléphone, gratuite)
+const BAD=/(pute|putain|salope|connard|connasse|encul|nique|fdp|ntm|batard|bâtard|pd\b|nazi|n[i1]gg|fuck|bitch|shit|merde|bite\b|chatte|sexe|porn|http|www\.|\.com)/i;
+let FRV=null;function pickVoice(){const v=(speechSynthesis.getVoices()||[]).filter(x=>/^fr/i.test(x.lang));FRV=v.find(x=>/male|homme|thomas|daniel|google/i.test(x.name))||v[0]||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speakName(u){return String(u).replace(/[._]+/g," ").replace(/\d+/g,"").trim()||"voyageur"}
+function readAloud(text){return new Promise(res=>{if(!("speechSynthesis" in window)||!$("iread").checked)return res();
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="fr-FR";if(FRV)u.voice=FRV;u.pitch=.75;u.rate=1.05;u.volume=1;
+  const mu=$("music");mu.volume=.08;let done=false;const end=()=>{if(!done){done=true;mu.volume=.3;res()}};u.onend=end;u.onerror=end;setTimeout(end,9000);speechSynthesis.speak(u)}catch(e){res()}})}
+function unlockAudio(){loadVoices();try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 const DEMO_N=["lea_77","maxou","sarah.bzh","yanis_off","ines.mtl","tom_23","kenza","noah.rx","jade_sn","lucas.fr","amina","theo_34","mamadou.k","chloe.lyn"];
 const DEMO_M=["je viens pour le concert 🎤","je veux voir le Père Noël","j'apporte des croissants","je cherche du chocolat chaud","je viens jouer au basket 🏀","je veux une maison !","c'est l'anniv de ma mamie","je suis perdu 😂","je veux patiner ⛸️"];
 const CARS=["#ff3348","#2b7de9","#1fc25c","#ffb21f","#9b59ff","#18c6b8","#ff6fd0","#ff7a1f"];
@@ -226,9 +235,13 @@ async function step(){
   $("pnum").textContent="N° "+String(num).padStart(4,"0"); $("pname").textContent="@"+q.user; $("pmotif").textContent="« "+q.motif+" »";
   $("pjob").textContent=pick(JOBS); $("mrz").textContent=("P<PBG<<"+q.user.toUpperCase().replace(/[^A-Z0-9]/g,"<")+"<<<<<<<<<<<<<<<<<<<<").slice(0,34);
   const a=$("ava"); if(q.avatar){a.style.backgroundImage=`url("${q.avatar}")`;a.textContent=""}else{a.style.backgroundImage="";a.textContent=pick(["😀","😎","🤠","🥳","🧑‍🎄","🤓","😇","🦸"])}
-  p.classList.add("in"); say("p"); await sleep(2100);
+  p.classList.add("in"); say("p"); await sleep(1900);
+  const bad=BAD.test(q.motif);
+  if(bad){$("pmotif").textContent="« ✂️ censuré par la mairie »";await readAloud("Hum… ce message est censuré par la mairie !")}
+  else await readAloud(speakName(q.user)+" dit : "+q.motif.replace(/[«»"]/g,""));
+  await sleep(300);
   const m=q.motif.toLowerCase(), noel=/no[eë]l|sapin|cadeau|p[eè]re|chocolat|concert|maire/.test(m);
-  const ok=noel||R()<.78, v=ok?OK[num%3]:NO[num%3];
+  const ok=!bad&&(noel||R()<.78), v=ok?OK[num%3]:NO[num%3];
   st.innerHTML=v[0]+"<small>"+v[1]+"</small>"; st.style.color=st.style.borderColor=ok?"#12923f":"#d11a2a";
   st.classList.add("on"); play("sstamp",.9); say(ok?"ok":"no"); verdict(ok?pick(BIG_OK):pick(BIG_NO),ok);
   if(ok){confetti();accepted++;store.set(DAY,accepted);$("cnum").textContent=accepted}
@@ -276,7 +289,7 @@ function start(isDemo){
   if(isDemo)status("🎮 mode démo");else connect(); layout();
 }
 $("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key");
-$("btest").onclick=async()=>{await loadVoices();say("ok")};
+$("btest").onclick=async()=>{unlockAudio();await loadVoices();say("ok");await sleep(2600);await readAloud("Petitbourg village dit : bonjour tout le monde !")};
 $("bstart").onclick=()=>start(false); $("bdemo").onclick=()=>start(true);
 let taps=0,tt=0;$("hide").onclick=()=>{taps=(Date.now()-tt<700)?taps+1:1;tt=Date.now();if(taps>=3){$("setup").style.display="flex";demo=true;try{ws&&ws.close()}catch(e){}}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{})});
