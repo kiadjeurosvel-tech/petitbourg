@@ -946,10 +946,9 @@ def chalet_noel(name, label="CHALET DU LIVE"):
     box(r, 6, by + 1, 9.5, 1.6, 1.6, 2.4, (.5, .5, .55))
     # jacuzzi (grand, eau qui brille, vapeur)
     jx, jy = 10, -4
-    cyl(r, jx, jy, .15, 3.4, 1.0, (.55, .36, .2), v=24); cyl(r, jx, jy, 1.0, 3.0, .12, (.3, .8, 1), rough=.05, v=24)
-    glow(r, jx, jy, 1.05, .6, (.5, .9, 1), 4)
-    for k in range(6): sph(r, jx - 1.6 + k * .7, jy + .4 * (k % 2), 2.4 + (k % 3) * .6, .55 + .1 * (k % 2), (1, 1, 1), seg=8)
-    for k in range(10): glow(r, jx + 3.5 * math.cos(k * .628), jy + 3.5 * math.sin(k * .628), 1.25, .16, BC[k % 4], 10)
+    cyl(r, jx, jy, .15, 3.4, .55, (.62, .42, .24), v=24); cyl(r, jx, jy, .66, 3.0, .06, (.25, .75, 1), rough=.03, v=24)
+    for k in range(5): glow(r, jx - 2 + k, jy + .6 * (k % 2) - .3, .74, .14, (1, 1, 1), 3)
+    for k in range(12): glow(r, jx + 3.45 * math.cos(k * .5236), jy + 3.45 * math.sin(k * .5236), .78, .14, BC[k % 4], 10)
     # tapis rouge + poteaux dorés
     box(r, 0, -9, .16, 3.4, 16, .05, (.78, .05, .08), .7)
     for sy in range(-16, -1, 3):
