@@ -194,8 +194,35 @@ async function loadVoices(){
   await Promise.all(all.map(async([f])=>{if(VBUF[f])return;try{const r=await fetch("../assets/audio/maire/"+f+".mp3?v=2");const b=await r.arrayBuffer();VBUF[f]=await new Promise((ok,ko)=>ACX.decodeAudioData(b,ok,ko));vLoaded++}catch(e){}}));
   $("vstat").textContent=vLoaded?("🔊 voix du maire prête ("+vLoaded+"/"+all.length+")"):"🔇 voix introuvable";
 }
-function say(kind){const [f,t]=pick(VOX[kind]);bubble(t);const mu=$("music");
-  if(!ACX||!VBUF[f])return; try{if(ACX.state!=="running")ACX.resume();const src=ACX.createBufferSource(),g=ACX.createGain();g.gain.value=1.6;src.buffer=VBUF[f];src.connect(g).connect(ACX.destination);mu.volume=.08;src.onended=()=>{mu.volume=.3};src.start()}catch(e){}}
+function say(kind){return new Promise(res=>{const [f,t]=pick(VOX[kind]);bubble(t);const mu=$("music");
+  if(!ACX||!VBUF[f])return setTimeout(res,1200); try{if(ACX.state!=="running")ACX.resume();const src=ACX.createBufferSource(),g=ACX.createGain();g.gain.value=1.6;src.buffer=VBUF[f];src.connect(g).connect(ACX.destination);mu.volume=.08;src.onended=()=>{mu.volume=.3;res()};src.start();setTimeout(res,4000)}catch(e){res()}})}
+// --- cerveau du maire : questions, salutations, animation
+const FAQ=[[/combien/i,"__COUNT__"],[/qui es[- ]?tu|t.es qui|tu es qui|c.est qui le maire/i,"Je suis le maire de Petitbourg, le village qui grandit avec vous !"],
+ [/c.est quoi|comment (ça|ca) marche|comment on joue|les r[eè]gles|c.est quoi ce live/i,"À Petitbourg, chaque abonné devient un habitant, et le commentaire le plus liké devient la loi du village !"],
+ [/habitant|membre|rejoindre|entrer|inscri/i,"Pour devenir habitant, abonne-toi et écris un commentaire : ta voiture passera la douane !"],
+ [/maison|construi|terrain/i,"Les constructions sont en pause pour Noël, mais les maisons reviennent bientôt, promis !"],
+ [/no[eë]l|p[eè]re|cadeau/i,"Le Père Noël est déjà à Petitbourg ! Il danse avec les basketteurs dans la salle de basket."],
+ [/concert|chanson|musique|chante/i,"Vous écrivez les paroles en commentaire, et tout le village chante votre chanson au concert !"],
+ [/vid[ée]o|[ée]pisode|quand|prochain/i,"Un nouvel épisode de Petitbourg sort chaque jour, vers midi. Ne le rate pas !"],
+ [/vot|loi/i,"Sous chaque vidéo, le commentaire le plus liké devient la loi du village !"],
+ [/robot|\bia\b|\bbot\b|vraiment|tu lis/i,"Je suis un maire en 3D, mais je lis vraiment tous vos commentaires !"],
+ [/o[uù] (es|est|se trouve|habite)|d.o[uù]/i,"Petitbourg est un petit village enneigé, avec un grand sapin, une salle de basket et une salle de concert !"],
+ [/[cç]a va|comment vas|tu vas bien/i,"Ça va très bien, merci ! Le village est en fête pour Noël !"],
+ [/anniv/i,"Joyeux anniversaire ! Tout Petitbourg te souhaite une super journée !"]];
+const isQ=t=>/\?|^\s*(qui|quoi|comment|pourquoi|quand|o[uù]|combien|est[- ]ce|c.est quoi|tu |vous )/i.test(t);
+const isHi=t=>/^\s*(salut|bonjour|bonsoir|coucou|hello|hey|yo|wesh|cc|slt)\b[\s!.]*\S{0,12}$/i.test(t);
+function answer(t){for(const[r,a]of FAQ)if(r.test(t))return a==="__COUNT__"?("Aujourd'hui, "+accepted+" nouveaux habitants sont déjà entrés à Petitbourg !"):a;return "Excellente question ! Je la note pour le conseil municipal de Petitbourg."}
+const IDLE=["Habitants de Petitbourg ! Écrivez un commentaire pour faire entrer votre voiture dans le village !",
+ "Abonnez-vous ! Un abonné égale un habitant de Petitbourg !",
+ "La douane est ouverte ! Qui veut devenir habitant ? Écrivez en commentaire !",
+ "Dites-moi d'où vous venez, je tamponne votre passeport !",
+ "Posez-moi une question sur Petitbourg, je réponds à tout le monde !",
+ "Likez le live pour réchauffer le village, il fait froid ici !",
+ "__COUNT__"];
+let lastAct=Date.now(),idleBusy=false;
+setInterval(async()=>{if(demo||idleBusy||busy||queue.length||$("setup").style.display!=="none"||Date.now()-lastAct<18000)return;
+  idleBusy=true;let l=pick(IDLE);if(l==="__COUNT__")l=accepted?("Déjà "+accepted+" nouveaux habitants aujourd'hui ! Et toi, tu viens ?"):"Personne à la douane… Sois le premier habitant du jour !";
+  bubble(l.length>40?l.slice(0,38)+"…":l);await readAloud(l);lastAct=Date.now();idleBusy=false},2000);
 // lecture des commentaires à voix haute (voix du téléphone, gratuite)
 const BAD=/(pute|putain|salope|connard|connasse|encul|nique|fdp|ntm|batard|bâtard|pd\b|nazi|n[i1]gg|fuck|bitch|shit|merde|bite\b|chatte|sexe|porn|http|www\.|\.com)/i;
 let FRV=null;function pickVoice(){const v=(speechSynthesis.getVoices()||[]).filter(x=>/^fr/i.test(x.lang));FRV=v.find(x=>/male|homme|thomas|daniel|google/i.test(x.name))||v[0]||null}
@@ -214,13 +241,13 @@ let queue=[],seen=new Set(),accepted=Number(store.get(DAY)||0),busy=false,num=Nu
 $("cnum").textContent=accepted;
 const carSvg=c=>`<svg viewBox="0 0 100 74"><ellipse cx="50" cy="70" rx="45" ry="4" fill="#000" opacity=".35"/><path d="M8 42 Q8 30 20 27 L27 11 Q29 6 35 6 H65 Q71 6 73 11 L80 27 Q92 30 92 42 V58 Q92 64 86 64 H14 Q8 64 8 58Z" fill="${c}"/><path d="M30 26 L35 13 H65 L70 26Z" fill="#2b3550"/><path d="M33 25 L37 15 H48 L45 25Z" fill="#fff" opacity=".18"/><rect x="11" y="33" width="17" height="7" rx="3" fill="#ff2a2a"/><rect x="72" y="33" width="17" height="7" rx="3" fill="#ff2a2a"/><rect x="13" y="34.5" width="6" height="4" rx="1.5" fill="#ffb0a0"/><rect x="81" y="34.5" width="6" height="4" rx="1.5" fill="#ffb0a0"/><rect x="36" y="44" width="28" height="9" rx="2" fill="#fff" stroke="#222" stroke-width=".8"/><text x="50" y="51" font-size="6" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#222">PB-${Math.floor(R()*900+100)}</text><rect x="8" y="55" width="84" height="5" rx="2" fill="#000" opacity=".25"/><rect x="11" y="60" width="16" height="10" rx="3" fill="#15151b"/><rect x="73" y="60" width="16" height="10" rx="3" fill="#15151b"/><circle cx="20" cy="62" r="2.4" fill="#888"/></svg>`;
 function clean(s,n){s=String(s||"").replace(/[<>]/g,"").trim();return s.length>n?s.slice(0,n-1)+"…":s}
-function add(user,motif,avatar,real){
+function add(user,motif,avatar,real,nick){
   const id=(user||"").toLowerCase(); if(!id)return;
   if(real)lastReal=Date.now();
   if(seen.has(id)||queue.some(q=>q.id===id)||queue.length>=30)return;
   const el=document.createElement("div");el.className="car";el.innerHTML=carSvg(pick(CARS))+`<div class="tag"><b>@${clean(user,18)}</b><i>« ${clean(motif,46)||"…"} »</i></div>`;
   el.style.top="62vh";el.style.width="40vw";el.style.opacity=0;$("queue").appendChild(el);
-  queue.push({id,user:clean(user,22),motif:clean(motif,64)||"…",avatar,el});
+  queue.push({id,user:clean(user,22),nick:clean(String(nick||"").replace(/[^\p{L}\p{N} '-]/gu,"").trim(),24),motif:clean(motif,64)||"…",avatar,el});
   requestAnimationFrame(layout); play("spop",.45);
 }
 function layout(){queue.forEach((q,i)=>{const sl=SLOT[Math.min(i,SLOT.length-1)];q.el.style.top=sl.t+"vh";q.el.style.width=sl.w+"vw";q.el.style.transform="translateX(-50%)";q.el.style.zIndex=10+i;q.el.style.opacity=i<SLOT.length-1?1:0;q.el.classList.toggle("far",false);q.el.querySelector(".tag").style.opacity=i<3?1:0});
@@ -237,21 +264,26 @@ async function step(){
   $("pnum").textContent="N° "+String(num).padStart(4,"0"); $("pname").textContent="@"+q.user; $("pmotif").textContent="« "+q.motif+" »";
   $("pjob").textContent=pick(JOBS); $("mrz").textContent=("P<PBG<<"+q.user.toUpperCase().replace(/[^A-Z0-9]/g,"<")+"<<<<<<<<<<<<<<<<<<<<").slice(0,34);
   const a=$("ava"); if(q.avatar){a.style.backgroundImage=`url("${q.avatar}")`;a.textContent=""}else{a.style.backgroundImage="";a.textContent=pick(["😀","😎","🤠","🥳","🧑‍🎄","🤓","😇","🦸"])}
-  p.classList.add("in"); say("p"); await sleep(1900);
+  p.classList.add("in"); lastAct=Date.now(); while(idleBusy)await sleep(200);
+  const nick=q.nick||speakName(q.user), rush=queue.length>4, txt=q.motif.replace(/[«»"]/g,"");
   const bad=BAD.test(q.motif);
+  await readAloud("Salut "+nick+" !"); if(!rush) await say("p");
   if(bad){$("pmotif").textContent="« ✂️ censuré par la mairie »";await readAloud("Hum… ce message est censuré par la mairie !")}
-  else await readAloud(speakName(q.user)+" dit : "+q.motif.replace(/[«»"]/g,""));
-  await sleep(300);
+  else if(isHi(txt)){bubble("Salut "+clean(nick,14)+" ! 👋");await readAloud("Bienvenue à toi, "+nick+" !")}
+  else if(isQ(txt)){await readAloud(nick+" demande : "+txt);const a=answer(txt);bubble(a.length>40?a.slice(0,38)+"…":a);await readAloud(a)}
+  else await readAloud(nick+" dit : "+txt);
+  await sleep(200);
   const m=q.motif.toLowerCase(), noel=/no[eë]l|sapin|cadeau|p[eè]re|chocolat|concert|maire/.test(m);
   const ok=!bad&&(noel||R()<.78), v=ok?OK[num%3]:NO[num%3];
   st.innerHTML=v[0]+"<small>"+v[1]+"</small>"; st.style.color=st.style.borderColor=ok?"#12923f":"#d11a2a";
-  st.classList.add("on"); play("sstamp",.9); say(ok?"ok":"no"); verdict(ok?pick(BIG_OK):pick(BIG_NO),ok);
+  st.classList.add("on"); play("sstamp",.9); verdict(ok?pick(BIG_OK):pick(BIG_NO),ok); await say(ok?"ok":"no");
   if(ok){confetti();accepted++;if(!demo)store.set(DAY,accepted);$("cnum").textContent=accepted}
-  await sleep(1900);
+  if(!rush)await readAloud(ok?("Bienvenue "+nick+", tu es l'habitant numéro "+accepted+" de Petitbourg !"):("Désolé "+nick+", retente ta chance avec un autre commentaire !"));
+  else await sleep(600);
   q.el.querySelector(".tag").style.opacity=0;
   if(ok){$("gate").classList.add("up");await sleep(350);q.el.style.top="16vh";q.el.style.width="4vw";q.el.style.opacity=0}
   else{q.el.style.transform="translateX(-50%) rotate(180deg)";await sleep(500);q.el.style.top="70vh";q.el.style.width="44vw";q.el.style.opacity=0}
-  seen.add(q.id); queue.shift(); layout(); await sleep(1000);
+  seen.add(q.id); queue.shift(); layout(); lastAct=Date.now(); await sleep(1000);
   $("gate").classList.remove("up"); p.classList.remove("in"); q.el.remove();
   await sleep(500); busy=false;
 }
@@ -266,10 +298,10 @@ function scan(o,out,d){
   if(Array.isArray(o)){o.forEach(x=>scan(x,out,d+1));return}
   const u=o.user||o.author||o.sender;
   if(u&&typeof u==="object"&&(u.uniqueId||u.unique_id||u.nickname)){
-    const name=u.uniqueId||u.unique_id||u.nickname;let av=null;const pp=u.profilePicture||u.avatarThumb||u.avatar_thumb||u.profilePictureUrl;
+    const name=u.uniqueId||u.unique_id||u.nickname, nick=u.nickname||"";let av=null;const pp=u.profilePicture||u.avatarThumb||u.avatar_thumb||u.profilePictureUrl;
     if(typeof pp==="string")av=pp;else if(pp&&pp.urls&&pp.urls[0])av=pp.urls[0];else if(pp&&pp.url_list&&pp.url_list[0])av=pp.url_list[0];else if(pp&&pp.url&&pp.url[0])av=pp.url[0];
-    if(typeof o.comment==="string"||typeof o.content==="string")out.push([name,o.comment||o.content,av,"chat"]);
-    else if(/gift/i.test(Object.keys(o).join(",")))out.push([name,"🎁 a envoyé un cadeau",av,"gift"]);
+    if(typeof o.comment==="string"||typeof o.content==="string")out.push([name,o.comment||o.content,av,"chat",nick]);
+    else if(/gift/i.test(Object.keys(o).join(",")))out.push([name,"🎁 a envoyé un cadeau",av,"gift",nick]);
   }
   for(const k in o)if(o[k]&&typeof o[k]==="object")scan(o[k],out,d+1);
 }
@@ -283,7 +315,7 @@ function connect(){
     const types=(j&&j.messages?j.messages.map(m=>m.type||m.event||"?"):[Object.keys(j||{}).join(",")]).join(" ");
     const out=[];scan(j,out,0);NCOM+=out.length;
     dbg("messages reçus : "+NMSG+" · commentaires lus : "+NCOM+"\ndernier : "+types.slice(0,120)+(out.length?"":"\n"+JSON.stringify(j).slice(0,160)));
-    out.forEach(([n,m,av,kind])=>{if(kind==="gift"){lastReal=Date.now();const q=queue.find(x=>x.id===String(n).toLowerCase());if(q&&queue.indexOf(q)>1){queue.splice(queue.indexOf(q),1);queue.splice(1,0,q);layout();say("g")}else add(n,m,av,true)}else add(n,m,av,true)})};
+    out.forEach(([n,m,av,kind,nk])=>{if(kind==="gift"){lastReal=Date.now();const q=queue.find(x=>x.id===String(n).toLowerCase());if(q&&queue.indexOf(q)>1){queue.splice(queue.indexOf(q),1);queue.splice(1,0,q);layout();say("g")}else add(n,m,av,true,nk)}else add(n,m,av,true,nk)})};
   ws.onclose=e=>{const W={4404:"tu n'es pas (encore) en LIVE sur ce compte",4401:"clé ou pseudo refusé (vérifie la clé Euler)",4429:"trop de connexions, attends 1 minute",4005:"le live est terminé",4500:"TikTok a coupé la connexion",4556:"TikTok ne répond pas",4557:"live introuvable",1011:"erreur du serveur Euler",1006:"connexion bloquée (réseau ou clé)"};
     status("🔴 coupé ("+(e.code||"")+")");dbg("❌ code "+e.code+" : "+(W[e.code]||"raison inconnue")+(e.reason?" – "+e.reason:"")+"\nnouvel essai dans 5 s…");if(!demo)setTimeout(connect,5000)};
   ws.onerror=()=>status("🔴 erreur de connexion");
