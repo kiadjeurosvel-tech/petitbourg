@@ -1,0 +1,25 @@
+name: Guide Allemagne - récupérer les illustrations
+on:
+  push:
+    branches: [main]
+    paths: ["guide-allemagne/img_urls.txt"]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p guide-allemagne/images
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            curl -sfL -o "guide-allemagne/images/$name.jpg" "$url" && echo "ok $name" || echo "ECHEC $name"
+          done < guide-allemagne/img_urls.txt
+          ls guide-allemagne/images | wc -l
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git rm -q --cached guide-allemagne/img_urls.txt || true
+          rm -f guide-allemagne/img_urls.txt
+          git add guide-allemagne/images
+          git commit -m "Guide Allemagne : illustrations ép. 6-15 [skip ci]" && git pull --rebase && git push
