@@ -1,3 +1,4 @@
+# relance apres arrivee des audios
 import json,sys
 from faster_whisper import WhisperModel
 m=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=2)
