@@ -1,0 +1,111 @@
+{
+  "intro": [
+    "Hallo und herzlich willkommen bei Stadtleben Live! Hier baut ihr die Stadt. Schreibt einfach in den Chat, was wir bauen sollen.",
+    "Willkommen zurück in unserer Stadt! {pop} Menschen leben hier schon. Was bauen wir heute?"
+  ],
+  "buildStart": [
+    "{name} wünscht sich {akk}. Die Bagger rollen schon!",
+    "Alles klar, {name}! {akk_cap} ist in Planung.",
+    "Bauauftrag von {name}: {akk}. Wird gemacht!",
+    "Gute Idee, {name}. Wir bauen {akk}."
+  ],
+  "buildDone": {
+    "_": ["{b_cap} ist fertig! Danke an {name}.", "Fertig! {b_cap} hat geöffnet.", "Das ging schnell. {b_cap} steht."],
+    "supermarkt": ["Sehr schön! Der Supermarkt ist eröffnet. Jetzt können die Einwohner endlich einkaufen gehen.", "Der Supermarkt hat offen! {jobs} neue Arbeitsplätze und volle Kühlschränke."],
+    "krankenhaus": ["Eine gute Entscheidung. Die medizinische Versorgung unserer Stadt verbessert sich.", "Das Krankenhaus ist fertig. Gute Besserung an alle, die es brauchen!"],
+    "haus": ["Ein neues Wohnhaus ist fertig. Platz für sechs neue Nachbarn!", "Das Wohnhaus steht. Wer zieht als Erstes ein?"],
+    "wohnblock": ["Der Wohnblock ist fertig. Da passen ganz schön viele Leute rein!"],
+    "park": ["Der Park ist eröffnet. Endlich ein Ort zum Durchatmen.", "Neuer Park, neue Bäume. Die Stadt wird grüner!"],
+    "schule": ["Die Schule ist fertig! Ab morgen wird hier gelernt.", "Die Schule öffnet. Bildung ist die beste Investition."],
+    "kita": ["Die Kita ist fertig. Die Eltern freuen sich!"],
+    "buero": ["Das Bürogebäude ist bezugsfertig. {jobs} neue Arbeitsplätze!"],
+    "fabrik": ["Die Fabrik läuft. Viele Jobs, aber auch etwas Lärm. Mal sehen, wie die Nachbarn das finden."],
+    "solarpark": ["Der Solarpark liefert Strom. Sonne rein, Licht an!"],
+    "restaurant": ["Das Restaurant hat geöffnet. Ich nehme die Tagessuppe!"],
+    "baeckerei": ["Die Bäckerei ist fertig. Es duftet nach frischen Brötchen!"],
+    "bahnhof": ["Der Bahnhof ist fertig! Jetzt ist unsere Stadt mit der Welt verbunden."],
+    "kino": ["Das Kino ist offen. Popcorn für alle!"],
+    "polizei": ["Die Polizeiwache ist besetzt. Die Stadt wird sicherer."],
+    "feuerwehr": ["Die Feuerwache ist einsatzbereit. Tatütata!"],
+    "spielplatz": ["Der Spielplatz ist fertig. Die Kinder sind schon da!"]
+  },
+  "upgrade": ["Das Wohnhaus bekommt ein zusätzliches Stockwerk. Mehr Platz auf gleicher Fläche!", "Wir bauen in die Höhe! Ein Wohnhaus wird aufgestockt."],
+  "queued": [
+    "{name}, {akk} ist notiert. Die Stadtkasse braucht noch {missing} Münzen, dann geht es los.",
+    "Gute Idee, {name}! Aber dafür fehlen noch {missing} Münzen. Der Auftrag steht in der Warteliste."
+  ],
+  "queueFull": ["Die Bauliste ist gerade voll. Lasst uns erst die laufenden Projekte fertig machen."],
+  "noSpace": ["Für {akk} ist kein Platz mehr frei. Schreibt Straße, dann erschließen wir ein neues Viertel!", "Alle Grundstücke sind belegt. Mit einer neuen Straße bekommen wir ein neues Viertel."],
+  "uniqueExists": ["Wir haben schon {akk}. Einer reicht für unsere Stadt."],
+  "grouped": ["{count} von euch wünschen sich {akk}. Das hat jetzt Vorrang!", "Gleich {count} Stimmen für {akk}. Die Stadt hat entschieden!"],
+  "road": ["Eine neue Straße! Der Verkehr fließt besser, aber dafür verschwinden ein paar Bäume.", "Die Straße ist fertig. Bessere Wege, etwas weniger Grün."],
+  "district": ["Neues Viertel erschlossen! Jetzt haben wir wieder Platz zum Bauen.", "Die neue Straße öffnet ein ganzes Viertel. Da ist jede Menge Bauland!"],
+  "bus": ["Ein neuer Bus fährt durch die Stadt. Weniger Autos, mehr Platz auf den Straßen!", "Linie {n} ist unterwegs! Der Bus nimmt bis zu zwanzig Leute mit."],
+  "car": ["Noch ein Auto auf unseren Straßen. Brumm brumm!", "Ein neues Auto. Bequem, aber auch ein bisschen mehr Verkehr."],
+  "lightsOn": ["Die Straßenbeleuchtung ist an. Jetzt fühlt sich die Stadt sicherer an.", "Licht an! Die Laternen leuchten."],
+  "lightsOff": ["Die Straßenbeleuchtung ist aus. Das spart Strom, aber nachts wird es dunkel."],
+  "demolish": ["{b_cap} wird abgerissen. Schade drum, aber Platz ist Platz.", "Abrissbirne! {b_cap} verschwindet."],
+  "demolishNo": ["Abreißen? Lieber nicht, davon haben wir nur noch eins."],
+  "follow": ["Willkommen in unserer Stadt, {name}! Ein neuer Einwohner ist angekommen.", "{name} zieht bei uns ein! Herzlich willkommen, Nachbar.", "Applaus für {name}, unseren neuesten Einwohner!"],
+  "followMany": ["Willkommen an {names}! Gleich mehrere neue Einwohner auf einmal."],
+  "noHome": [" Wohnungen sind allerdings knapp."],
+  "gift": ["Wow, danke {name}! Das gibt ein Feuerwerk für die ganze Stadt."],
+  "greet": ["Hallo {name}! Schön, dass du da bist.", "Hey {name}, willkommen im Stream! Was sollen wir bauen?", "Moin {name}! Schau dich ruhig um."],
+  "unknown": [
+    "{name}, das habe ich nicht ganz verstanden. Schreib zum Beispiel: Baue einen Park.",
+    "Gute Frage, {name}, aber da muss ich passen. Du kannst zum Beispiel Supermarkt, Bus oder Schule schreiben.",
+    "Hmm, {name}, das kann ich nicht bauen. Wie wäre es mit einem Krankenhaus oder einem Bahnhof?"
+  ],
+  "negated": ["Verstanden, {name}, kein {b}. Ich notiere das als Meinung."],
+  "cooldown": [],
+  "milestone": ["Wir haben {pop} Einwohner! Unsere kleine Stadt wächst zu einer richtigen Gemeinde.", "Meilenstein! {pop} Menschen leben jetzt in unserer Stadt.", "{pop} Einwohner! Wer hätte das gedacht, als wir mit einem Rathaus angefangen haben?"],
+  "boom": ["Hier wird ordentlich gebaut! Unsere kleine Stadt wächst langsam zu einer richtigen Gemeinde."],
+  "night": ["Es wird Abend in der Stadt. Die Lichter gehen an.", "Die Sonne geht unter. Gute Nacht, Stadt!"],
+  "morning": ["Guten Morgen, Stadt! Ein neuer Tag beginnt.", "Die Sonne geht auf. Die Pendler sind schon unterwegs."],
+  "idle": {
+    "general": [
+      "Na, was machen wir als Nächstes mit unserer Stadt?",
+      "Ich bin gespannt, welche Idee ihr als Nächstes habt.",
+      "Unsere Stadt entwickelt sich langsam. Aber was fehlt uns eigentlich noch?",
+      "Schaut euch mal die Verkehrswege an. Da ist noch einiges möglich.",
+      "Ihr seid die Stadtplaner. Schreibt einfach, was wir bauen sollen.",
+      "Kleiner Tipp: Ihr könnt mich auch alles über die Stadt fragen. Zum Beispiel: Wie viele Einwohner haben wir?",
+      "Wenn ihr neu hier seid: Schreibt Supermarkt, Park, Bus oder Schule in den Chat, und es wird gebaut.",
+      "Jedes Like gibt der Stadt Energie. Bei hundert Likes geht hier alles doppelt so schnell."
+    ],
+    "need": {
+      "housing": ["Ich habe das Gefühl, dass wir hier noch ein paar Wohnungen gebrauchen könnten.", "Die Wohnungen sind fast voll. Wer baut ein Wohnhaus?"],
+      "jobs": ["Viele Einwohner suchen Arbeit. Wie wäre es mit einem Bürogebäude?", "Arbeitsplätze wären jetzt gut. Vielleicht eine Fabrik? Aber Vorsicht, die macht Lärm."],
+      "supply": ["Die Leute wollen einkaufen. Ein Supermarkt oder eine Bäckerei wäre super.", "Wo kaufen unsere Einwohner eigentlich ein? Da fehlt noch was."],
+      "health": ["Für so viele Menschen fehlt uns ein Krankenhaus.", "Wer wird hier eigentlich behandelt, wenn jemand krank wird? Ein Krankenhaus wäre gut."],
+      "education": ["Unsere Kinder brauchen eine Schule. Wer baut eine?", "Mehr Kinder als Schulplätze. Eine Kita oder Schule würde helfen."],
+      "energy": ["Unser Strom wird knapp. Ein Solarpark wäre eine gute Idee.", "Mehr Gebäude brauchen mehr Strom. Denkt an einen Solarpark!"],
+      "traffic": ["Die Straßen werden voll. Ein Bus oder ein Bahnhof würde helfen.", "Schaut euch mal den Verkehr an. Vielleicht eine neue Buslinie?"],
+      "green": ["Ein bisschen mehr Grün würde der Stadt guttun. Wer wünscht sich einen Park?", "Die Stadt braucht frische Luft. Ein Park vielleicht?"],
+      "fun": ["Viel Arbeit, wenig Vergnügen. Ein Kino oder Restaurant würde die Stimmung heben.", "Was machen unsere Einwohner eigentlich am Wochenende? Ein Kino wäre doch was."],
+      "safety": ["Die Stadt wächst. Eine Polizei- oder Feuerwache würde für Sicherheit sorgen."]
+    },
+    "status": [
+      "Kurzer Blick auf die Stadt: {pop} Einwohner, {buildings} Gebäude und eine Zufriedenheit von {happy} Prozent.",
+      "In der Stadtkasse liegen gerade {money} Münzen. Was machen wir damit?",
+      "Aktuell haben {employed} Menschen Arbeit. {unemployed} suchen noch einen Job.",
+      "Es ist {time} Uhr in unserer Stadt. {mood}"
+    ],
+    "praise": [
+      "Großes Danke an {top}. Von dir stammen schon {n} Bauideen!",
+      "{top} ist bisher unser fleißigster Stadtplaner. Wer schafft mehr?"
+    ],
+    "quiz": [
+      "Kleine Quizfrage: Was bringt mehr Arbeitsplätze, ein Büro oder eine Fabrik? Schreibt es in den Chat!",
+      "Frage an euch: Brauchen wir zuerst eine Schule oder ein Krankenhaus?",
+      "Wenn ihr Bürgermeister wärt: Was würdet ihr als Erstes bauen?"
+    ],
+    "fact": [
+      "Wusstet ihr schon? Ein Bus kann bis zu zwanzig Autos von der Straße holen.",
+      "Gut zu wissen: Neue Straßen helfen gegen Stau, kosten aber Grünfläche.",
+      "Kleiner Fakt: Ohne Supermarkt sinkt die Zufriedenheit, auch wenn alle Arbeit haben.",
+      "Übrigens: Fabriken bringen viel Geld, machen die Leute aber weniger glücklich."
+    ]
+  },
+  "moods": { "good": "Die Stimmung ist richtig gut.", "ok": "Die Stimmung ist okay.", "bad": "Die Stimmung könnte besser sein." }
+}
