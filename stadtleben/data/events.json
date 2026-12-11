@@ -1,0 +1,42 @@
+{
+  "problems": {
+    "stau":        { "title": "Stau in der Innenstadt", "icon": "🚗", "priority": 2, "cooldown": 90, "hint": "bus",
+                     "say": ["Moment mal! Wir haben ein Verkehrsproblem. Vielleicht sollten wir über zusätzliche Busverbindungen nachdenken.", "Stau in der Innenstadt! Ein Bus oder eine neue Straße würde helfen.", "Auf unseren Straßen geht gerade gar nichts mehr. Wer schreibt Bus?"] },
+    "strom":       { "title": "Stromknappheit", "icon": "⚡", "priority": 2, "cooldown": 90, "hint": "solarpark",
+                     "say": ["Achtung, der Strom wird knapp! Ein Solarpark würde uns jetzt richtig helfen.", "Die Lampen flackern schon. Wir verbrauchen mehr Strom, als wir erzeugen."] },
+    "wohnungsnot": { "title": "Wohnungsnot", "icon": "🏠", "priority": 3, "cooldown": 100, "hint": "haus",
+                     "say": ["Alle Wohnungen sind belegt. Wer neu in die Stadt will, findet gerade keinen Platz.", "Wir haben Wohnungsnot! Ein paar neue Wohnhäuser würden helfen."] },
+    "arbeit":      { "title": "Hohe Arbeitslosigkeit", "icon": "💼", "priority": 3, "cooldown": 110, "hint": "buero",
+                     "say": ["Viele Einwohner suchen Arbeit. Ein Bürogebäude oder eine Fabrik würde Jobs bringen.", "Die Arbeitslosigkeit steigt. Wir brauchen Arbeitsplätze!"] },
+    "versorgung":  { "title": "Leere Kühlschränke", "icon": "🛒", "priority": 3, "cooldown": 110, "hint": "supermarkt",
+                     "say": ["Die Einwohner haben kaum Möglichkeiten einzukaufen. Ein Supermarkt wäre jetzt gut.", "In den Kühlschränken wird es leer. Wir brauchen Läden!"] },
+    "gesundheit":  { "title": "Volles Wartezimmer", "icon": "🏥", "priority": 3, "cooldown": 120, "hint": "krankenhaus",
+                     "say": ["Die Wartezimmer sind voll. Für so viele Menschen brauchen wir ein Krankenhaus.", "Die medizinische Versorgung reicht nicht mehr aus."] },
+    "bildung":     { "title": "Zu wenig Schulplätze", "icon": "🎒", "priority": 3, "cooldown": 120, "hint": "schule",
+                     "say": ["Unsere Kinder brauchen Schulplätze. Eine Schule oder Kita wäre wichtig.", "Es gibt mehr Kinder als Plätze in Schule und Kita."] },
+    "natur":       { "title": "Zu wenig Grün", "icon": "🌳", "priority": 4, "cooldown": 140, "hint": "park",
+                     "say": ["Die Stadt wird ganz schön grau. Ein Park würde allen guttun.", "Wo sind eigentlich unsere Bäume hin? Wir brauchen mehr Grün."] },
+    "pleite":      { "title": "Stadtkasse leer", "icon": "🪙", "priority": 2, "cooldown": 120, "hint": null,
+                     "say": ["Die Stadtkasse ist fast leer. Neue Bauprojekte müssen warten, bis wieder Steuern reinkommen.", "Ebbe in der Kasse! Arbeitsplätze bringen Steuern, und jedes Like hilft ein bisschen."] }
+  },
+  "random": {
+    "markt":       { "title": "Wochenmarkt", "icon": "🧺", "effect": { "happy": 3, "money": 15, "duration": 40 }, "say": ["Heute ist Wochenmarkt! Frisches Obst und gute Laune für alle."] },
+    "regen":       { "title": "Regenschauer", "icon": "🌧️", "effect": { "weather": "regen", "duration": 30 }, "say": ["Oh, es fängt an zu regnen. Gut für die Bäume, schlecht für die Frisur."] },
+    "hochzeit":    { "title": "Hochzeit im Rathaus", "icon": "💍", "effect": { "happy": 2, "duration": 30 }, "say": ["Im Rathaus wird gerade geheiratet! Herzlichen Glückwunsch an das Brautpaar."] },
+    "babyboom":    { "title": "Babyboom", "icon": "👶", "effect": { "pop": 2 }, "need": "housing", "say": ["Nachwuchs! Zwei Babys sind heute in unserer Stadt geboren."] },
+    "rohrbruch":   { "title": "Rohrbruch", "icon": "🔧", "effect": { "money": -25 }, "say": ["Ein Rohrbruch in der Hauptstraße. Die Reparatur kostet die Stadt 25 Münzen."] },
+    "touristen":   { "title": "Touristen in der Stadt", "icon": "📸", "effect": { "money": 30, "traffic": 0.2, "duration": 30 }, "say": ["Eine Reisegruppe besucht unsere Stadt. Das bringt Geld, aber auch ein paar Autos mehr."] },
+    "fussball":    { "title": "Fußballabend", "icon": "⚽", "effect": { "happy": 2, "duration": 30 }, "say": ["Heute Abend ist Fußball. Halb die Stadt sitzt vor dem Fernseher."] },
+    "sonne":       { "title": "Sonniger Tag", "icon": "☀️", "effect": { "happy": 2, "duration": 40 }, "say": ["Was für ein sonniger Tag! Alle Parks sind voll."] }
+  },
+  "triggered": {
+    "fest":        { "title": "Stadtfest", "icon": "🎉", "effect": { "happy": 8, "duration": 60, "weather": "fest" }, "cooldown": 180, "say": ["Stadtfest! Musik, Feuerwerk und gute Laune in allen Straßen."] },
+    "sturm":       { "title": "Sturmwarnung", "icon": "🌪️", "effect": { "happy": -3, "money": -20, "duration": 30, "weather": "sturm" }, "cooldown": 240, "say": ["Sturm zieht auf! Haltet eure Hüte fest. Die Aufräumarbeiten kosten 20 Münzen."] },
+    "stromausfall":{ "title": "Stromausfall", "icon": "🔌", "effect": { "happy": -4, "duration": 25, "blackout": true }, "cooldown": 240, "say": ["Stromausfall! Die ganze Stadt sitzt im Dunkeln. Ein Solarpark macht uns unabhängiger."] }
+  },
+  "likes": {
+    "schub":       { "every": 100, "title": "Aktivitätsschub", "icon": "⚡", "effect": { "speed": 2, "money": 10, "duration": 20 }, "say": ["Danke für die Likes! Die Stadt kommt richtig in Fahrt.", "Eure Likes geben der Stadt einen Schub. Alles läuft jetzt doppelt so schnell!"] },
+    "fest":        { "every": 1000, "title": "Like-Stadtfest", "icon": "🎆", "effect": { "happy": 6, "duration": 45, "weather": "fest", "money": 40 }, "say": ["Tausend Likes! Dafür gibt es ein Feuerwerk über der ganzen Stadt!"] }
+  },
+  "milestones": [10, 25, 50, 75, 100, 150, 200, 300, 400, 500, 750, 1000]
+}

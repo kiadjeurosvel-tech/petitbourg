@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STADTLEBEN LIVE</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" width="1920" height="1080"></canvas>
+
+  <div id="hud">
+    <header id="top">
+      <div class="logo"><span class="dot"></span>STADTLEBEN <b>LIVE</b></div>
+      <div class="chip"><i>👥</i><span id="sPop">0</span><small>Einwohner</small></div>
+      <div class="chip"><i>🏠</i><span id="sBld">0</span><small>Gebäude</small></div>
+      <div class="chip happy"><i id="sMood">🙂</i><div class="bar"><div id="sHappyBar"></div></div><span id="sHappy">0 %</span></div>
+      <div class="chip"><i class="coin"></i><span id="sMoney">0</span></div>
+      <div class="chip clock"><i id="sSun">☀️</i><span id="sTime">08:00</span><small id="sDay">Tag 1</small></div>
+    </header>
+
+    <aside id="left">
+      <section class="card"><h3>Zuschauer</h3><ul id="feed"></ul></section>
+      <section class="card" id="ordersCard"><h3>Bauaufträge</h3><ul id="orders"></ul></section>
+    </aside>
+
+    <aside id="right">
+      <section class="card"><h3>Ereignisse</h3><ul id="events"></ul></section>
+      <section class="card"><h3>Stadtwerte</h3><ul id="factors"></ul></section>
+    </aside>
+
+    <footer id="bottom">
+      <div id="mod"><div class="mic"><span></span><span></span><span></span><span></span><span></span></div><div><b id="modName">Stadtfunk</b><small id="modState">hört zu</small></div></div>
+      <div id="sub"><span id="subText">Schreib in den Chat, was die Stadt braucht!</span></div>
+      <div id="activity">
+        <div class="likes"><i>❤️</i><div class="bar"><div id="likeBar"></div></div></div>
+        <small id="actText">0 Kommentare/min</small>
+      </div>
+    </footer>
+    <div id="hint">Schreib: <b>Supermarkt</b> · <b>Park</b> · <b>Bus</b> · <b>Schule</b> · oder stell eine Frage</div>
+    <div id="banner" hidden></div>
+    <div id="testBadge" hidden>TESTMODUS</div>
+    <div id="connBadge" hidden></div>
+  </div>
+
+  <div id="dbg" hidden></div>
+  <div id="hotcorner" title="3× tippen: Admin"></div>
+
+  <div id="setup">
+    <div class="box">
+      <h1>STADTLEBEN <b>LIVE</b></h1>
+      <p class="sub">Die interaktive Stadt für deinen TikTok LIVE</p>
+      <label>TikTok-Name (ohne @)<input id="iUser" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label>Euler-Stream-Schlüssel<input id="iKey" type="password" autocomplete="off" placeholder="derselbe Schlüssel wie bei Petitbourg"></label>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="iVoice" checked> Moderatorenstimme</label>
+        <label class="chk"><input type="checkbox" id="iDbg"> Verbindungsdiagnose zeigen</label>
+      </div>
+      <div class="row"><select id="iVoiceSel"><option>Stimmen werden geladen…</option></select><button id="bVoiceTest" type="button">🔊 Stimme testen</button></div>
+      <p id="voiceInfo" class="info"></p>
+      <div class="row big">
+        <button id="bStart" class="primary" type="button">▶ LIVE starten</button>
+        <button id="bTest" type="button">🧪 Testmodus (ohne TikTok)</button>
+      </div>
+      <p id="saveInfo" class="info"></p>
+      <p class="info small">Admin während des LIVE: Taste <b>A</b>, 3× oben links tippen, oder zweites Fenster mit <b>?admin=1</b>. Taste <b>H</b> blendet den Chat-Inhalt aus (Notfall).</p>
+    </div>
+  </div>
+
+  <div id="admin" hidden></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

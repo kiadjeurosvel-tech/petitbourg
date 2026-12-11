@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["live/**", "hub/**", "assets/audio/maire/**", "archive27/**"]
+    paths: ["live/**", "hub/**", "assets/audio/maire/**", "archive27/**", "stadtleben/**"]
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
@@ -12,7 +12,7 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p site/live site/assets/audio && cp -r live/. site/live/ && cp assets/audio/{jinglebells,noel,noel2,chanson_noel,theme,theme2,concert,stamp,pop}.mp3 site/assets/audio/ && cp -r assets/audio/maire site/assets/audio/ && cp hub/index.html site/index.html && mkdir -p site/archive27 && cp -r archive27/index.html archive27/css archive27/js archive27/data site/archive27/
+      - run: mkdir -p site/live site/assets/audio && cp -r live/. site/live/ && cp assets/audio/{jinglebells,noel,noel2,chanson_noel,theme,theme2,concert,stamp,pop}.mp3 site/assets/audio/ && cp -r assets/audio/maire site/assets/audio/ && cp hub/index.html site/index.html && mkdir -p site/archive27 && cp -r archive27/index.html archive27/css archive27/js archive27/data site/archive27/ && mkdir -p site/stadtleben && cp -r stadtleben/index.html stadtleben/css stadtleben/js stadtleben/data site/stadtleben/
       - uses: actions/configure-pages@v5
         with: { enablement: true }
       - uses: actions/upload-pages-artifact@v3

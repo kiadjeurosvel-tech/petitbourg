@@ -1,0 +1,31 @@
+{
+  "_hinweis": "Muster werden auf normalisierten Text angewendet (klein, ä->ae, ö->oe, ü->ue, ß->ss, ohne Satzzeichen). Die Antworten erzeugt question-engine.js aus dem echten Spielzustand.",
+  "topics": [
+    { "id": "einwohner",   "cat": "stadt", "patterns": ["wie ?viele (einwohner|leute|menschen|bewohner|buerger|personen)", "(einwohner|bevoelkerung|einwohnerzahl)", "wie gross ist (die|unsere) stadt"] },
+    { "id": "gebaeude",    "cat": "stadt", "patterns": ["wie ?viele (gebaeude|haeuser|haus)", "anzahl (der )?gebaeude"] },
+    { "id": "anzahl_typ",  "cat": "stadt", "patterns": ["wie ?viele (supermaerkte|supermarkt|schulen|schule|parks|park|busse|bus|autos|auto|krankenhaeuser|krankenhaus|fabriken|fabrik|restaurants|restaurant|kinos|kino|strassen|strasse|wohnhaeuser|wohnhaus|wohnbloecke|baeckereien|kitas|solarparks|spielplaetze)"] },
+    { "id": "zufrieden_warum", "cat": "stadt", "patterns": ["warum (sind|ist).*(unzufrieden|unglücklich|ungluecklich|schlecht|sauer|traurig)", "warum (sinkt|faellt).*(zufriedenheit|stimmung)", "wieso.*(unzufrieden|ungluecklich)"] },
+    { "id": "zufrieden",   "cat": "stadt", "patterns": ["(zufrieden|zufriedenheit|gluecklich|stimmung|laune)"] },
+    { "id": "verkehr",     "cat": "stadt", "patterns": ["(verkehr|stau|autos|staus)"] },
+    { "id": "geld",        "cat": "stadt", "patterns": ["(geld|kasse|muenzen|budget|stadtkasse|reich|pleite|steuern)"] },
+    { "id": "arbeit",      "cat": "stadt", "patterns": ["(arbeitslos|arbeitsplaetze|jobs|job|arbeit)"] },
+    { "id": "strom",       "cat": "stadt", "patterns": ["(strom|energie|stromausfall)"] },
+    { "id": "wohnen",      "cat": "stadt", "patterns": ["(wohnung|wohnungen|wohnraum|platz zum wohnen|freie)"] },
+    { "id": "wachstum",    "cat": "stadt", "patterns": ["warum (waechst|wachsen).*nicht", "warum (kommen|ziehen) (keine|nicht)", "wieso waechst"] },
+    { "id": "bedarf",      "cat": "simulation", "patterns": ["was (fehlt|brauchen wir|braucht die stadt|sollen wir bauen|soll ich bauen|sollten wir bauen|ist am wichtigsten)", "was (waere|ist) (jetzt )?(gut|sinnvoll|wichtig)"] },
+    { "id": "baubar",      "cat": "simulation", "patterns": ["was (koennen|kann) (wir|man|ich) (noch |alles )?bauen", "was gibt es (alles )?zu bauen", "welche gebaeude", "was kann man (alles )?machen", "welche befehle", "was kann ich schreiben"] },
+    { "id": "bringt",      "cat": "simulation", "patterns": ["was (bringt|bringen|nuetzt|nutzt|macht) (ein|eine|einen|der|die|das|mehr)? ?", "wofuer (ist|sind|braucht man)", "wozu (ein|eine|einen|braucht)"] },
+    { "id": "kostet",      "cat": "simulation", "patterns": ["was kostet", "wie ?viel kostet", "wie teuer", "preis"] },
+    { "id": "passiert",    "cat": "simulation", "patterns": ["was passiert,? wenn", "was waere,? wenn", "was geschieht,? wenn"] },
+    { "id": "wann_fertig", "cat": "simulation", "patterns": ["wann (ist|wird|sind).*(fertig|gebaut)", "wie lange dauert", "(bauliste|warteliste|bauauftraege)"] },
+    { "id": "wie_spielen", "cat": "simulation", "patterns": ["wie (funktioniert|geht|spielt) (das|man|es)", "was ist (das|das hier|dieses spiel)", "was machen wir hier", "worum geht es", "wie kann ich mitmachen"] },
+    { "id": "wer_bist_du", "cat": "simulation", "patterns": ["wer bist du", "bist du (ein |eine )?(ki|bot|roboter|mensch|echt)", "wie heisst du"] },
+    { "id": "wer_gebaut",  "cat": "stadt", "patterns": ["wer hat (am meisten|das meiste|.*gebaut)", "wer ist (der|die) (beste|fleissigste)", "(rangliste|bestenliste|top planer)"] },
+    { "id": "zeit",        "cat": "stadt", "patterns": ["wie spaet", "welche uhrzeit", "wann wird es (nacht|dunkel|tag|hell)", "welcher tag", "uhrzeit"] },
+    { "id": "alter",       "cat": "stadt", "patterns": ["wie alt ist (die|unsere) stadt", "seit wann (gibt es|existiert)", "wann (wurde|ist) die stadt gegruendet"] },
+    { "id": "ereignisse",  "cat": "stadt", "patterns": ["was ist (gerade |zuletzt )?passiert", "was war (los|das)", "letzte (ereignisse|aktionen)"] },
+    { "id": "name_stadt",  "cat": "stadt", "patterns": ["wie heisst (die|diese|unsere) stadt", "name der stadt"] },
+    { "id": "wo",          "cat": "stadt", "patterns": ["wo (ist|sind|steht|stehen|liegt)"] },
+    { "id": "licht",       "cat": "stadt", "patterns": ["(licht|beleuchtung|laternen|lampen) (an|aus)\\?", "warum (ist es|so) dunkel"] }
+  ]
+}
