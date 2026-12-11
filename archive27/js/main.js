@@ -360,8 +360,10 @@ class Voice27 {
       const u = new SpeechSynthesisUtterance(text.replace(/«|»/g, ""));
       u.lang = this.voice ? this.voice.lang : "fr-FR";
       if (this.voice) u.voice = this.voice;
-      u.rate = [0.9, 0.93, 0.96, 1][stage] || 0.95;
-      u.pitch = [0.72, 0.8, 0.9, 1][stage] || 0.85;
+      // une voix neuronale déformée (pitch/vitesse) sonne faux : on la laisse naturelle
+      const nat = this.voice && Voice27.isNatural(this.voice);
+      u.rate = nat ? 1 : [0.9, 0.93, 0.96, 1][stage] || 0.95;
+      u.pitch = nat ? 1 : [0.72, 0.8, 0.9, 1][stage] || 0.85;
       u.onend = u.onerror = () => onEnd();
       speechSynthesis.speak(u);
     } catch (e) { onEnd(); }
