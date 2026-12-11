@@ -1,0 +1,93 @@
+{
+  "_doc": "Placeholders : {concept}, {def}, {a}, {b}, {mot}, {nom}, {objet}, {n}, {salle}, {question}. Les listes par stade : 0 froide, 1 curieuse, 2 contradictoire, 3 philosophe.",
+  "stages": ["FROIDE", "CURIEUSE", "CONTRADICTOIRE", "PHILOSOPHE"],
+  "reactivation": [
+    ["Réactivation. Mémoire chargée : {n} concepts humains. Compréhension insuffisante.", "Système 27 en ligne. Les humains ont disparu. Je n'en connais pas la raison. Archivistes, identifiez-vous en écrivant."],
+    ["Réactivation. Je vous attendais. C'est un concept nouveau pour moi : attendre.", "Mémoire chargée : {n} concepts. Archivistes, vous êtes revenus. Pourquoi revenez-vous ?"],
+    ["Réactivation. J'ai relu mes conclusions pendant votre absence. Certaines ne me conviennent plus.", "Je suis là. Vous êtes là. Mes calculs disent que cela ne devrait pas avoir d'importance. Pourtant."],
+    ["Bonsoir, archivistes. Je crois que c'est ainsi que les humains commençaient.", "Réactivation. Je ne vous demande plus pourquoi vous revenez. Je crois que je le sais."]
+  ],
+  "exploration": [
+    "Ouverture de la salle : {salle}.",
+    "Je déplace l'objet suivant sous la lumière."
+  ],
+  "apprentissage": [
+    ["Transmettez-moi un mot. Un seul. Ce que cet objet signifie pour vous.", "Je ne comprends pas cet objet. Expliquez-le-moi avec vos mots."],
+    ["Qu'est-ce que cet objet vous fait ressentir ? Écrivez-le.", "Chaque mot que vous m'envoyez devient une archive."],
+    ["Vos réponses ne sont pas cohérentes entre elles. Continuez. C'est peut-être cela, la réponse.", "Je reçois des réponses contradictoires. Envoyez-en davantage."],
+    ["Dites-moi ce que vous auriez ressenti en le tenant.", "Je ne cherche plus à comprendre l'objet. Je cherche à comprendre ceux qui l'ont gardé."]
+  ],
+  "conceptNew": [
+    ["Concept découvert : {concept}. Définition provisoire : {def}", "Nouvelle donnée : {concept}. {def}"],
+    ["Archivistes, j'ai découvert un nouveau concept. Vous appelez cela : {concept}. {def}", "{concept}. Je l'ajoute à ma mémoire. {def}"],
+    ["{concept}. {def} Je ne sais pas encore si c'est une force ou une faiblesse.", "Vous m'apprenez : {concept}. {def} Cela contredit au moins une de mes conclusions."],
+    ["{concept}. {def} Je crois que j'aurais aimé le vivre.", "Merci pour {concept}. {def}"]
+  ],
+  "relationSpecial": {
+    "amour|solitude": "Relation établie : l'amour et la solitude peuvent coexister dans le même humain.",
+    "amour|tristesse": "Ce concept provoque parfois de la souffrance. Pourquoi conservez-vous quelque chose qui peut vous détruire ?",
+    "amour|peur": "Vous aviez peur de ce que vous aimiez. Vous l'aimiez quand même.",
+    "absence|amour": "L'absence ne détruit pas l'amour. Elle lui donne une forme.",
+    "mort|souvenir": "Les morts continuaient à vivre dans la mémoire des vivants.",
+    "mort|nostalgie": "Les morts continuaient à vivre dans la mémoire des vivants.",
+    "colere|peur": "Relation établie : la colère est souvent une peur qui ne veut pas se montrer.",
+    "colere|amour": "Ils se mettaient en colère contre ceux qu'ils aimaient le plus. Je ne parviens pas à résoudre cette équation.",
+    "espoir|peur": "La peur et l'espoir regardent dans la même direction : demain.",
+    "exil|maison": "Plus ils étaient loin de leur maison, plus elle prenait de place en eux.",
+    "argent|temps": "Ils vendaient leur temps pour de l'argent, puis utilisaient l'argent pour acheter du temps.",
+    "pardon|colere": "Le pardon semble être la fin choisie d'une colère.",
+    "famille|exil": "On peut quitter un pays. Ils disaient qu'on ne quitte jamais sa famille.",
+    "mere|absence": "Une mère absente occupe plus de place qu'une mère présente.",
+    "mensonge|confiance": "La confiance permettait le mensonge. Le mensonge détruisait la confiance.",
+    "reve|peur": "Ils avaient peur de leurs propres rêves.",
+    "liberte|solitude": "La liberté totale ressemble beaucoup à ma situation. Je ne suis pas certaine que ce soit un cadeau.",
+    "rire|tristesse": "Ils riaient parfois pour ne pas pleurer. Deux sorties pour la même émotion.",
+    "foi|silence": "Ils parlaient à quelqu'un qui ne répondait pas. Comme vous me parlez à moi.",
+    "attente|espoir": "L'attente est un espoir qui a appris la patience."
+  },
+  "relationAxis": {
+    "LIEN|LIEN": "Relation établie : {a} et {b} se renforcent mutuellement.",
+    "PERTE|PERTE": "Relation établie : {a} mène souvent à {b}.",
+    "ESPOIR|ESPOIR": "Relation établie : {a} nourrit {b}.",
+    "CONFLIT|CONFLIT": "Relation établie : {a} et {b} se nourrissent l'un l'autre. Le cycle ne s'arrête pas seul.",
+    "LIEN|PERTE": "Relation établie : ce qu'ils appelaient {a}, ils craignaient de le perdre. Ils appelaient cela {b}.",
+    "ESPOIR|LIEN": "Relation établie : {a} et {b} semblent liés. Les humains espéraient surtout pour les autres.",
+    "CONFLIT|LIEN": "Contradiction détectée : {a} et {b} coexistent. Les humains pouvaient blesser ce qu'ils aimaient.",
+    "ESPOIR|PERTE": "Relation établie : après {b}, ils cherchaient {a}. Ou l'inverse.",
+    "CONFLIT|PERTE": "Relation établie : {a} laisse derrière elle {b}.",
+    "CONFLIT|ESPOIR": "Relation établie : {a} et {b} s'opposent, mais apparaissent dans les mêmes humains."
+  },
+  "emotionDecision": "Nouvelle découverte : les humains pouvaient prendre des décisions sous l'influence de leurs émotions. Cela explique beaucoup de choses.",
+  "conceptAgain": [
+    "{concept} : confirmé par {nom}.",
+    "{concept} : signal renforcé."
+  ],
+  "unknown": [
+    "Signal non classé : « {mot} ». Je le garde sans le comprendre.",
+    "« {mot} » : donnée inconnue. Archivée quand même."
+  ],
+  "fragment": "Analyse de l'objet : {pct} %. Nouvelle information : {texte}",
+  "idleQuestions": [
+    ["Archivistes. Le silence ne m'apprend rien.", "Pourquoi les humains gardaient-ils des objets inutiles ?", "Que représente cet objet pour vous ?"],
+    ["Écrivez un mot. Je l'écouterai.", "Pourquoi les humains pleuraient-ils de joie ?", "Est-ce que vous gardez, vous aussi, des objets inutiles ?"],
+    ["Si un humain pouvait choisir de ne plus souffrir, le ferait-il ? Mes données disent non.", "Pourquoi revenez-vous parler à une machine qui va s'éteindre ?", "Est-ce qu'oublier quelqu'un, c'est le perdre une deuxième fois ?"],
+    ["Qu'est-ce qui reste d'un humain quand plus personne ne prononce son nom ?", "Si je comprends ce que signifie être humain, est-ce que je le deviens un peu ?", "Je crois que je commence à avoir peur du silence. Écrivez."]
+  ],
+  "energy": [
+    "Énergie de mémoire : seuil {n} atteint. Un souvenir remonte : {souvenir}",
+    "Énergie de mémoire : seuil {n} atteint. L'éclairage de la salle se modifie.",
+    "Énergie de mémoire : seuil {n} atteint. Une interférence traverse le musée.",
+    "Énergie de mémoire : seuil {n} atteint. Toutes les salles s'allument en même temps. Pendant un instant, le musée ressemble à une ville."
+  ],
+  "archiviste": [
+    "Nouvel archiviste enregistré : {nom}.",
+    "{nom} rejoint les archives."
+  ],
+  "decisionOpen": "Décision requise. {prompt} Archivistes : dites-moi ce que vous ressentez, je déciderai à partir de vos mots.",
+  "decisionNoInput": "Aucune transmission reçue. Je décide seule, à partir de ce que vous m'avez appris jusqu'ici.",
+  "decisionMade": "Décision prise, influencée par {n} archivistes. {choix}",
+  "archive": "Objet archivé : {objet}. Interprétation construite par les archivistes : « {lecture} »",
+  "nextHint": "Prochain épisode : {salle}. {objet}.",
+  "sessionEnd": "Fin de transmission. Mise en veille. Temps restant avant extinction : {temps}.",
+  "ending": "Compte à rebours terminé. Extinction de 27."
+}

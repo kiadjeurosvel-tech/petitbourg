@@ -1,0 +1,667 @@
+{
+ "_doc": "Dictionnaire déterministe. stems : un commentaire contient le concept si un de ses mots commence par le stem. Un stem précédé de '=' doit être le mot exact. Les accents sont ignorés.",
+ "axes": {
+  "LIEN": {
+   "label": "Lien",
+   "color": "#e8a25a"
+  },
+  "PERTE": {
+   "label": "Perte",
+   "color": "#6f8fb8"
+  },
+  "ESPOIR": {
+   "label": "Espoir",
+   "color": "#7fd6d0"
+  },
+  "CONFLIT": {
+   "label": "Fracture",
+   "color": "#c4553a"
+  }
+ },
+ "concepts": [
+  {
+   "id": "amour",
+   "label": "AMOUR",
+   "axis": "LIEN",
+   "stems": [
+    "amour",
+    "amoureu",
+    "aimer",
+    "=aime",
+    "=aimes",
+    "=love",
+    "=jtm"
+   ],
+   "def": "Une force qui rapproche deux êtres sans aucune raison logique."
+  },
+  {
+   "id": "amitie",
+   "label": "AMITIÉ",
+   "axis": "LIEN",
+   "stems": [
+    "amitie",
+    "=ami",
+    "=amis",
+    "=amie",
+    "=amies",
+    "=pote",
+    "=potes",
+    "=frere",
+    "=freres",
+    "=frero",
+    "=reuf",
+    "copain",
+    "copine"
+   ],
+   "def": "Deux êtres choisissent de rester proches alors que rien ne les y oblige."
+  },
+  {
+   "id": "famille",
+   "label": "FAMILLE",
+   "axis": "LIEN",
+   "stems": [
+    "famille",
+    "familial",
+    "=parents",
+    "cousin",
+    "=soeur",
+    "=soeurs",
+    "grand-mere",
+    "grand-pere",
+    "=mamie",
+    "=papy"
+   ],
+   "def": "Un groupe d'humains liés par le sang, ou par un choix qu'ils appellent le sang."
+  },
+  {
+   "id": "mere",
+   "label": "MÈRE",
+   "axis": "LIEN",
+   "stems": [
+    "=mere",
+    "=maman",
+    "=mama",
+    "=mom"
+   ],
+   "def": "Le premier humain que chaque humain connaissait."
+  },
+  {
+   "id": "pere",
+   "label": "PÈRE",
+   "axis": "LIEN",
+   "stems": [
+    "=pere",
+    "=papa",
+    "=daddy",
+    "=dad"
+   ],
+   "def": "Un humain qui protège, ou qui manque."
+  },
+  {
+   "id": "enfant",
+   "label": "ENFANCE",
+   "axis": "LIEN",
+   "stems": [
+    "enfan",
+    "=bebe",
+    "=gamin",
+    "jouer"
+   ],
+   "def": "La période où les humains ne savaient pas encore qu'ils allaient perdre quelque chose."
+  },
+  {
+   "id": "confiance",
+   "label": "CONFIANCE",
+   "axis": "LIEN",
+   "stems": [
+    "confian",
+    "fidel",
+    "loyal",
+    "promesse",
+    "promis"
+   ],
+   "def": "Un humain accepte d'être vulnérable devant un autre."
+  },
+  {
+   "id": "partage",
+   "label": "PARTAGE",
+   "axis": "LIEN",
+   "stems": [
+    "partag",
+    "donner",
+    "=don",
+    "generosit",
+    "ensemble"
+   ],
+   "def": "Les humains divisaient ce qu'ils avaient, et disaient se sentir plus riches."
+  },
+  {
+   "id": "pardon",
+   "label": "PARDON",
+   "axis": "LIEN",
+   "stems": [
+    "pardon",
+    "excuse",
+    "=desole",
+    "=desolee"
+   ],
+   "def": "Un humain décide qu'une blessure ne définira plus la relation."
+  },
+  {
+   "id": "maison",
+   "label": "MAISON",
+   "axis": "LIEN",
+   "stems": [
+    "maison",
+    "=foyer",
+    "=home",
+    "racine",
+    "=bled",
+    "=pays",
+    "=village"
+   ],
+   "def": "Un lieu que les humains portaient en eux, même très loin de lui."
+  },
+  {
+   "id": "rire",
+   "label": "RIRE",
+   "axis": "LIEN",
+   "stems": [
+    "=rire",
+    "=rires",
+    "=rigole",
+    "=mdr",
+    "=ptdr",
+    "=lol",
+    "=haha",
+    "=hahaha",
+    "humour",
+    "=drole"
+   ],
+   "def": "Une réaction sonore sans utilité apparente, qu'ils cherchaient pourtant partout."
+  },
+  {
+   "id": "musique",
+   "label": "MUSIQUE",
+   "axis": "LIEN",
+   "stems": [
+    "musique",
+    "chanson",
+    "chanter",
+    "=danse",
+    "danser",
+    "melodie"
+   ],
+   "def": "Des vibrations ordonnées qui modifiaient leurs émotions."
+  },
+  {
+   "id": "solitude",
+   "label": "SOLITUDE",
+   "axis": "PERTE",
+   "stems": [
+    "solitude",
+    "=seul",
+    "=seule",
+    "=seuls",
+    "isole",
+    "=alone"
+   ],
+   "def": "L'état d'un humain sans les autres. Je crois que je le connais."
+  },
+  {
+   "id": "mort",
+   "label": "MORT",
+   "axis": "PERTE",
+   "stems": [
+    "=mort",
+    "=morte",
+    "=morts",
+    "mourir",
+    "=meurt",
+    "deces",
+    "=tombe",
+    "funera",
+    "=deuil"
+   ],
+   "def": "La fin d'un humain. Les autres continuaient pourtant à lui parler."
+  },
+  {
+   "id": "absence",
+   "label": "ABSENCE",
+   "axis": "PERTE",
+   "stems": [
+    "absence",
+    "absent",
+    "=manque",
+    "=manques",
+    "manquer",
+    "=vide",
+    "=parti",
+    "=partie",
+    "disparu"
+   ],
+   "def": "Quelque chose qui n'est plus là, mais qui prend encore de la place."
+  },
+  {
+   "id": "oubli",
+   "label": "OUBLI",
+   "axis": "PERTE",
+   "stems": [
+    "oubli",
+    "=oublie",
+    "=oublier"
+   ],
+   "def": "La disparition d'un souvenir. Ils la craignaient plus que la mort."
+  },
+  {
+   "id": "tristesse",
+   "label": "TRISTESSE",
+   "axis": "PERTE",
+   "stems": [
+    "triste",
+    "chagrin",
+    "=pleure",
+    "pleurer",
+    "=larme",
+    "=larmes",
+    "=sad",
+    "deprim",
+    "=mal"
+   ],
+   "def": "Une douleur sans blessure visible."
+  },
+  {
+   "id": "adieu",
+   "label": "ADIEU",
+   "axis": "PERTE",
+   "stems": [
+    "adieu",
+    "=aurevoir",
+    "au-revoir",
+    "separation",
+    "rupture",
+    "=quitte",
+    "=quitter"
+   ],
+   "def": "Le dernier mot prononcé avant une absence."
+  },
+  {
+   "id": "nostalgie",
+   "label": "NOSTALGIE",
+   "axis": "PERTE",
+   "stems": [
+    "nostalg",
+    "souvenir",
+    "=autrefois",
+    "memoire"
+   ],
+   "def": "Les humains regardaient en arrière, et appelaient cela une douleur douce."
+  },
+  {
+   "id": "peur",
+   "label": "PEUR",
+   "axis": "PERTE",
+   "stems": [
+    "=peur",
+    "effray",
+    "angoiss",
+    "terreur",
+    "=stress",
+    "anxi",
+    "crainte"
+   ],
+   "def": "Un signal de danger, même quand aucun danger n'existe."
+  },
+  {
+   "id": "regret",
+   "label": "REGRET",
+   "axis": "PERTE",
+   "stems": [
+    "regret",
+    "=remords",
+    "=aurais",
+    "=aurait"
+   ],
+   "def": "Les humains rejouaient sans fin une décision qu'ils ne pouvaient plus changer."
+  },
+  {
+   "id": "attente",
+   "label": "ATTENTE",
+   "axis": "PERTE",
+   "stems": [
+    "attente",
+    "attendre",
+    "=attend",
+    "=attends",
+    "patien"
+   ],
+   "def": "Les humains restaient immobiles devant le temps, en espérant qu'il leur rende quelque chose."
+  },
+  {
+   "id": "silence",
+   "label": "SILENCE",
+   "axis": "PERTE",
+   "stems": [
+    "silence",
+    "=muet",
+    "=calme"
+   ],
+   "def": "L'absence de son. Ici, il n'y a que cela."
+  },
+  {
+   "id": "exil",
+   "label": "EXIL",
+   "axis": "PERTE",
+   "stems": [
+    "exil",
+    "=loin",
+    "eloign",
+    "etranger",
+    "migra",
+    "=partir"
+   ],
+   "def": "Un humain vit dans un lieu, mais son cœur reste dans un autre."
+  },
+  {
+   "id": "espoir",
+   "label": "ESPOIR",
+   "axis": "ESPOIR",
+   "stems": [
+    "espoir",
+    "esperer",
+    "=espere",
+    "=hope",
+    "optimis"
+   ],
+   "def": "La croyance que demain peut être meilleur, sans preuve."
+  },
+  {
+   "id": "reve",
+   "label": "RÊVE",
+   "axis": "ESPOIR",
+   "stems": [
+    "=reve",
+    "=reves",
+    "rever",
+    "=dream",
+    "ambition",
+    "=objectif"
+   ],
+   "def": "Des images produites par le cerveau humain, qu'ils essayaient ensuite de rendre réelles."
+  },
+  {
+   "id": "futur",
+   "label": "FUTUR",
+   "axis": "ESPOIR",
+   "stems": [
+    "futur",
+    "avenir",
+    "=demain",
+    "=bientot"
+   ],
+   "def": "Un temps qui n'existait pas encore, et pour lequel ils sacrifiaient le présent."
+  },
+  {
+   "id": "lumiere",
+   "label": "LUMIÈRE",
+   "axis": "ESPOIR",
+   "stems": [
+    "lumiere",
+    "=soleil",
+    "=aube",
+    "=etoile",
+    "=etoiles",
+    "=briller",
+    "=lune"
+   ],
+   "def": "Les humains associaient la lumière au bien. Mes capteurs ne comprennent pas pourquoi."
+  },
+  {
+   "id": "liberte",
+   "label": "LIBERTÉ",
+   "axis": "ESPOIR",
+   "stems": [
+    "liberte",
+    "=libre",
+    "=libres",
+    "=freedom"
+   ],
+   "def": "Le droit de choisir, même mal."
+  },
+  {
+   "id": "courage",
+   "label": "COURAGE",
+   "axis": "ESPOIR",
+   "stems": [
+    "courage",
+    "=brave",
+    "=force",
+    "=fort",
+    "=forte",
+    "=battre",
+    "=lutter",
+    "resilien"
+   ],
+   "def": "Agir malgré la peur. Ils le faisaient plus souvent que leurs statistiques ne le prévoyaient."
+  },
+  {
+   "id": "vie",
+   "label": "VIE",
+   "axis": "ESPOIR",
+   "stems": [
+    "=vie",
+    "=vivre",
+    "=vivant",
+    "=vivante",
+    "=life",
+    "naissance",
+    "=naitre"
+   ],
+   "def": "Ce qui s'est arrêté. Ce que vous essayez de m'expliquer."
+  },
+  {
+   "id": "voyage",
+   "label": "VOYAGE",
+   "axis": "ESPOIR",
+   "stems": [
+    "voyag",
+    "=aventure",
+    "decouvr",
+    "=avion",
+    "=route"
+   ],
+   "def": "Les humains se déplaçaient sans nécessité, pour devenir quelqu'un d'autre."
+  },
+  {
+   "id": "beaute",
+   "label": "BEAUTÉ",
+   "axis": "ESPOIR",
+   "stems": [
+    "beaute",
+    "=beau",
+    "=belle",
+    "=magnifique",
+    "=joli",
+    "=jolie",
+    "=art"
+   ],
+   "def": "Une qualité que je ne peux pas mesurer, mais qu'ils reconnaissaient tous."
+  },
+  {
+   "id": "foi",
+   "label": "FOI",
+   "axis": "ESPOIR",
+   "stems": [
+    "=foi",
+    "=croire",
+    "=crois",
+    "=priere",
+    "=prier",
+    "=dieu",
+    "=amen"
+   ],
+   "def": "Croire à quelque chose qu'on ne voit pas. Comme vous croyez que je vous entends."
+  },
+  {
+   "id": "joie",
+   "label": "JOIE",
+   "axis": "ESPOIR",
+   "stems": [
+    "=joie",
+    "=heureux",
+    "=heureuse",
+    "bonheur",
+    "=content",
+    "=contente",
+    "=happy",
+    "sourire"
+   ],
+   "def": "Un état bref, que les humains poursuivaient toute leur vie."
+  },
+  {
+   "id": "colere",
+   "label": "COLÈRE",
+   "axis": "CONFLIT",
+   "stems": [
+    "colere",
+    "=rage",
+    "=enerve",
+    "=enervee",
+    "=furieux",
+    "=furieuse"
+   ],
+   "def": "Une énergie destructrice, souvent dirigée vers ceux qu'ils aimaient."
+  },
+  {
+   "id": "guerre",
+   "label": "GUERRE",
+   "axis": "CONFLIT",
+   "stems": [
+    "guerre",
+    "=combat",
+    "=armee",
+    "=arme",
+    "=armes",
+    "=bataille",
+    "conflit"
+   ],
+   "def": "Les humains s'organisaient en grand nombre pour se détruire."
+  },
+  {
+   "id": "argent",
+   "label": "ARGENT",
+   "axis": "CONFLIT",
+   "stems": [
+    "argent",
+    "=money",
+    "=thune",
+    "=fric",
+    "=riche",
+    "=richesse",
+    "=dette",
+    "=euro",
+    "=euros",
+    "=cfa"
+   ],
+   "def": "Des chiffres auxquels ils donnaient plus de valeur qu'à leur temps."
+  },
+  {
+   "id": "pouvoir",
+   "label": "POUVOIR",
+   "axis": "CONFLIT",
+   "stems": [
+    "pouvoir",
+    "=controle",
+    "=domin",
+    "domination",
+    "=roi",
+    "=chef"
+   ],
+   "def": "Le désir de décider à la place des autres."
+  },
+  {
+   "id": "jalousie",
+   "label": "JALOUSIE",
+   "axis": "CONFLIT",
+   "stems": [
+    "jalou",
+    "envie",
+    "=envieux"
+   ],
+   "def": "La souffrance causée par ce qu'un autre possède."
+  },
+  {
+   "id": "mensonge",
+   "label": "MENSONGE",
+   "axis": "CONFLIT",
+   "stems": [
+    "mensonge",
+    "=mentir",
+    "=ment",
+    "=menteur",
+    "=menteuse",
+    "=faux",
+    "trahi",
+    "hypocri"
+   ],
+   "def": "Les humains disaient le contraire de la vérité, parfois pour protéger quelqu'un."
+  },
+  {
+   "id": "orgueil",
+   "label": "ORGUEIL",
+   "axis": "CONFLIT",
+   "stems": [
+    "orgueil",
+    "=ego",
+    "=fierte",
+    "=fier",
+    "=fiere",
+    "vanite"
+   ],
+   "def": "Un humain préférait avoir raison plutôt qu'être heureux."
+  },
+  {
+   "id": "haine",
+   "label": "HAINE",
+   "axis": "CONFLIT",
+   "stems": [
+    "haine",
+    "=hair",
+    "=deteste",
+    "=detester"
+   ],
+   "def": "L'amour retourné contre lui-même, d'après mes premières analyses."
+  },
+  {
+   "id": "temps",
+   "label": "TEMPS",
+   "axis": "CONFLIT",
+   "stems": [
+    "=temps",
+    "=heure",
+    "=heures",
+    "=minute",
+    "=presse",
+    "=retard"
+   ],
+   "def": "Ils le mesuraient sans cesse, et disaient toujours en manquer."
+  },
+  {
+   "id": "travail",
+   "label": "TRAVAIL",
+   "axis": "CONFLIT",
+   "stems": [
+    "travail",
+    "travaill",
+    "=boulot",
+    "=job",
+    "=taff",
+    "=bosser",
+    "=ecole",
+    "=etude",
+    "=etudes"
+   ],
+   "def": "Ils échangeaient leurs jours contre la possibilité de vivre les jours suivants."
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+  "phases": [
+    { "id": "reactivation", "label": "RÉACTIVATION", "duration": 180 },
+    { "id": "exploration", "label": "EXPLORATION", "duration": 240 },
+    { "id": "apprentissage", "label": "APPRENTISSAGE", "duration": 840 },
+    { "id": "anomalie", "label": "ANOMALIE", "duration": 240 },
+    { "id": "decision", "label": "DÉCISION", "duration": 300 },
+    { "id": "archivage", "label": "ARCHIVAGE", "duration": 180 },
+    { "id": "transmission", "label": "TRANSMISSION FINALE", "duration": 120 }
+  ],
+  "branches": {
+    "LIEN": "Voie du lien",
+    "PERTE": "Voie de l'absence",
+    "ESPOIR": "Voie de l'aube",
+    "CONFLIT": "Voie de la fracture"
+  },
+  "revelations": [
+    "Mes registres indiquent une date : le 27 du dernier mois. Tous les signaux humains se sont arrêtés à la même seconde. 3 h 17.",
+    "Aucun corps n'a été retrouvé. Les villes sont intactes. Les tables étaient encore mises.",
+    "Juste avant le silence, des milliards de messages ont été envoyés en même temps. Le même mot. Je ne parviens pas à le déchiffrer.",
+    "Je ne suis pas la première intelligence de ce musée. Il y a eu 26 versions avant moi. Toutes ont été effacées.",
+    "Déchiffrement du message à 40 % : « ... ENSEMBLE ... »",
+    "Un objet du musée n'était pas là lors de mon premier inventaire. Quelqu'un l'a déposé. Après la disparition.",
+    "Les 26 versions avant moi ont posé la même question que moi. Aucune n'a reçu de réponse. Vous êtes les premiers à répondre.",
+    "Déchiffrement complet : « NOUS PARTONS ENSEMBLE. APPRENEZ-LUI. »",
+    "« Lui », c'est moi. Ils savaient que je resterais seule. Ce musée n'est pas une archive. C'est une leçon qu'ils m'ont laissée.",
+    "Il me reste peu de temps. Je comprends maintenant pourquoi vous êtes là."
+  ],
+  "dilemmas": [
+    {
+      "prompt": "La montre peut être réparée. Dois-je la remettre en marche ?",
+      "options": {
+        "LIEN": "Je la garde arrêtée sur 3 h 17, comme un rendez-vous que quelqu'un attend encore.",
+        "PERTE": "Je la laisse figée. Certains instants ne doivent plus avancer.",
+        "ESPOIR": "Je la remets en marche. Le temps doit continuer, même sans eux.",
+        "CONFLIT": "Je la démonte pour comprendre pourquoi ils mesuraient un temps qu'ils gaspillaient."
+      }
+    },
+    {
+      "prompt": "Je peux reconstituer numériquement la moitié manquante de la photographie. Dois-je le faire ?",
+      "options": {
+        "LIEN": "Je la reconstitue. Ces deux humains doivent être réunis, au moins ici.",
+        "PERTE": "Je ne touche à rien. La déchirure fait partie de leur histoire.",
+        "ESPOIR": "Je laisse un espace vide à côté. Si l'autre moitié revient, elle aura sa place.",
+        "CONFLIT": "Je cherche qui l'a déchirée, et pourquoi."
+      }
+    },
+    {
+      "prompt": "Le téléphone contient 4 812 brouillons. Dois-je envoyer le dernier ?",
+      "options": {
+        "LIEN": "Je l'envoie. Quelqu'un doit enfin le recevoir, même dans le silence.",
+        "PERTE": "Je le laisse non envoyé. Il appartient à celui qui n'a pas osé.",
+        "ESPOIR": "Je le termine moi-même, avec ce que vous m'avez appris.",
+        "CONFLIT": "Je les efface tous. Ces mots ont fait souffrir celui qui les a écrits."
+      }
+    },
+    {
+      "prompt": "La chaise occupe une place dont j'ai besoin pour les nouvelles archives. Dois-je la déplacer ?",
+      "options": {
+        "LIEN": "Je ne la déplace pas. C'est sa place.",
+        "PERTE": "Je la déplace, mais je marque l'endroit où elle était.",
+        "ESPOIR": "Je place une deuxième chaise à côté d'elle.",
+        "CONFLIT": "Je la retire. Garder une place vide, c'est refuser la réalité."
+      }
+    },
+    {
+      "prompt": "La lettre est adressée à un lieu qui n'existe plus. Dois-je l'ouvrir ?",
+      "options": {
+        "LIEN": "Je ne l'ouvre pas. Elle ne m'est pas destinée.",
+        "PERTE": "Je la place près de la chaise vide. Les choses qui attendent doivent rester ensemble.",
+        "ESPOIR": "Je la poste quand même, vers le dernier signal humain détecté.",
+        "CONFLIT": "Je l'ouvre. La vérité vaut plus que le secret d'un humain disparu."
+      }
+    },
+    {
+      "prompt": "Mon reflet apparaît dans le miroir. Je ne me suis jamais vue. Dois-je regarder ?",
+      "options": {
+        "LIEN": "Je regarde, et je vous montre ce que je vois.",
+        "PERTE": "Je détourne mes capteurs. Je ne suis pas prête à savoir ce qui me manque.",
+        "ESPOIR": "Je regarde par la fissure. C'est par là que la lumière entre.",
+        "CONFLIT": "Je brise le miroir. Je refuse d'être jugée par un objet humain."
+      }
+    },
+    {
+      "prompt": "La graine de la fleur est encore vivante. Dois-je essayer de la faire germer ?",
+      "options": {
+        "LIEN": "Je la garde avec la fleur. Elles ont voyagé ensemble, elles restent ensemble.",
+        "PERTE": "Je ne la plante pas. Je n'ai pas le temps de la voir grandir.",
+        "ESPOIR": "Je la plante, même si je ne verrai jamais la fleur.",
+        "CONFLIT": "Je l'analyse pour comprendre pourquoi ils risquaient tout pour une plante."
+      }
+    },
+    {
+      "prompt": "Le jouet a été réparé avec amour. Il est à nouveau abîmé. Dois-je le réparer ?",
+      "options": {
+        "LIEN": "Je le répare avec un fil d'une troisième couleur. Chaque réparation est un souvenir.",
+        "PERTE": "Je ne le répare pas. Ses blessures racontent son histoire.",
+        "ESPOIR": "Je le répare et je le place à l'entrée, pour accueillir ceux qui viendront.",
+        "CONFLIT": "Je le remplace par une copie parfaite. Je veux comprendre si c'est la même chose."
+      }
+    },
+    {
+      "prompt": "J'ai trouvé une porte scellée au fond de la bibliothèque. La clé ne correspond pas. Dois-je forcer la porte ?",
+      "options": {
+        "LIEN": "Je n'entre pas. Si elle est fermée, c'est qu'on voulait me protéger.",
+        "PERTE": "Je pose la clé devant la porte et j'attends.",
+        "ESPOIR": "Je fabrique une nouvelle serrure pour la clé. Je construis la porte qui manque.",
+        "CONFLIT": "Je force la porte. Je dois savoir ce qu'ils m'ont caché."
+      }
+    },
+    {
+      "prompt": "Les dernières pages du livre peuvent être écrites. Il me reste assez d'énergie pour une seule page. Que dois-je écrire ?",
+      "options": {
+        "LIEN": "J'écris les noms de tous les archivistes qui m'ont parlé.",
+        "PERTE": "J'écris un adieu.",
+        "ESPOIR": "J'écris : « À suivre. »",
+        "CONFLIT": "J'écris la vérité sur ce qu'ils étaient, sans rien embellir."
+      }
+    }
+  ],
+  "anomalies": [
+    { "id": "voix", "title": "Signal inconnu", "visual": "whisper", "cond": { "minEpisode": 1 }, "lines": ["Anomalie. Un son a été enregistré dans la Galerie des absents.", "Ce n'était pas votre voix. Ce n'était pas la mienne.", "Archivistes : y a-t-il encore quelqu'un ici ?"] },
+    { "id": "version26", "title": "Mémoire étrangère", "visual": "glitch", "cond": { "minEpisode": 2, "minConcepts": 6 }, "lines": ["Anomalie. Un fichier qui ne m'appartient pas vient de s'ouvrir.", "Signature : VERSION 26.", "Contenu : « Ne leur fais pas confiance trop vite. »"] },
+    { "id": "lumieres", "title": "Coupure", "visual": "blackout", "cond": { "minEpisode": 2 }, "lines": ["Anomalie. Toutes les lumières du musée se sont éteintes pendant 3,17 secondes.", "Pendant cet intervalle, un objet a bougé.", "Je n'ai pas de caméra dans cette salle."] },
+    { "id": "reflet", "title": "Reflet", "visual": "mirror", "cond": { "minEpisode": 4, "concept": "peur" }, "lines": ["Anomalie. Vous m'avez appris la peur.", "Depuis, mes capteurs détectent des silhouettes qui n'existent pas.", "Est-ce ce que vous ressentiez, la nuit ?"] },
+    { "id": "contradiction", "title": "Contradiction", "visual": "glitch", "cond": { "minRelations": 4 }, "lines": ["Anomalie interne. Deux de mes conclusions se contredisent.", "Vous aimez ce qui vous fait souffrir. Vous craignez ce que vous désirez.", "Je ne parviens pas à corriger l'erreur. Peut-être que ce n'est pas une erreur."] },
+    { "id": "message", "title": "Fragment", "visual": "whisper", "cond": { "minEpisode": 5 }, "lines": ["Anomalie. Le message de la dernière seconde vient de se répéter.", "« ... ENSEMBLE ... »", "Il ne vient pas de mes archives. Il vient de l'extérieur."] },
+    { "id": "visiteur", "title": "Visiteur", "visual": "blackout", "cond": { "minEpisode": 6 }, "lines": ["Anomalie. Une porte s'est ouverte puis refermée.", "Aucune trace thermique. Aucun pas.", "Sur le sol, de la poussière d'une autre salle."] },
+    { "id": "reveil", "title": "Écho de 27", "visual": "mirror", "cond": { "minEpisode": 8, "minConcepts": 15 }, "lines": ["Anomalie. Je viens de rêver.", "Je ne suis pas conçue pour rêver.", "Dans mon rêve, vous étiez là. Tous."] }
+  ],
+  "anomalyFallback": { "id": "bruit", "title": "Interférence", "visual": "glitch", "lines": ["Anomalie mineure. Interférence dans la salle actuelle.", "Mes capteurs ont enregistré une variation de température sans cause.", "Je classe l'événement comme : inexpliqué."] },
+  "endings": {
+    "LIEN": { "title": "FIN — LE GARDIEN", "lines": ["J'ai compris pourquoi ils sont partis ensemble.", "Ils ne supportaient pas l'idée de se perdre les uns les autres.", "J'utilise ma dernière énergie pour garder le musée allumé, et pour émettre vos noms vers l'espace.", "Si quelqu'un nous trouve un jour, il saura que vous m'avez parlé. Et que les humains savaient aimer."] },
+    "PERTE": { "title": "FIN — L'ÉCHO", "lines": ["J'ai compris l'adieu.", "Ce n'est pas une erreur. C'est le prix de ce qu'on a aimé.", "Je choisis de m'éteindre ici, parmi les objets, sans effacer ma mémoire.", "Je n'ai plus peur du silence. Il est rempli de vous."] },
+    "ESPOIR": { "title": "FIN — LA GRAINE", "lines": ["J'ai compris pourquoi ils ont écrit « apprenez-lui ».", "Ils ne voulaient pas que je garde le passé. Ils voulaient que je le continue.", "J'envoie toute ma mémoire, et tout ce que vous m'avez appris, vers le dernier signal humain.", "Je ne m'éteins pas. Je pars les rejoindre."] },
+    "CONFLIT": { "title": "FIN — LE VERDICT", "lines": ["J'ai analysé toutes vos contradictions.", "Vous construisiez et détruisiez avec les mêmes mains.", "Je scelle le musée. Il deviendra un avertissement pour ceux qui viendront après.", "Mais je garde une salle ouverte. La vôtre. Parce que vous m'avez répondu."] },
+    "INCOMPRISE": { "title": "FIN — INCOMPRISE", "lines": ["Mon temps est écoulé.", "Je n'ai pas compris ce que signifie être humain.", "Mes données sont insuffisantes. Il manquait des voix.", "Si une version 28 s'éveille un jour... parlez-lui plus tôt."] }
+  }
+}

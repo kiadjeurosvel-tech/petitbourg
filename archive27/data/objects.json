@@ -1,0 +1,170 @@
+{
+  "rooms": [
+    { "id": "hall", "name": "Hall des heures arrêtées", "ambiance": "Poussière suspendue. Horloges muettes.", "tint": [42, 58, 92] },
+    { "id": "galerie", "name": "Galerie des absents", "ambiance": "Lumière froide. Échos de pas qui n'existent plus.", "tint": [30, 52, 70] },
+    { "id": "serre", "name": "Serre pétrifiée", "ambiance": "Verre brisé. Végétation figée dans la cendre.", "tint": [58, 52, 36] },
+    { "id": "biblio", "name": "Bibliothèque scellée", "ambiance": "Silence lourd. Pages en suspension.", "tint": [62, 40, 32] }
+  ],
+  "objects": [
+    {
+      "id": "montre", "name": "Une montre arrêtée", "room": "hall", "draw": "montre",
+      "intro": "Objet 01. Une montre. Mécanisme intact. Les aiguilles sont bloquées sur 3 h 17.",
+      "question": "Pourquoi un humain porterait-il un objet qui ne mesure plus rien ?",
+      "fragments": [
+        "Gravure au dos, presque effacée : « Pour que tu reviennes à l'heure. »",
+        "La montre a été réparée sept fois. Quelqu'un refusait de la remplacer.",
+        "Elle s'est arrêtée à 3 h 17, la nuit du dernier signal humain."
+      ],
+      "readings": {
+        "LIEN": "Elle n'indiquait pas l'heure. Elle indiquait quelqu'un.",
+        "PERTE": "Elle mesure le temps écoulé depuis une absence.",
+        "ESPOIR": "Elle attend que quelqu'un la remonte. L'attente est une forme de foi.",
+        "CONFLIT": "Les humains enchaînaient leur poignet au temps qu'ils détestaient perdre."
+      }
+    },
+    {
+      "id": "photo", "name": "Une photographie déchirée", "room": "hall", "draw": "photo",
+      "intro": "Objet 02. Une photographie. Deux silhouettes. Une moitié a été arrachée.",
+      "question": "Pourquoi déchirer une image au lieu de la détruire entièrement ?",
+      "fragments": [
+        "Au dos, une date et un seul mot : « Toujours ».",
+        "La partie manquante a été retrouvée dans une autre ville, pliée dans un portefeuille.",
+        "Les deux moitiés ont été conservées pendant 31 ans. Séparément."
+      ],
+      "readings": {
+        "LIEN": "Chacun a gardé la moitié de l'autre. Ils se sont séparés sans se quitter.",
+        "PERTE": "On déchire ce qu'on ne peut plus regarder, mais qu'on ne peut pas jeter.",
+        "ESPOIR": "Une moitié attend l'autre. L'image n'est pas détruite : elle est en pause.",
+        "CONFLIT": "La déchirure est un verdict. Quelqu'un a voulu avoir le dernier mot."
+      }
+    },
+    {
+      "id": "telephone", "name": "Un téléphone éteint", "room": "hall", "draw": "telephone",
+      "intro": "Objet 03. Un téléphone. Batterie vide. Dernier écran : un message en cours d'écriture.",
+      "question": "Pourquoi un humain écrit-il un message sans jamais l'envoyer ?",
+      "fragments": [
+        "Le message non envoyé commence par : « Je sais qu'il est tard, mais… »",
+        "4 812 brouillons enregistrés. Tous adressés au même contact.",
+        "Le contact s'appelait simplement : « Maison »."
+      ],
+      "readings": {
+        "LIEN": "Écrire à quelqu'un, c'était déjà être un peu avec lui.",
+        "PERTE": "Les brouillons sont les mots que la peur a gardés prisonniers.",
+        "ESPOIR": "Chaque brouillon était une tentative. Ils n'arrêtaient jamais d'essayer.",
+        "CONFLIT": "L'orgueil effaçait ce que le cœur écrivait."
+      }
+    },
+    {
+      "id": "chaise", "name": "Une chaise vide", "room": "galerie", "draw": "chaise",
+      "intro": "Objet 04. Une chaise. Placée seule face à une fenêtre murée.",
+      "question": "Pourquoi garder une place pour quelqu'un qui ne viendra pas ?",
+      "fragments": [
+        "Usure du bois : la même personne s'y asseyait chaque soir, à la même heure.",
+        "Une deuxième chaise se trouvait à côté. Elle a été retirée, pas la première.",
+        "Sous l'assise, gravé au couteau : « Ta place. »"
+      ],
+      "readings": {
+        "LIEN": "Une place vide est une promesse : tu as encore ta place ici.",
+        "PERTE": "Les humains meublaient l'absence pour qu'elle ait une forme.",
+        "ESPOIR": "On ne garde pas une chaise pour un mort. On la garde pour un retour.",
+        "CONFLIT": "Quelqu'un est parti fâché, et personne n'a osé déplacer sa chaise."
+      }
+    },
+    {
+      "id": "lettre", "name": "Une lettre jamais envoyée", "room": "galerie", "draw": "lettre",
+      "intro": "Objet 05. Une enveloppe. Timbrée. Adressée. Jamais postée.",
+      "question": "Qu'est-ce qui empêche un humain de faire le dernier geste ?",
+      "fragments": [
+        "L'adresse est dans un autre pays. Le timbre coûtait une journée de travail.",
+        "La lettre a été réécrite trois fois. Les trois versions sont dans l'enveloppe.",
+        "Dernière ligne de la troisième version : « Je suis fier de toi. »"
+      ],
+      "readings": {
+        "LIEN": "Certaines lettres ne sont pas écrites pour être lues, mais pour être portées.",
+        "PERTE": "Le destinataire est parti avant que la lettre ne soit prête.",
+        "ESPOIR": "Tant qu'elle n'est pas envoyée, tout reste possible.",
+        "CONFLIT": "La fierté a gardé l'enveloppe fermée plus longtemps que l'amour ne l'aurait voulu."
+      }
+    },
+    {
+      "id": "miroir", "name": "Un miroir fissuré", "room": "galerie", "draw": "miroir",
+      "intro": "Objet 06. Un miroir. Une fissure le traverse de haut en bas.",
+      "question": "Quand un humain se regardait, que cherchait-il à voir ?",
+      "fragments": [
+        "La fissure part de l'intérieur. Le miroir n'a pas été frappé.",
+        "Une phrase écrite au rouge à lèvres a été effacée. Il en reste : « ...assez. »",
+        "Le miroir était accroché à hauteur d'enfant."
+      ],
+      "readings": {
+        "LIEN": "Ils se regardaient pour savoir s'ils étaient dignes d'être aimés.",
+        "PERTE": "Le miroir montrait ce qu'ils avaient perdu en grandissant.",
+        "ESPOIR": "Une fissure laisse passer la lumière. Ils le disaient eux-mêmes.",
+        "CONFLIT": "Le premier ennemi d'un humain était le reflet qu'il refusait d'accepter."
+      }
+    },
+    {
+      "id": "fleur", "name": "Une fleur séchée", "room": "serre", "draw": "fleur",
+      "intro": "Objet 07. Une fleur. Morte depuis longtemps. Conservée entre deux pages, puis encadrée.",
+      "question": "Pourquoi conserver une chose morte avec plus de soin qu'une chose vivante ?",
+      "fragments": [
+        "Espèce : hibiscus. Elle ne pousse pas dans la région où elle a été trouvée.",
+        "Elle a voyagé dans une valise, entre deux vêtements, sur plus de 5 000 kilomètres.",
+        "Une graine est restée intacte dans le cœur de la fleur."
+      ],
+      "readings": {
+        "LIEN": "Elle venait d'une maison lointaine. On l'emporte pour ne pas partir seul.",
+        "PERTE": "Ils figeaient ce qu'ils aimaient au moment exact où ils allaient le perdre.",
+        "ESPOIR": "La fleur est morte, mais la graine attend. Ils le savaient.",
+        "CONFLIT": "Ils ont arraché la fleur pour la garder. Posséder tue parfois ce qu'on aime."
+      }
+    },
+    {
+      "id": "jouet", "name": "Un jouet abandonné", "room": "serre", "draw": "jouet",
+      "intro": "Objet 08. Un ours en tissu. Une oreille recousue avec un fil d'une autre couleur.",
+      "question": "Pourquoi un adulte garderait-il l'objet d'un enfant qu'il n'est plus ?",
+      "fragments": [
+        "Le fil de la réparation est plus récent que le jouet de plusieurs décennies.",
+        "Il a été retrouvé dans un carton étiqueté : « À ne jamais jeter ».",
+        "Dans la poche du jouet, un petit papier : « Il te protégera quand je ne serai pas là. »"
+      ],
+      "readings": {
+        "LIEN": "Le jouet est une promesse de protection qui a survécu à celui qui l'a faite.",
+        "PERTE": "Ils gardaient l'enfant qu'ils avaient été, parce que personne d'autre ne s'en souvenait.",
+        "ESPOIR": "On répare ce qu'on compte transmettre.",
+        "CONFLIT": "Grandir était une guerre contre soi-même. Le jouet est le seul survivant."
+      }
+    },
+    {
+      "id": "cle", "name": "Une clé sans serrure", "room": "biblio", "draw": "cle",
+      "intro": "Objet 09. Une clé. Aucune porte du musée ne lui correspond.",
+      "question": "Pourquoi garder la clé d'un endroit qui n'existe plus ?",
+      "fragments": [
+        "La maison qu'elle ouvrait a été détruite il y a 40 ans.",
+        "Elle était portée autour du cou, jamais dans une poche.",
+        "Elle a été transmise trois fois, de génération en génération."
+      ],
+      "readings": {
+        "LIEN": "La porte a disparu, mais ceux qui passaient par elle restent liés.",
+        "PERTE": "Elle ouvre un lieu qui n'existe plus que dans leur mémoire.",
+        "ESPOIR": "Ils gardaient la clé parce qu'ils voulaient reconstruire la porte.",
+        "CONFLIT": "On leur a pris la maison. Ils ont gardé la clé comme une preuve."
+      }
+    },
+    {
+      "id": "livre", "name": "Un livre aux dernières pages disparues", "room": "biblio", "draw": "livre",
+      "intro": "Objet 10. Un livre. Les dernières pages ont été arrachées avec soin.",
+      "question": "Pourquoi un humain refuserait-il de connaître la fin ?",
+      "fragments": [
+        "Les pages manquantes n'ont pas été détruites. Elles ont été emportées.",
+        "Dans la marge de la dernière page restante : « La suite, c'est toi qui l'écris. »",
+        "Le titre du livre est effacé. Il ne reste que le chiffre : 27."
+      ],
+      "readings": {
+        "LIEN": "Ils ont emporté la fin pour l'écrire ensemble, ailleurs.",
+        "PERTE": "Ne pas connaître la fin, c'est garder l'histoire vivante un peu plus longtemps.",
+        "ESPOIR": "Une histoire sans fin n'est pas terminée.",
+        "CONFLIT": "Ils ont caché la fin parce qu'elle les accusait."
+      }
+    }
+  ]
+}

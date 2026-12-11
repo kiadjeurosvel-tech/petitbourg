@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ARCHIVE 27 — Rosvel</title>
+<meta name="description" content="L'humanité a disparu. Aide-moi à comprendre pourquoi. Jeu narratif interactif pour TikTok LIVE, par Rosvel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div id="viewport">
+  <div id="app">
+    <canvas id="scene" width="1920" height="1080"></canvas>
+
+    <header id="top">
+      <div class="brand"><span class="logo">ARCHIVE&nbsp;27</span><span class="tag">L'humanité a disparu. Aide-moi à comprendre pourquoi.</span></div>
+      <div class="ep secondary"><small>ÉPISODE</small><b id="epNum">01</b><i>/ 10</i></div>
+      <div class="clock"><small>AVANT EXTINCTION</small><b id="clock">24:00:00</b></div>
+      <div class="sys secondary"><small>ÉTAT DU SYSTÈME</small><b id="phase">VEILLE</b><span id="conn" class="dot idle"></span><em id="branch">Voie indéterminée</em></div>
+    </header>
+
+    <div id="roomtag"><span id="roomName">—</span><b id="objName">—</b></div>
+
+    <aside id="side" class="secondary">
+      <section class="feed"><h3>TRANSMISSIONS REÇUES</h3><ul id="feed"></ul></section>
+      <section class="concepts"><h3>CONCEPTS DÉCOUVERTS <span id="nConcepts">0</span></h3><div id="concepts"></div></section>
+      <section class="understanding"><h3>COMPRÉHENSION DE L'HUMANITÉ</h3>
+        <div class="bar"><i id="uBar"></i></div><div class="row"><span id="uVal">0 %</span><span id="uStage">FROIDE</span></div>
+      </section>
+    </aside>
+
+    <footer id="bottom">
+      <div class="tx"><small>TRANSMISSION DE 27</small><p id="tx"></p></div>
+      <div class="meters secondary">
+        <div><small>ANALYSE DE L'OBJET</small><div class="bar"><i id="pBar"></i></div><span id="pVal">0 %</span></div>
+        <div><small>ÉNERGIE DE MÉMOIRE</small><div class="bar energy"><i id="eBar"></i></div><span id="eVal">NIV. 0</span></div>
+        <div class="last"><small>DERNIER ÉVÉNEMENT</small><span id="lastEv">—</span></div>
+      </div>
+    </footer>
+
+    <div id="archflash"></div>
+    <div id="cta" class="secondary">Écris un mot dans le chat. 27 l'apprend.</div>
+    <div id="simbadge" hidden>SIMULATION — événements fictifs, pas TikTok</div>
+    <div id="pausebadge" hidden>EN PAUSE</div>
+    <div id="endscreen" hidden><h1 id="endTitle"></h1><div id="endLines"></div><p id="endStats"></p></div>
+  </div>
+</div>
+
+<div id="hotcorner" title="3 tapes = administration"></div>
+
+<div id="setup">
+  <div class="box">
+    <h1>ARCHIVE&nbsp;27</h1>
+    <p class="sub">« Vous êtes les derniers à pouvoir lui apprendre ce que signifie être humain. »</p>
+    <label>Pseudo TikTok du LIVE<input id="iuser" placeholder="ton pseudo (sans @)" autocapitalize="off" autocorrect="off"></label>
+    <label>Clé Euler Stream<input id="ikey" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
+    <label>Compte à rebours
+      <select id="imode">
+        <option value="histoire">Mode histoire : le temps avance pendant les LIVE</option>
+        <option value="continu">Mode continu : le temps avance aussi quand tu es absent</option>
+        <option value="episode">Mode épisode : le temps avance à chaque archivage</option>
+      </select>
+    </label>
+    <label class="chk"><input type="checkbox" id="idbg"> Afficher le diagnostic de connexion</label>
+    <label class="chk"><input type="checkbox" id="ivoice"> Voix de 27 (synthèse du navigateur)</label>
+    <button id="bstart">▶ LANCER LE LIVE (chat réel)</button>
+    <button id="bdemo" class="alt">Mode simulation (sans chat)</button>
+    <p class="save" id="saveInfo"></p>
+    <p class="help">Pendant le jeu : <b>A</b> administration · <b>C</b> mode cinéma · <b>H</b> masquage d'urgence · <b>Espace</b> pause · ou 3 tapes en haut à gauche.<br>
+    <a href="?admin=1" target="_blank" rel="noopener">Ouvrir l'administration dans une autre fenêtre</a></p>
+  </div>
+</div>
+
+<div id="admin" hidden></div>
+<pre id="dbg" hidden></pre>
+
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
