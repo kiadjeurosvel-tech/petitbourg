@@ -39,6 +39,7 @@ export function createAdminPanel(el, send, { remote = false, onClose } = {}) {
     <button data-c="emergency" class="warn">Masquage d'urgence</button>
     <button data-c="connect">Reconnecter le chat</button>
     <button data-c="disconnect">Couper le chat</button>
+    <button data-c="voice">Voix de 27 on/off</button>
   </div>
   <h4>PARAMÈTRES</h4>
   <div class="row"><select id="aMode"><option value="histoire">Mode histoire</option><option value="continu">Mode continu</option><option value="episode">Mode épisode</option></select><button data-c="timeMode">Appliquer</button></div>

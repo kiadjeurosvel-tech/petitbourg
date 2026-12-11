@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <div id="viewport">
@@ -65,7 +65,9 @@
       </select>
     </label>
     <label class="chk"><input type="checkbox" id="idbg"> Afficher le diagnostic de connexion</label>
-    <label class="chk"><input type="checkbox" id="ivoice"> Voix de 27 (synthèse du navigateur)</label>
+    <label class="chk"><input type="checkbox" id="ivoice"> Voix de 27 en temps réel (gratuite, meilleure dans Microsoft Edge)</label>
+    <div class="vrow"><select id="ivoiceSel"><option value="">Chargement des voix…</option></select><button id="btest" class="alt" type="button">▶ Tester</button></div>
+    <p class="vhint" id="vhint"></p>
     <button id="bstart">▶ LANCER LE LIVE (chat réel)</button>
     <button id="bdemo" class="alt">Mode simulation (sans chat)</button>
     <p class="save" id="saveInfo"></p>
@@ -77,6 +79,6 @@
 <div id="admin" hidden></div>
 <pre id="dbg" hidden></pre>
 
-<script type="module" src="js/main.js?v=2"></script>
+<script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>

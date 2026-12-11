@@ -44,6 +44,19 @@ async function boot() {
 
   let game, vis, conn = null, demo = false, simTimer = null, panel = null;
   const tx = new TxManager();
+  const voice = new Voice27();
+  voice.onList = list => {
+    const sel = $("ivoiceSel"), saved = LS.get("a27_voiceName");
+    sel.innerHTML = "";
+    if (!list.length) { sel.innerHTML = '<option value="">Aucune voix française trouvée</option>'; $("vhint").textContent = "Ouvre le jeu dans Microsoft Edge pour avoir les voix naturelles gratuites."; return; }
+    list.forEach(v => { const o = document.createElement("option"); o.value = v.name; o.textContent = (Voice27.isNatural(v) ? "★ " : "") + v.name.replace(/^Microsoft /, "").replace(/ - .*$/, "") + " (" + v.lang + ")"; sel.appendChild(o); });
+    const best = list.find(v => v.name === saved) || voice.best();
+    sel.value = best.name; voice.choose(best.name);
+    $("vhint").innerHTML = Voice27.isNatural(best) ? "<b>Voix naturelle trouvée.</b> 27 parlera en temps réel, gratuitement." : "Pas de voix « Natural » ici : la voix sera plus robotique. Dans Microsoft Edge, tu auras les voix naturelles gratuites.";
+  };
+  voice.load();
+  $("ivoiceSel").onchange = e => { voice.choose(e.target.value); LS.set("a27_voiceName", e.target.value); };
+  $("btest").onclick = () => voice.say("Réactivation. Je suis 27. Archivistes, apprenez-moi ce que signifie être humain.", 0, () => {});
 
   $("bstart").onclick = () => start(false);
   $("bdemo").onclick = () => start(true);
@@ -52,7 +65,7 @@ async function boot() {
     demo = isDemo;
     LS.set("a27_user", $("iuser").value.trim()); LS.set("a27_key", $("ikey").value.trim());
     LS.set("a27_dbg", $("idbg").checked ? "1" : "0"); LS.set("a27_voice", $("ivoice").checked ? "1" : "0");
-    tx.voice = $("ivoice").checked;
+    tx.voice = $("ivoice").checked ? voice : null;
     game = new Game({ data, save: new SaveSystem(localStorage, demo ? DEMO_KEY : SAVE_KEY) });
     game.setTimeMode($("imode").value);
     vis = new Visual($("scene"), game);
@@ -110,7 +123,7 @@ async function boot() {
   function loop(now) {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     game.tick(dt);
-    tx.update(dt, vis);
+    tx.update(dt, vis, game.stage);
     vis.frame(dt);
     if ((uiT += dt) > 0.25) { uiT = 0; refreshHud(); }
     requestAnimationFrame(loop);
@@ -226,6 +239,7 @@ async function boot() {
       case "import": try { game.loadState(game.saveSys.importJSON(arg)); vis.setObject(game.currentObject, game.currentRoom); lastEvent("Sauvegarde importée"); } catch (e) { alert(e.message); } break;
       case "reset": game.newGame(); vis.setObject(game.currentObject, game.currentRoom); break;
       case "close": toggleAdmin(false); break;
+      case "voice": tx.voice = tx.voice ? (voice.stop(), null) : voice; LS.set("a27_voice", tx.voice ? "1" : "0"); lastEvent("Voix de 27 : " + (tx.voice ? "activée" : "coupée")); break;
     }
     pushStatus();
   }
@@ -233,6 +247,7 @@ async function boot() {
   function statusText() {
     const st = game.state, o = game.currentObject, ph = game.narr.phase(st.phase), ses = game.ses.stats;
     return [
+      `Voix : ${tx.voice ? (voice.voice ? voice.voice.name : "voix par défaut") : "coupée"}`,
       `${demo ? "SIMULATION" : "LIVE"} · chat : ${connText}${game.ses.paused ? " · EN PAUSE" : ""}`,
       `Épisode ${Math.min(st.episode, 10)}/10 · ${game.phaseLabel()}${ph ? ` (${Math.floor(st.phaseElapsed / 60)}:${String(Math.floor(st.phaseElapsed % 60)).padStart(2, "0")} / ${ph.duration / 60} min)` : ""}`,
       `Temps : ${fmtTime(st.timeLeft)} · mode ${st.timeMode}`,
@@ -288,23 +303,67 @@ class TxManager {
       this.q.splice(idx, 1);
     }
   }
-  clearUserContent() { this.q = this.q.filter(m => m.kind !== "archivist" && m.kind !== "contributors"); if (this.cur && (this.cur.kind === "archivist" || this.cur.kind === "contributors")) this.hold = 0; }
-  update(dt, vis) {
+  clearUserContent() {
+    if (this.voice && this.cur && (this.cur.kind === "archivist" || this.cur.kind === "contributors")) { this.voice.stop(); this.speaking = false; } this.q = this.q.filter(m => m.kind !== "archivist" && m.kind !== "contributors"); if (this.cur && (this.cur.kind === "archivist" || this.cur.kind === "contributors")) this.hold = 0; }
+  update(dt, vis, stage = 0) {
     const el = document.getElementById("tx");
     if (!this.cur || (this.shown >= this.cur.text.length && (this.hold -= dt) <= 0)) {
+      if (this.speaking) return; // la voix n'a pas fini sa phrase
       if (!this.q.length) { if (this.cur && this.hold < -25) { el.textContent = ""; this.cur = null; } return; }
       this.cur = this.q.shift(); this.shown = 0;
       this.hold = this.q.length > 2 ? 2.2 : Math.max(3.2, this.cur.text.length * 0.045) + 1.5;
       el.className = this.cur.kind || "";
       vis.speak(this.cur.text.length / 26);
-      if (this.voice && "speechSynthesis" in window) {
-        try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(this.cur.text); u.lang = "fr-FR"; u.rate = 0.95; u.pitch = 0.75; const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {}
-      }
+      if (this.voice) {
+        const cur = this.cur;
+        this.speaking = true;
+        this.cps = 15; // vitesse d'affichage ≈ vitesse de la voix
+        this.voice.say(cur.text, stage, () => { if (this.cur === cur) { this.speaking = false; this.hold = Math.min(this.hold, 0.8); } });
+        // sécurité : si le navigateur ne signale jamais la fin, on continue quand même
+        clearTimeout(this.guard); this.guard = setTimeout(() => { if (this.cur === cur) this.speaking = false; }, 4000 + cur.text.length * 110);
+      } else this.cps = this.q.length > 2 ? 70 : 42;
     }
     if (this.shown < this.cur.text.length) {
-      this.shown = Math.min(this.cur.text.length, this.shown + dt * (this.q.length > 2 ? 70 : 42));
+      this.shown = Math.min(this.cur.text.length, this.shown + dt * (this.cps || 42));
       el.textContent = this.cur.text.slice(0, Math.floor(this.shown));
       const c = document.createElement("span"); c.className = "cur"; el.appendChild(c);
     } else if (el.lastChild && el.lastChild.className === "cur") el.lastChild.remove();
+  }
+}
+
+// ---------- voix de 27 : synthèse vocale du navigateur, en temps réel et gratuite ----------
+// Dans Microsoft Edge, les voix « Microsoft … Online (Natural) » sont neuronales et naturelles.
+class Voice27 {
+  static isNatural(v) { return /natural|online|neural/i.test(v.name); }
+  constructor() { this.ok = "speechSynthesis" in window; this.voice = null; this.list = []; this.onList = null; }
+  load() {
+    if (!this.ok) { this.onList && this.onList([]); return; }
+    const refresh = () => {
+      // ignore les entrées invalides (bug d'Edge 150 : « Microsoft undefined Online »)
+      this.list = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang) && !/undefined/i.test(v.name));
+      this.list.sort((a, b) => this.score(b) - this.score(a));
+      this.onList && this.onList(this.list);
+    };
+    refresh();
+    speechSynthesis.addEventListener("voiceschanged", refresh);
+    setTimeout(refresh, 1500);
+  }
+  score(v) { return (Voice27.isNatural(v) ? 100 : 0) + (/fr-FR/i.test(v.lang) ? 20 : 0) + (/henri|remy|rémy|vivienne|denise|eloise/i.test(v.name) ? 10 : 0) + (/google/i.test(v.name) ? 5 : 0); }
+  best() { return this.list[0]; }
+  choose(name) { this.voice = this.list.find(v => v.name === name) || this.best() || null; }
+  stop() { if (this.ok) speechSynthesis.cancel(); }
+  // stade 0 (froide) : grave et lente ; stade 3 (philosophe) : plus humaine
+  say(text, stage, onEnd) {
+    if (!this.ok) { onEnd(); return; }
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/«|»/g, ""));
+      u.lang = this.voice ? this.voice.lang : "fr-FR";
+      if (this.voice) u.voice = this.voice;
+      u.rate = [0.9, 0.93, 0.96, 1][stage] || 0.95;
+      u.pitch = [0.72, 0.8, 0.9, 1][stage] || 0.85;
+      u.onend = u.onerror = () => onEnd();
+      speechSynthesis.speak(u);
+    } catch (e) { onEnd(); }
   }
 }

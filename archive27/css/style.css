@@ -124,3 +124,7 @@ button.warn { border-color: #e0533a; background: rgba(224,83,58,.2); }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes pulse { 50% { opacity: .55; } }
 @keyframes breathe { 50% { opacity: .45; } }
+
+#setup .vrow { display: flex; gap: 8px; } #setup .vrow select { flex: 1; } #setup .vrow button { padding: 10px 14px; }
+#setup .vhint { font-size: 12px; line-height: 1.5; color: var(--metal); margin-top: -6px; }
+#setup .vhint b { color: var(--cyan); font-weight: 500; }
