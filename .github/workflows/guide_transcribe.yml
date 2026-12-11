@@ -1,0 +1,18 @@
+name: Guide Allemagne - transcription mot par mot
+on:
+  push:
+    branches: [main]
+    paths: ["guide-allemagne/transcribe.py"]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  tr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q faster-whisper
+      - run: python guide-allemagne/transcribe.py ep06 ep07 ep08 ep09 ep10 ep11 ep12 ep13 ep14 ep15
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add guide-allemagne/tr_*.json
+          git commit -m "Guide Allemagne : transcriptions [skip ci]" && git pull --rebase && git push
