@@ -70,3 +70,4 @@ tests/engine.test.mjs   tests du moteur : node tests/engine.test.mjs
 - La détection des **abonnements** dans Euler Stream est une heuristique : Petitbourg LIVE ne lisait pas cet événement. Vérifie-la avec le diagnostic de connexion lors du premier LIVE.
 - 27 ne « comprend » pas vraiment le texte. Elle reconnaît environ 45 concepts grâce à un dictionnaire de mots-clés. Pour en ajouter, modifie `data/concepts.json`.
 - La sauvegarde est liée au navigateur et à l'adresse du site. Utilise toujours le même navigateur pour tes LIVE.
+
