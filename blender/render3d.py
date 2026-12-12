@@ -427,6 +427,12 @@ if EP.get("xmas"):
                 for p_ in fc_.keyframe_points: p_.co.x += random.randint(0, per2); p_.handle_left.x = p_.co.x; p_.handle_right.x = p_.co.x
         except Exception: pass
 
+if os.environ.get("PB_ENGINE"):
+    sc.render.engine = os.environ["PB_ENGINE"]; sc.render.resolution_percentage = int(os.environ.get("PB_PCT", "100"))
+if os.environ.get("PB_FRAMES"):   # test local : images choisies
+    for f in map(int, os.environ["PB_FRAMES"].split(",")):
+        sc.frame_set(f); sc.render.filepath = f"{OUT}/t_{f:04d}.png"; bpy.ops.render.render(write_still=True)
+    MODE = "none"
 if MODE == "preview":
     fl = []
     for si, s in enumerate(scenes):
