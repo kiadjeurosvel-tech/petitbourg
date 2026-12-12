@@ -1,0 +1,428 @@
+{
+ "out_name": "petitbourg_serie10_06_ville_voisine",
+ "day": 26,
+ "date": "2026-12-12",
+ "rev": 1,
+ "rig": true,
+ "xmas": true,
+ "fps": 24,
+ "dialogue": "ville_voisine",
+ "min_dur": 56,
+ "cast": {
+  "rival": "p0",
+  "maire": "mayor",
+  "femme": "p1",
+  "homme": "p2",
+  "jeune": "p3"
+ },
+ "subcol": {
+  "maire": [
+   255,
+   255,
+   255
+  ],
+  "femme": [
+   255,
+   175,
+   95
+  ],
+  "homme": [
+   255,
+   220,
+   130
+  ],
+  "fille": [
+   255,
+   165,
+   225
+  ],
+  "jeune": [
+   150,
+   235,
+   165
+  ],
+  "vieux": [
+   255,
+   130,
+   130
+  ],
+  "rival": [
+   175,
+   195,
+   255
+  ],
+  "bizarre": [
+   210,
+   210,
+   210
+  ]
+ },
+ "music": "jinglebells",
+ "music_vol": 0.1,
+ "mayor_at": [
+  "mairie",
+  -1.4,
+  -18
+ ],
+ "people": [
+  {
+   "tag": "Maire de Grandeville",
+   "coat": [
+    0.3,
+    0.3,
+    0.36
+   ],
+   "hair": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "pants": [
+    0.2,
+    0.2,
+    0.25
+   ],
+   "mayor_style": true,
+   "at": [
+    "mairie",
+    14,
+    -26
+   ]
+  },
+  {
+   "tag": "Chloé",
+   "coat": [
+    0.95,
+    0.45,
+    0.2
+   ],
+   "hair": [
+    0.85,
+    0.65,
+    0.25
+   ],
+   "girl": true,
+   "skirt": [
+    0.1,
+    0.6,
+    0.6
+   ],
+   "at": [
+    "mairie",
+    -4.6,
+    -19.6
+   ]
+  },
+  {
+   "tag": "Bernard",
+   "coat": [
+    0.95,
+    0.78,
+    0.4
+   ],
+   "hair": [
+    0.35,
+    0.22,
+    0.12
+   ],
+   "pants": [
+    0.3,
+    0.25,
+    0.2
+   ],
+   "at": [
+    "mairie",
+    -7.6,
+    -20.6
+   ]
+  },
+  {
+   "tag": "Léo",
+   "coat": [
+    0.2,
+    0.7,
+    0.4
+   ],
+   "hair": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "pants": [
+    0.15,
+    0.2,
+    0.35
+   ],
+   "at": [
+    "mairie",
+    6.6,
+    -20.2
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "line": 0,
+   "acts": [
+    {
+     "who": "p0",
+     "do": "walk",
+     "path": [
+      [
+       "mairie",
+       3.2,
+       -19
+      ]
+     ],
+     "t": [
+      0,
+      3.4
+     ],
+     "face": -20
+    }
+   ],
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 4,
+     "dy": -20,
+     "cz": 2.2,
+     "d0": 24,
+     "d1": 13,
+     "a0": 10,
+     "a1": -4,
+     "e0": 12,
+     "e1": 7,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "LE MAIRE DE GRANDEVILLE ARRIVE",
+     "color": "red",
+     "y": 120,
+     "size": 58
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": -1.4,
+     "dy": -18,
+     "cz": 2.0,
+     "d0": 7,
+     "d1": 5.4,
+     "a0": -15,
+     "a1": -6.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 3.2,
+     "dy": -19,
+     "cz": 2.0,
+     "d0": 7,
+     "d1": 5.4,
+     "a0": 15,
+     "a1": 6.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "label",
+     "text": "1 000 000 €",
+     "color": "gold",
+     "y": 120,
+     "size": 70
+    }
+   ]
+  },
+  {
+   "line": 3
+  },
+  {
+   "line": 4
+  },
+  {
+   "line": 5,
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": -1.4,
+     "dy": -18,
+     "cz": 2.0,
+     "d0": 6.8,
+     "d1": 5.2,
+     "a0": 12,
+     "a1": 4.800000000000001,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "label",
+     "text": "PAS À VENDRE !",
+     "color": "red",
+     "y": 120,
+     "size": 54
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": -1.4,
+     "dy": -18,
+     "cz": 2.0,
+     "d0": 6.2,
+     "d1": 5,
+     "a0": -10,
+     "a1": -4.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "acts": [
+    {
+     "who": "crowd",
+     "do": "cheer"
+    },
+    {
+     "who": "p3",
+     "do": "cheer"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "acts": [
+    {
+     "who": "crowd",
+     "do": "clap"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 3.2,
+     "dy": -19,
+     "cz": 2.0,
+     "d0": 6.5,
+     "d1": 5,
+     "a0": 18,
+     "a1": 7.2,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "acts": [
+    {
+     "who": "p0",
+     "do": "walk",
+     "path": [
+      [
+       "mairie",
+       15,
+       -27
+      ]
+     ],
+     "t": [
+      1.0,
+      4.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 4,
+     "dy": -21,
+     "cz": 2.2,
+     "d0": 18,
+     "d1": 22,
+     "a0": 5,
+     "a1": 15,
+     "e0": 10,
+     "e1": 12,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "label",
+     "text": "LA GUERRE DES VILLAGES",
+     "color": "red",
+     "y": 120,
+     "size": 50
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "ON SE BAT ?",
+     "color": "gold",
+     "y": 120,
+     "size": 66
+    }
+   ],
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": -1.4,
+     "dy": -18,
+     "cz": 2.0,
+     "d0": 7.2,
+     "d1": 5.4,
+     "a0": -8,
+     "a1": -3.2,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "description": "Le maire de Grandeville veut racheter Petitbourg pour un million… 💰 Réponse du maire ? #petitbourg #village #guerre #pourtoi",
+ "pinned_comment": "Écris « on se bat » 👇",
+ "highlight": [
+  "petitbourg",
+  "maire",
+  "père",
+  "noël",
+  "abonne-toi",
+  "commentaire"
+ ],
+ "crowd": true
+}

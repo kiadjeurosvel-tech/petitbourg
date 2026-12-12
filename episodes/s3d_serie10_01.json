@@ -1,0 +1,375 @@
+{
+ "out_name": "petitbourg_serie10_01_sapin_vole",
+ "day": 21,
+ "date": "2026-12-12",
+ "rev": 1,
+ "rig": true,
+ "xmas": true,
+ "fps": 24,
+ "dialogue": "sapin_vole",
+ "min_dur": 56,
+ "cast": {
+  "maire": "mayor",
+  "femme": "p0",
+  "homme": "p1",
+  "fille": "p2",
+  "jeune": "p3",
+  "vieux": "p4"
+ },
+ "subcol": {
+  "maire": [
+   255,
+   255,
+   255
+  ],
+  "femme": [
+   255,
+   175,
+   95
+  ],
+  "homme": [
+   255,
+   220,
+   130
+  ],
+  "fille": [
+   255,
+   165,
+   225
+  ],
+  "jeune": [
+   150,
+   235,
+   165
+  ],
+  "vieux": [
+   255,
+   130,
+   130
+  ],
+  "rival": [
+   175,
+   195,
+   255
+  ],
+  "bizarre": [
+   210,
+   210,
+   210
+  ]
+ },
+ "music": "jinglebells",
+ "music_vol": 0.1,
+ "mayor_at": [
+  "sapin",
+  0,
+  -15
+ ],
+ "people": [
+  {
+   "tag": "Chloé",
+   "coat": [
+    0.95,
+    0.45,
+    0.2
+   ],
+   "hair": [
+    0.85,
+    0.65,
+    0.25
+   ],
+   "girl": true,
+   "skirt": [
+    0.1,
+    0.6,
+    0.6
+   ],
+   "at": [
+    "sapin",
+    -3.6,
+    -17
+   ]
+  },
+  {
+   "tag": "Bernard",
+   "coat": [
+    0.95,
+    0.78,
+    0.4
+   ],
+   "hair": [
+    0.35,
+    0.22,
+    0.12
+   ],
+   "pants": [
+    0.3,
+    0.25,
+    0.2
+   ],
+   "at": [
+    "sapin",
+    3.6,
+    -17
+   ]
+  },
+  {
+   "tag": "Lili",
+   "coat": [
+    0.7,
+    0.5,
+    0.95
+   ],
+   "hair": [
+    0.4,
+    0.22,
+    0.1
+   ],
+   "girl": true,
+   "skirt": [
+    0.5,
+    0.25,
+    0.75
+   ],
+   "at": [
+    "sapin",
+    -6.8,
+    -18.6
+   ]
+  },
+  {
+   "tag": "Léo",
+   "coat": [
+    0.2,
+    0.7,
+    0.4
+   ],
+   "hair": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "pants": [
+    0.15,
+    0.2,
+    0.35
+   ],
+   "at": [
+    "sapin",
+    6.8,
+    -18.6
+   ]
+  },
+  {
+   "tag": "PÈRE NOËL",
+   "coat": [
+    0.85,
+    0.08,
+    0.1
+   ],
+   "hair": [
+    1,
+    1,
+    1
+   ],
+   "pants": [
+    0.85,
+    0.08,
+    0.1
+   ],
+   "hat": "santa",
+   "s": 1.12,
+   "at": [
+    "sapin",
+    -13,
+    -24
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "line": 0,
+   "shots": [
+    {
+     "lot": "sapin",
+     "dx": 0,
+     "dy": -12,
+     "cz": 2.2,
+     "d0": 30,
+     "d1": 19,
+     "a0": -14,
+     "a1": -4,
+     "e0": 16,
+     "e1": 10,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "LE SAPIN A DISPARU !",
+     "color": "red",
+     "y": 120,
+     "size": 58
+    }
+   ],
+   "new": []
+  },
+  {
+   "line": 1
+  },
+  {
+   "line": 2
+  },
+  {
+   "line": 3
+  },
+  {
+   "line": 4
+  },
+  {
+   "line": 5
+  },
+  {
+   "line": 6,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "DES TRACES DANS LA NEIGE…",
+     "color": "blue",
+     "y": 120,
+     "size": 48
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "shots": [
+    {
+     "lot": "sapin",
+     "dx": 0,
+     "dy": -20,
+     "cz": 0.5,
+     "d0": 12,
+     "d1": 9,
+     "a0": -30,
+     "a1": -15,
+     "e0": 22,
+     "e1": 16,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "show": [
+    "p4"
+   ],
+   "acts": [
+    {
+     "who": "p4",
+     "do": "walk",
+     "path": [
+      [
+       "sapin",
+       -2.6,
+       -20
+      ]
+     ],
+     "t": [
+      0.2,
+      2.6
+     ],
+     "face": 0
+    }
+   ],
+   "shots": [
+    {
+     "lot": "sapin",
+     "dx": -5,
+     "dy": -21,
+     "cz": 1.8,
+     "d0": 12,
+     "d1": 8,
+     "a0": -20,
+     "a1": -5,
+     "e0": 10,
+     "e1": 7,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "LE PÈRE NOËL ?!",
+     "color": "red",
+     "y": 120,
+     "size": 58
+    }
+   ]
+  },
+  {
+   "line": 9
+  },
+  {
+   "line": 10,
+   "new": [
+    "sapin"
+   ],
+   "shots": [
+    {
+     "lot": "sapin",
+     "dx": 0,
+     "dy": -14,
+     "cz": 6,
+     "d0": 26,
+     "d1": 34,
+     "a0": -8,
+     "a1": 8,
+     "e0": 10,
+     "e1": 16,
+     "w": 1
+    }
+   ],
+   "acts": [
+    {
+     "who": [
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "do": "cheer"
+    },
+    {
+     "who": "crowd",
+     "do": "clap"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "TU AVAIS DEVINÉ ?",
+     "color": "gold",
+     "y": 120,
+     "size": 54
+    }
+   ]
+  }
+ ],
+ "description": "Le sapin géant de Petitbourg a disparu… Qui est le voleur ? 🎄🕵️ #petitbourg #village #noel #enquete #pourtoi",
+ "pinned_comment": "Tu avais deviné qui c'était ? 👇",
+ "highlight": [
+  "petitbourg",
+  "maire",
+  "père",
+  "noël",
+  "abonne-toi",
+  "commentaire"
+ ],
+ "crowd": true,
+ "crowd_at": "sapin"
+}

@@ -1,0 +1,284 @@
+{
+ "out_name": "petitbourg_serie10_02_maire_arrete",
+ "day": 22,
+ "date": "2026-12-12",
+ "rev": 1,
+ "rig": true,
+ "xmas": true,
+ "fps": 24,
+ "dialogue": "maire_arrete",
+ "min_dur": 56,
+ "cast": {
+  "maire": "mayor",
+  "rival": "p0",
+  "femme": "p1",
+  "jeune": "p2",
+  "homme": "p3"
+ },
+ "subcol": {
+  "maire": [
+   255,
+   255,
+   255
+  ],
+  "femme": [
+   255,
+   175,
+   95
+  ],
+  "homme": [
+   255,
+   220,
+   130
+  ],
+  "fille": [
+   255,
+   165,
+   225
+  ],
+  "jeune": [
+   150,
+   235,
+   165
+  ],
+  "vieux": [
+   255,
+   130,
+   130
+  ],
+  "rival": [
+   175,
+   195,
+   255
+  ],
+  "bizarre": [
+   210,
+   210,
+   210
+  ]
+ },
+ "music": "jinglebells",
+ "music_vol": 0.1,
+ "mayor_at": [
+  "mairie",
+  -0.4,
+  -17.6
+ ],
+ "people": [
+  {
+   "tag": "Agent Moreau",
+   "coat": [
+    0.12,
+    0.2,
+    0.45
+   ],
+   "hair": [
+    0.1,
+    0.08,
+    0.06
+   ],
+   "pants": [
+    0.1,
+    0.12,
+    0.3
+   ],
+   "hat": "cap",
+   "at": [
+    "mairie",
+    2.4,
+    -18.6
+   ]
+  },
+  {
+   "tag": "Chloé",
+   "coat": [
+    0.95,
+    0.45,
+    0.2
+   ],
+   "hair": [
+    0.85,
+    0.65,
+    0.25
+   ],
+   "girl": true,
+   "skirt": [
+    0.1,
+    0.6,
+    0.6
+   ],
+   "at": [
+    "mairie",
+    -4.2,
+    -19.6
+   ]
+  },
+  {
+   "tag": "Léo",
+   "coat": [
+    0.2,
+    0.7,
+    0.4
+   ],
+   "hair": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "pants": [
+    0.15,
+    0.2,
+    0.35
+   ],
+   "at": [
+    "mairie",
+    6.2,
+    -20.2
+   ]
+  },
+  {
+   "tag": "Bernard",
+   "coat": [
+    0.95,
+    0.78,
+    0.4
+   ],
+   "hair": [
+    0.35,
+    0.22,
+    0.12
+   ],
+   "pants": [
+    0.3,
+    0.25,
+    0.2
+   ],
+   "at": [
+    "mairie",
+    -7.2,
+    -20.4
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "line": 0,
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 0,
+     "dy": -17,
+     "cz": 2.2,
+     "d0": 26,
+     "d1": 14,
+     "a0": -14,
+     "a1": -4,
+     "e0": 14,
+     "e1": 8,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "LE MAIRE EST ARRÊTÉ !",
+     "color": "red",
+     "y": 120,
+     "size": 58
+    }
+   ]
+  },
+  {
+   "line": 1
+  },
+  {
+   "line": 2
+  },
+  {
+   "line": 3,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "3 ANS D'IMPÔTS IMPAYÉS",
+     "color": "red",
+     "y": 120,
+     "size": 50
+    }
+   ]
+  },
+  {
+   "line": 4
+  },
+  {
+   "line": 5,
+   "acts": [
+    {
+     "who": "p2",
+     "do": "cheer"
+    }
+   ]
+  },
+  {
+   "line": 6
+  },
+  {
+   "line": 7
+  },
+  {
+   "line": 8
+  },
+  {
+   "line": 9,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "LES MENOTTES ?!",
+     "color": "red",
+     "y": 120,
+     "size": 54
+    }
+   ]
+  },
+  {
+   "line": 10
+  },
+  {
+   "line": 11,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "PRISON OU PARDON ?",
+     "color": "gold",
+     "y": 120,
+     "size": 54
+    }
+   ],
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": -0.4,
+     "dy": -17.6,
+     "cz": 2.0,
+     "d0": 7,
+     "d1": 5.2,
+     "a0": 10,
+     "a1": 4.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "description": "Le maire de Petitbourg arrêté devant la mairie ! 🚔 Prison ou pardon ? C'est toi qui décides. #petitbourg #village #vote #pourtoi",
+ "pinned_comment": "PRISON ou PARDON ? Vote ici 👇",
+ "highlight": [
+  "petitbourg",
+  "maire",
+  "père",
+  "noël",
+  "abonne-toi",
+  "commentaire"
+ ],
+ "crowd": true
+}

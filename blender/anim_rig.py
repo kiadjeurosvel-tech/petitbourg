@@ -18,13 +18,25 @@ for si, sc_ in enumerate(scenes):
         tt = a.get("t", [0, None]); ta = t0s + tt[0]; tb = t0s + tt[1] if len(tt) > 1 and tt[1] is not None else t1s
         for cid in _who(a["who"]):
             if cid in ALL and cid in L.RIG: ACTS.setdefault(cid, []).append(dict(a, ta=ta, tb=tb))
+for a in EP.get("acts_all", []):   # actions sur tout l'épisode (temps absolus)
+    tt = a.get("t", [0, None]); ta = tt[0]; tb = tt[1] if len(tt) > 1 and tt[1] is not None else TM["dur"]
+    for cid in _who(a["who"]):
+        if cid in ALL and cid in L.RIG: ACTS.setdefault(cid, []).append(dict(a, ta=ta, tb=tb))
 DUR_ = TM["dur"]; NF_ = F(DUR_)
+TALKS = {}   # répliques : le personnage parle (bouche + gestes)
+for seg in TM.get("talk", []):
+    cid = EP.get("cast", {}).get(seg["who"])
+    if cid in ALL and cid in L.RIG:
+        TALKS.setdefault(cid, []).append((seg["t0"], seg["t1"]))
+        if not any(a["ta"] < seg["t1"] and a["tb"] > seg["t0"] and a["do"] in ("cheer", "dance", "sit", "clap", "wave") for a in ACTS.get(cid, [])):
+            ACTS.setdefault(cid, []).append({"do": "talk", "ta": seg["t0"], "tb": seg["t1"]})
 
 def _route(cid, o):
     """positions au cours du temps : liste de segments (t0, t1, [points], longueurs)"""
     x, y = o.location.x, o.location.y; segs = []
     for a in sorted(ACTS.get(cid, []), key=lambda a: a["ta"]):
-        if a["do"] != "walk": continue
+        if a["do"] == "tp": a = dict(a, tb=a["ta"] + .001)   # téléportation (changement de lieu à une coupe)
+        elif a["do"] != "walk": continue
         pts = [(x, y)] + [lotp(p[0], p[1], p[2]) for p in a["path"]]
         ls = [math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(len(pts) - 1)]
         segs.append((a["ta"], a["tb"], pts, ls)); x, y = pts[-1]
@@ -44,7 +56,7 @@ def _pos(segs, base, t):
                 head = math.atan2(pts[i + 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0]); break
             acc += l
         d_acc += dd
-        if t < tb: return x, y, d_acc, ("walk", head)
+        if t < tb and tb - ta > .01: return x, y, d_acc, ("walk", head)
     return x, y, d_acc, head
 
 def _pose(cid, t, ph, walking, dist):
@@ -130,4 +142,8 @@ for cid, o in ALL.items():
         _key(body, "location", f, (0, 0, bz0 + P["bz"]))
         _key(body, "rotation_euler", f, (P["blean"], 0, 0))
         for k_ in ("legL", "legR", "armL", "armR", "head"): _key(R_[k_], "rotation_euler", f, tuple(P[k_]))
+        if "mouth" in R_:
+            sp_ = any(a <= t <= b for a, b in TALKS.get(cid, []))
+            op = (.5 + .5 * abs(math.sin(2 * math.pi * 4.3 * t + ph)) * (.6 + .4 * math.sin(2 * math.pi * 1.7 * t))) if sp_ else 0.0
+            _key(R_["mouth"], "scale", f, (1 - .15 * op, 1, 1 + 1.8 * op))
 lg("rig : %d personnages animés, %d en boucle" % (len(ACTS), sum(1 for k in ALL if k in L.RIG) - len(ACTS)))

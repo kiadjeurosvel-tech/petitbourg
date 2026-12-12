@@ -71,6 +71,7 @@ used = {(v[1], v[2]) for v in LOTS.values()}
 roots, pos = {}, {}
 for k, (fn, i, j, kw) in LOTS.items():
     r = fn(k, **kw); x, y = P(i, j); r.location = (x, y, 0); roots[k] = r; pos[k] = (x, y)
+pos.setdefault("sapin", P(0, 3))
 ARM = None
 if "frontiere" in roots:
     ARM = L.barriere("barriere_arm"); ARM.location = (pos["frontiere"][0] - 6, pos["frontiere"][1], 1.55)
@@ -131,7 +132,7 @@ mk("xy", "Xy", lotp("terrain", -2, 0), coat=(.2, .7, .3), hair=hair(0), pants=(1
 for _k, _d in enumerate(EP.get("people", [])):
     _r, _c = divmod(_k % 12, 6)
     _at = lotp(_d["at"][0], _d["at"][1], _d["at"][2]) if _d.get("at") else lotp(_d.get("lot", "mairie"), -13 + _c * 5.2 + (_r % 2) * 2.2, -11.5 - _r * 4.2)[:2]
-    _p = mk("p%d" % _k, _d["tag"], _at, coat=tuple(_d["coat"]), hair=tuple(_d["hair"]) if _d.get("hair") else hair(_k), pants=tuple(_d.get("pants", (.2, .2, .3))), s=_d.get("s", 1.0), girl=bool(_d.get("girl")), skirt=tuple(_d.get("skirt", (.85, .2, .45))))
+    _p = mk("p%d" % _k, _d["tag"], _at, coat=tuple(_d["coat"]), hair=tuple(_d["hair"]) if _d.get("hair") else hair(_k), pants=tuple(_d.get("pants", (.2, .2, .3))), s=_d.get("s", 1.0), girl=bool(_d.get("girl")), skirt=tuple(_d.get("skirt", (.85, .2, .45))), hat=_d.get("hat"), mayor=bool(_d.get("mayor_style")))
     if _d.get("girl") and not RIGM: L.girl(_p, tuple(_d["hair"]) if _d.get("hair") else hair(_k), tuple(_d.get("skirt", (.85, .2, .45))), s=_d.get("s", 1.0))
     if _d.get("crown"): C["crown%d" % _k] = L.crown(L.RIG["p%d" % _k]["head"], .62 * _d.get("s", 1.0), _d.get("s", 1.0)) if RIGM else L.crown(_p, 1.84 * _d.get("s", 1.0), _d.get("s", 1.0))
 if EP.get("fans"):   # public qui applaudit de chaque côté du tapis rouge
@@ -147,9 +148,10 @@ if EP.get("crowd"):
     _cc = [(.9, .3, .3), (.3, .6, .9), (.95, .8, .2), (.4, .8, .4), (.8, .4, .8), (.95, .55, .2), (.3, .85, .85)]
     for i in range(18):
         r_, c_ = divmod(i, 9)
-        mk("crowd%d" % i, None, lotp("mairie", -17 + c_ * 4.2 + (r_ % 2) * 2, -11.5 - r_ * 4)[:2], coat=_cc[i % 7], hair=hair(i + 1), pants=(.2, .2, .3))
+        mk("crowd%d" % i, None, lotp(EP.get("crowd_at", "mairie"), -17 + c_ * 4.2 + (r_ % 2) * 2, -11.5 - r_ * 4)[:2], coat=_cc[i % 7], hair=hair(i + 1), pants=(.2, .2, .3))
     _t = lotp("mairie", 7.5, -9.5)[:2]
     C["o_mall"].location = (_t[0], _t[1], 0)
+_mayor_at()
 
 # --- CONCERT : scène, lumières, foule qui danse, confettis (épisodes avec une scène "concert": true)
 CONC_I = next((i for i, s_ in enumerate(EP["scenes"]) if s_.get("concert")), None)
@@ -266,6 +268,21 @@ if EP.get("xmas"):
         nt.links.new(rl.outputs[0], gl.inputs[0]); nt.links.new(gl.outputs[0], cp.inputs[0])
     except Exception as ex: lg("glare: %s" % ex)
 
+if EP.get("empty"):   # village vide : seuls le maire et les acteurs de l'épisode restent
+    import re as _re
+    for k_, o_ in C.items():
+        if not _re.match(r"^(p\d+|fan\d+|crown\d+|crowd\d+)$", k_):
+            for q_ in [o_] + list(o_.children_recursive): q_.hide_render = True; q_.hide_viewport = True
+# --- NUIT : lune, village sombre ; "lights_on" sur une scène = tout se rallume ; "torch" = lampe torche
+if EP.get("night"):
+    sun.energy = .55; sun.color = (.55, .65, 1); w.node_tree.nodes["Background"].inputs[0].default_value = (.03, .05, .16, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .35
+    for _c in EP.get("torch", []):
+        _ld = bpy.data.lights.new("torch_" + _c, 'SPOT'); _ld.energy = 900; _ld.spot_size = math.radians(40); _ld.color = (1, .92, .7)
+        _lo = bpy.data.objects.new("torch_" + _c, _ld); sc.collection.objects.link(_lo); _lo.parent = C.get(_c, mayor) if _c != "mayor" else mayor
+        _lo.location = (.4, -.6, 1.6); _lo.rotation_euler = (math.radians(80), 0, 0)
+    for _c in EP.get("lamps", []):   # petite lampe dans la main
+        _hand = L.RIG[_c]["armR"] if _c in L.RIG else (C.get(_c) or mayor); L.glow(_hand, 0, -.12, -.72, .12, (1, .85, .45), 25)
+        _pl = bpy.data.lights.new("lamp_" + _c, 'POINT'); _pl.energy = 60; _pl.color = (1, .8, .5); _po = bpy.data.objects.new("lamp_" + _c, _pl); sc.collection.objects.link(_po); _po.parent = _hand; _po.location = (0, -.3, -.7)
 lg('built'); joinall(); lg('joined')
 
 # --- animation helpers
@@ -300,6 +317,17 @@ def pop(o, f0):
 def hide0(o): o.scale = (.001, .001, .001)
 
 scenes = EP["scenes"]; TS = TM["scenes"]; NF = F(TM["dur"])
+_FANS = [k for k in C if k.startswith("fan")]
+for s_ in scenes:
+    for key_ in ("show", "hide"):
+        if "@fans" in s_.get(key_, []): s_[key_] = [k for k in s_[key_] if k != "@fans"] + _FANS
+        if "@crowd" in s_.get(key_, []): s_[key_] = [k for k in s_[key_] if k != "@crowd"] + [k for k in C if k.startswith("crowd")]
+CAST = EP.get("cast", {})
+for si_, s_ in enumerate(scenes):   # plan automatique : gros plan sur la personne qui parle, angle alterné
+    if s_.get("shots"): continue
+    tk = TM.get("talk", []); cid_ = s_.get("focus") or (CAST.get(tk[si_]["who"]) if si_ < len(tk) else None) or "mayor"
+    sg = 1 if si_ % 2 else -1; o_ = C.get(cid_, mayor); big = 1.12 if cid_ == "mayor" else 1.0
+    s_["shots"] = [{"who": cid_, "d0": 6.4 * big, "d1": 5.0 * big, "a0": sg * 22, "a1": sg * 10, "e0": 9, "e1": 6, "cz": 1.85 * big, "w": 1}]
 CAM_I = 'BEZIER' if FPS >= 24 else 'LINEAR'  # caméra adoucie (accélère / ralentit) en mode fluide
 sc.frame_start, sc.frame_end = 1, NF
 pend = {}
@@ -331,6 +359,16 @@ for si, s in enumerate(scenes):
             if isinstance(mp, str): mx, my = lotp(mp, -2.6, -7.5)
             else: mx, my = mp[0], mp[1]
             mayor.location = (mx, my, 0); kf(mayor, "location", a, None, 'CONSTANT', 0); kf(mayor, "location", a, None, 'CONSTANT', 1)
+for si, s in enumerate(scenes):
+    if s.get("lights_on") and EP.get("night"):
+        f0 = F(TS[si]["t0"]) + int(s.get("lights_dt", 1.0) * FPS); f1 = f0 + int(3.0 * FPS); bg = w.node_tree.nodes["Background"]
+        for ob_, at_, v0, v1 in ((sun, "energy", sun.energy, 3.0), (bg.inputs[1], "default_value", .35, .7)):
+            setattr(ob_, at_, v0); ob_.keyframe_insert(at_, frame=f0); setattr(ob_, at_, v1); ob_.keyframe_insert(at_, frame=f1)
+        for i_, v_ in enumerate((.35, .5, .9, 1)):
+            pass
+        bg.inputs[0].default_value = (.03, .05, .16, 1); bg.inputs[0].keyframe_insert("default_value", frame=f0)
+        bg.inputs[0].default_value = (.3, .45, .85, 1); bg.inputs[0].keyframe_insert("default_value", frame=f1)
+        sun.color = (.55, .65, 1); sun.keyframe_insert("color", frame=f0); sun.color = (1, .85, .7); sun.keyframe_insert("color", frame=f1)
 # déplacements (téléportation à une coupe de plan) et barrière
 _moved = {}
 for si, s in enumerate(scenes):

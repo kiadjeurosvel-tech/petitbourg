@@ -1,0 +1,433 @@
+{
+ "out_name": "petitbourg_serie10_09_dernier_habitant",
+ "day": 29,
+ "date": "2026-12-12",
+ "rev": 1,
+ "rig": true,
+ "xmas": true,
+ "fps": 24,
+ "dialogue": "dernier_habitant",
+ "min_dur": 56,
+ "cast": {
+  "jeune": "p0",
+  "maire": "mayor",
+  "femme": "p1",
+  "homme": "p2"
+ },
+ "subcol": {
+  "maire": [
+   255,
+   255,
+   255
+  ],
+  "femme": [
+   255,
+   175,
+   95
+  ],
+  "homme": [
+   255,
+   220,
+   130
+  ],
+  "fille": [
+   255,
+   165,
+   225
+  ],
+  "jeune": [
+   150,
+   235,
+   165
+  ],
+  "vieux": [
+   255,
+   130,
+   130
+  ],
+  "rival": [
+   175,
+   195,
+   255
+  ],
+  "bizarre": [
+   210,
+   210,
+   210
+  ]
+ },
+ "music": "jinglebells",
+ "music_vol": 0.1,
+ "mayor_at": [
+  "sapin",
+  0,
+  -15.8
+ ],
+ "people": [
+  {
+   "tag": "Léo",
+   "coat": [
+    0.2,
+    0.7,
+    0.4
+   ],
+   "hair": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "pants": [
+    0.15,
+    0.2,
+    0.35
+   ],
+   "at": [
+    "sapin",
+    -6,
+    -26
+   ]
+  },
+  {
+   "tag": "Chloé",
+   "coat": [
+    0.95,
+    0.45,
+    0.2
+   ],
+   "hair": [
+    0.85,
+    0.65,
+    0.25
+   ],
+   "girl": true,
+   "skirt": [
+    0.1,
+    0.6,
+    0.6
+   ],
+   "at": [
+    "sapin",
+    -3.8,
+    -17.4
+   ]
+  },
+  {
+   "tag": "Bernard",
+   "coat": [
+    0.95,
+    0.78,
+    0.4
+   ],
+   "hair": [
+    0.35,
+    0.22,
+    0.12
+   ],
+   "pants": [
+    0.3,
+    0.25,
+    0.2
+   ],
+   "at": [
+    "sapin",
+    3.8,
+    -17.4
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "line": 0,
+   "acts": [
+    {
+     "who": "p0",
+     "do": "tp",
+     "path": [
+      [
+       "boul",
+       0,
+       -16
+      ]
+     ]
+    },
+    {
+     "who": "p0",
+     "do": "walk",
+     "path": [
+      [
+       "boul",
+       0,
+       -18.5
+      ]
+     ],
+     "t": [
+      0.4,
+      3.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "lot": "boul",
+     "dx": 0,
+     "dy": -14,
+     "cz": 1.8,
+     "d0": 20,
+     "d1": 12,
+     "a0": -14,
+     "a1": -4,
+     "e0": 12,
+     "e1": 8,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "OÙ SONT LES HABITANTS ?",
+     "color": "dark",
+     "y": 120,
+     "size": 54
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "shots": [
+    {
+     "lot": "boul",
+     "dx": 0,
+     "dy": -18.5,
+     "cz": 1.8,
+     "d0": 6.5,
+     "d1": 5,
+     "a0": 20,
+     "a1": 8.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "acts": [
+    {
+     "who": "p0",
+     "do": "tp",
+     "path": [
+      [
+       "mairie",
+       3,
+       -16
+      ]
+     ]
+    },
+    {
+     "who": "p0",
+     "do": "walk",
+     "path": [
+      [
+       "mairie",
+       0,
+       -19
+      ]
+     ],
+     "t": [
+      0.3,
+      3.4
+     ],
+     "face": 0
+    }
+   ],
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 0,
+     "dy": -16,
+     "cz": 2.2,
+     "d0": 22,
+     "d1": 14,
+     "a0": -14,
+     "a1": -4,
+     "e0": 12,
+     "e1": 8,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "acts": [
+    {
+     "who": "p0",
+     "do": "tp",
+     "path": [
+      [
+       "sapin",
+       -3,
+       -24
+      ]
+     ]
+    },
+    {
+     "who": "p0",
+     "do": "walk",
+     "path": [
+      [
+       "sapin",
+       0,
+       -20.5
+      ]
+     ],
+     "t": [
+      0.2,
+      3.0
+     ],
+     "face": 0
+    }
+   ],
+   "shots": [
+    {
+     "lot": "sapin",
+     "dx": 0,
+     "dy": -20.5,
+     "cz": 1.8,
+     "d0": 7,
+     "d1": 5,
+     "a0": 0,
+     "a1": 0.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "shots": [
+    {
+     "lot": "sapin",
+     "dx": 0,
+     "dy": -17,
+     "cz": 2,
+     "d0": 12,
+     "d1": 9,
+     "a0": 20,
+     "a1": 10,
+     "e0": 8,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "show": [
+    "mayor",
+    "p1",
+    "p2",
+    "@crowd"
+   ],
+   "shots": [
+    {
+     "lot": "sapin",
+     "dx": 0,
+     "dy": -15,
+     "cz": 2,
+     "d0": 16,
+     "d1": 20,
+     "a0": -5,
+     "a1": 5,
+     "e0": 10,
+     "e1": 12,
+     "w": 1
+    }
+   ],
+   "acts": [
+    {
+     "who": [
+      "mayor",
+      "p1",
+      "p2"
+     ],
+     "do": "cheer"
+    },
+    {
+     "who": "crowd",
+     "do": "cheer"
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "SURPRISE !",
+     "color": "gold",
+     "y": 120,
+     "size": 80
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "acts": [
+    {
+     "who": "crowd",
+     "do": "clap"
+    }
+   ]
+  },
+  {
+   "line": 7
+  },
+  {
+   "line": 8
+  },
+  {
+   "line": 9
+  },
+  {
+   "line": 10
+  },
+  {
+   "line": 11,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "TU FAIS PARTIE DU VILLAGE",
+     "color": "gold",
+     "y": 120,
+     "size": 48
+    }
+   ],
+   "shots": [
+    {
+     "lot": "sapin",
+     "dx": 0,
+     "dy": -15.8,
+     "cz": 2.0,
+     "d0": 7,
+     "d1": 5.4,
+     "a0": -8,
+     "a1": -3.2,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "description": "Un matin, tout Petitbourg a disparu… sauf un habitant 😨 #petitbourg #village #surprise #pourtoi",
+ "pinned_comment": "Tu aurais fait quoi à sa place ? 👇",
+ "highlight": [
+  "petitbourg",
+  "maire",
+  "père",
+  "noël",
+  "abonne-toi",
+  "commentaire"
+ ],
+ "crowd": true,
+ "crowd_at": "sapin",
+ "empty": true
+}

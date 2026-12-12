@@ -1035,7 +1035,8 @@ def person_rig(name, coat=(.3, .5, .9), hair=(.2, .13, .08), skin=(.95, .73, .55
         sph(hd, (ex + .015) * k, -hr * .86 - .06 * k, hc + .07 * k, .013 * k, (1, 1, 1), seg=6)
         sph(hd, ex * k, -hr * .8, hc + .16 * k, .05 * k, hair if not mayor else (.25, .14, .07), (1.4, .4, .35), seg=8)   # sourcils
     sph(hd, 0, -hr * .93, hc - .02 * k, .05 * k, (skin[0] * .95, skin[1] * .8, skin[2] * .75), seg=10)   # nez
-    sph(hd, 0, -hr * .85, hc - .13 * k, .075 * k, (.55, .12, .14), (1.3, .35, .5), seg=10)   # bouche (sourire)
+    mo = _piv(name + "_mouth", hd, (0, -hr * .85, hc - .13 * k)); P["mouth"] = mo   # bouche séparée : elle s'ouvre quand le perso parle
+    sph(mo, 0, 0, 0, .075 * k, (.45, .08, .1), (1.3, .35, .5), seg=10)
     for ex in (-.17, .17): sph(hd, ex * k, -hr * .78, hc - .06 * k, .05 * k, (1, .55, .55), (1, .3, .7), seg=8)   # joues
     if mayor:
         sph(hd, -.08 * k, -hr * .92, hc - .07 * k, .07 * k, (.28, .16, .08), (1.4, .5, .55), seg=10); sph(hd, .08 * k, -hr * .92, hc - .07 * k, .07 * k, (.28, .16, .08), (1.4, .5, .55), seg=10)
@@ -1058,5 +1059,30 @@ def person_rig(name, coat=(.3, .5, .9), hair=(.2, .13, .08), skin=(.95, .73, .55
         sph(hd, 0, .14 * k, hc + .33 * k, .065 * k, bow, seg=6)
         for ex in (-.11, .11): box(hd, (ex + (.04 if ex > 0 else -.04)) * k, -hr * .9, hc + .1 * k, .05 * k, .02 * k, .025 * k, (.05, .04, .04))   # cils
     RIG[name] = P
-    if tag: nametag(r, tag, (3.0 if mayor else 2.45) * k)
+    if tag: nametag(r, tag, (3.05 if mayor else 2.55) * k, size=.3)
+    return r
+
+def toboggan(name):
+    """toboggan géant qui finit dans le jacuzzi du chalet (même case que chalet_noel)"""
+    r = root(name); jx, jy = 10, -4; C1 = (1, .25, .3); C2 = (1, .85, .2)
+    box(r, jx + 9, jy + 6, .15, 3, 3, 9, (.85, .85, .9)); box(r, jx + 9, jy + 6, 9.15, 3.4, 3.4, .3, C2)
+    for k in range(9): box(r, jx + 10.6, jy + 6, .9 + k, .2, 1.6, .1, (.6, .6, .65))
+    for k in range(14):
+        t = k / 13; x = jx + 9 - t * 7.5; y = jy + 6 - t * 9; z = 9.2 * (1 - t) ** 1.3 + .9
+        box(r, x, y, z, 2.2, 2.2, .25, C1 if k % 2 else C2)
+        for sx in (-1.1, 1.1): box(r, x + sx, y, z + .2, .2, 2.2, .5, C1)
+    return r
+def coffre(name, dx=0, dy=-14):
+    r = root(name)
+    box(r, dx, dy, 0, 2.4, 1.5, 1.3, (.5, .3, .12), .7); box(r, dx, dy, 1.3, 2.5, 1.6, .45, (.42, .24, .1), .7)
+    for sx in (-.9, .9): box(r, dx + sx, dy, 0, .18, 1.62, 1.8, (.85, .65, .15), .3)
+    box(r, dx, dy - .8, .9, .4, .1, .5, (.9, .75, .2), .3)
+    for k in range(8): box(r, dx - 2 + (k % 4) * 1.3, dy - 2 - (k // 4), 0, .9, .9, .25, (.45, .35, .25))   # terre retournée
+    return r
+def cartes(name, dx=0, dy=-14):
+    r = root(name); cols = [(1, .3, .4), (.3, .7, 1), (1, .85, .2), (.4, .9, .5), (.9, .5, 1)]
+    for k in range(26):
+        a = k * .9; rr_ = .3 + (k % 7) * .12
+        box(r, dx + rr_ * math.cos(a), dy + rr_ * math.sin(a) * .6, 1.75 + (k % 5) * .07, .5, .7, .03, cols[k % 5], .3)
+    for k in range(8): glow(r, dx - .8 + k * .23, dy, 2.3 + (k % 3) * .25, .07, (1, .9, .5), 12)
     return r

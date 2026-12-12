@@ -1,0 +1,296 @@
+{
+ "out_name": "petitbourg_serie10_04_nuit_eteinte",
+ "day": 24,
+ "date": "2026-12-12",
+ "rev": 1,
+ "rig": true,
+ "xmas": true,
+ "fps": 24,
+ "dialogue": "nuit_eteinte",
+ "min_dur": 56,
+ "cast": {
+  "maire": "mayor",
+  "femme": "p0",
+  "homme": "p1",
+  "jeune": "p2",
+  "fille": "p3"
+ },
+ "subcol": {
+  "maire": [
+   255,
+   255,
+   255
+  ],
+  "femme": [
+   255,
+   175,
+   95
+  ],
+  "homme": [
+   255,
+   220,
+   130
+  ],
+  "fille": [
+   255,
+   165,
+   225
+  ],
+  "jeune": [
+   150,
+   235,
+   165
+  ],
+  "vieux": [
+   255,
+   130,
+   130
+  ],
+  "rival": [
+   175,
+   195,
+   255
+  ],
+  "bizarre": [
+   210,
+   210,
+   210
+  ]
+ },
+ "music": "jinglebells",
+ "music_vol": 0.1,
+ "mayor_at": [
+  "sapin",
+  1.6,
+  -15.4
+ ],
+ "people": [
+  {
+   "tag": "Chloé",
+   "coat": [
+    0.95,
+    0.45,
+    0.2
+   ],
+   "hair": [
+    0.85,
+    0.65,
+    0.25
+   ],
+   "girl": true,
+   "skirt": [
+    0.1,
+    0.6,
+    0.6
+   ],
+   "at": [
+    "sapin",
+    -3.6,
+    -17
+   ]
+  },
+  {
+   "tag": "Bernard",
+   "coat": [
+    0.95,
+    0.78,
+    0.4
+   ],
+   "hair": [
+    0.35,
+    0.22,
+    0.12
+   ],
+   "pants": [
+    0.3,
+    0.25,
+    0.2
+   ],
+   "at": [
+    "sapin",
+    3.6,
+    -17
+   ]
+  },
+  {
+   "tag": "Léo",
+   "coat": [
+    0.2,
+    0.7,
+    0.4
+   ],
+   "hair": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "pants": [
+    0.15,
+    0.2,
+    0.35
+   ],
+   "at": [
+    "sapin",
+    6.8,
+    -18.6
+   ]
+  },
+  {
+   "tag": "Lili",
+   "coat": [
+    0.7,
+    0.5,
+    0.95
+   ],
+   "hair": [
+    0.4,
+    0.22,
+    0.1
+   ],
+   "girl": true,
+   "skirt": [
+    0.5,
+    0.25,
+    0.75
+   ],
+   "at": [
+    "sapin",
+    -1.4,
+    -19.4
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "line": 0,
+   "shots": [
+    {
+     "lot": "sapin",
+     "dx": 0,
+     "dy": -12,
+     "cz": 4,
+     "d0": 30,
+     "d1": 20,
+     "a0": -14,
+     "a1": -4,
+     "e0": 16,
+     "e1": 10,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "PANNE LA VEILLE DE NOËL",
+     "color": "dark",
+     "y": 120,
+     "size": 54
+    }
+   ]
+  },
+  {
+   "line": 1
+  },
+  {
+   "line": 2
+  },
+  {
+   "line": 3
+  },
+  {
+   "line": 4,
+   "shots": [
+    {
+     "lot": "sapin",
+     "dx": -1.4,
+     "dy": -19.4,
+     "cz": 1.4,
+     "d0": 5,
+     "d1": 3.8,
+     "a0": 10,
+     "a1": 4.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 5
+  },
+  {
+   "line": 6
+  },
+  {
+   "line": 7,
+   "lights_on": true,
+   "lights_dt": 0.3,
+   "shots": [
+    {
+     "lot": "sapin",
+     "dx": 0,
+     "dy": -14,
+     "cz": 5,
+     "d0": 18,
+     "d1": 32,
+     "a0": 0,
+     "a1": 10,
+     "e0": 8,
+     "e1": 16,
+     "w": 1
+    }
+   ],
+   "acts": [
+    {
+     "who": [
+      "p0",
+      "p1",
+      "p2"
+     ],
+     "do": "cheer"
+    },
+    {
+     "who": "crowd",
+     "do": "clap"
+    }
+   ]
+  },
+  {
+   "line": 8
+  },
+  {
+   "line": 9
+  },
+  {
+   "line": 10
+  },
+  {
+   "line": 11,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "PARTAGE À QUELQU'UN QUI BRILLE",
+     "color": "gold",
+     "y": 120,
+     "size": 46
+    }
+   ]
+  }
+ ],
+ "description": "La veille de Noël, tout Petitbourg s'éteint… jusqu'à ce qu'une petite lumière change tout ✨ #petitbourg #noel #emotion #pourtoi",
+ "pinned_comment": "Tague quelqu'un qui illumine ta vie 💛",
+ "highlight": [
+  "petitbourg",
+  "maire",
+  "père",
+  "noël",
+  "abonne-toi",
+  "commentaire"
+ ],
+ "crowd": true,
+ "crowd_at": "sapin",
+ "night": true,
+ "lamps": [
+  "p3"
+ ]
+}

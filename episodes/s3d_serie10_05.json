@@ -1,0 +1,377 @@
+{
+ "out_name": "petitbourg_serie10_05_jacuzzi_discorde",
+ "day": 25,
+ "date": "2026-12-12",
+ "rev": 1,
+ "rig": true,
+ "xmas": true,
+ "fps": 24,
+ "dialogue": "jacuzzi_discorde",
+ "min_dur": 56,
+ "cast": {
+  "homme": "p0",
+  "jeune": "p1",
+  "femme": "p2",
+  "maire": "mayor"
+ },
+ "subcol": {
+  "maire": [
+   255,
+   255,
+   255
+  ],
+  "femme": [
+   255,
+   175,
+   95
+  ],
+  "homme": [
+   255,
+   220,
+   130
+  ],
+  "fille": [
+   255,
+   165,
+   225
+  ],
+  "jeune": [
+   150,
+   235,
+   165
+  ],
+  "vieux": [
+   255,
+   130,
+   130
+  ],
+  "rival": [
+   175,
+   195,
+   255
+  ],
+  "bizarre": [
+   210,
+   210,
+   210
+  ]
+ },
+ "music": "jinglebells",
+ "music_vol": 0.1,
+ "mayor_at": [
+  "chalet_live",
+  -1,
+  -16
+ ],
+ "people": [
+  {
+   "tag": "Bernard",
+   "coat": [
+    0.95,
+    0.78,
+    0.4
+   ],
+   "hair": [
+    0.35,
+    0.22,
+    0.12
+   ],
+   "pants": [
+    0.3,
+    0.25,
+    0.2
+   ],
+   "at": [
+    "chalet_live",
+    6.2,
+    -8.8
+   ]
+  },
+  {
+   "tag": "Léo",
+   "coat": [
+    0.2,
+    0.7,
+    0.4
+   ],
+   "hair": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "pants": [
+    0.15,
+    0.2,
+    0.35
+   ],
+   "at": [
+    "chalet_live",
+    9.6,
+    -3.8
+   ]
+  },
+  {
+   "tag": "Chloé",
+   "coat": [
+    0.95,
+    0.45,
+    0.2
+   ],
+   "hair": [
+    0.85,
+    0.65,
+    0.25
+   ],
+   "girl": true,
+   "skirt": [
+    0.1,
+    0.6,
+    0.6
+   ],
+   "at": [
+    "chalet_live",
+    3.0,
+    -10.2
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "line": 0,
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 7,
+     "dy": -6,
+     "cz": 1.6,
+     "d0": 20,
+     "d1": 12,
+     "a0": -20,
+     "a1": -8,
+     "e0": 16,
+     "e1": 11,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "LE JACUZZI DE LA DISCORDE",
+     "color": "red",
+     "y": 120,
+     "size": 58
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 9.6,
+     "dy": -3.8,
+     "cz": 1.2,
+     "d0": 6,
+     "d1": 4.6,
+     "a0": 15,
+     "a1": 6.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "UN PRUNEAU ?!",
+     "color": "orange",
+     "y": 120,
+     "size": 54
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 9.6,
+     "dy": -3.8,
+     "cz": 1.2,
+     "d0": 5.5,
+     "d1": 4.4,
+     "a0": -12,
+     "a1": -4.800000000000001,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 4
+  },
+  {
+   "line": 5
+  },
+  {
+   "line": 6,
+   "acts": [
+    {
+     "who": "mayor",
+     "do": "walk",
+     "path": [
+      [
+       "chalet_live",
+       4.2,
+       -11
+      ]
+     ],
+     "t": [
+      0,
+      2.6
+     ],
+     "face": 10
+    }
+   ],
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 3,
+     "dy": -11,
+     "cz": 1.8,
+     "d0": 15,
+     "d1": 10,
+     "a0": -20,
+     "a1": -8,
+     "e0": 10,
+     "e1": 7,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "new": [
+    "toboggan"
+   ],
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 14,
+     "dy": -2,
+     "cz": 4,
+     "d0": 30,
+     "d1": 22,
+     "a0": -30,
+     "a1": -15,
+     "e0": 18,
+     "e1": 12,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "label",
+     "text": "TOBOGGAN GÉANT !",
+     "color": "green",
+     "y": 120,
+     "size": 54
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 9.6,
+     "dy": -3.8,
+     "cz": 1.2,
+     "d0": 6,
+     "d1": 4.6,
+     "a0": 15,
+     "a1": 6.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ],
+   "acts": [
+    {
+     "who": "p1",
+     "do": "cheer"
+    }
+   ]
+  },
+  {
+   "line": 9
+  },
+  {
+   "line": 10
+  },
+  {
+   "line": 11,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "TEAM PRUNEAU OU TEAM TOBOGGAN ?",
+     "color": "gold",
+     "y": 120,
+     "size": 44
+    }
+   ],
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 4.2,
+     "dy": -11,
+     "cz": 2.0,
+     "d0": 7,
+     "d1": 5.4,
+     "a0": 10,
+     "a1": 4.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "description": "Deux voisins se battent pour le jacuzzi… le maire a une idée de génie 🛝 #petitbourg #village #jacuzzi #pourtoi",
+ "pinned_comment": "Team pruneau 🫐 ou team toboggan 🛝 ?",
+ "highlight": [
+  "petitbourg",
+  "maire",
+  "père",
+  "noël",
+  "abonne-toi",
+  "commentaire"
+ ],
+ "acts_all": [
+  {
+   "who": "p1",
+   "do": "sit"
+  }
+ ],
+ "lots_extra": [
+  {
+   "key": "chalet_live",
+   "fn": "chalet_noel",
+   "i": -4,
+   "j": -2,
+   "kw": {
+    "label": "CHALET DU VILLAGE"
+   }
+  },
+  {
+   "key": "toboggan",
+   "fn": "toboggan",
+   "i": -4,
+   "j": -2
+  }
+ ]
+}

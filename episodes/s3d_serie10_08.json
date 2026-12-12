@@ -1,0 +1,291 @@
+{
+ "out_name": "petitbourg_serie10_08_maire_demissionne",
+ "day": 28,
+ "date": "2026-12-12",
+ "rev": 1,
+ "rig": true,
+ "xmas": true,
+ "fps": 24,
+ "dialogue": "maire_demissionne",
+ "min_dur": 56,
+ "cast": {
+  "maire": "mayor",
+  "femme": "p0",
+  "homme": "p1",
+  "jeune": "p2"
+ },
+ "subcol": {
+  "maire": [
+   255,
+   255,
+   255
+  ],
+  "femme": [
+   255,
+   175,
+   95
+  ],
+  "homme": [
+   255,
+   220,
+   130
+  ],
+  "fille": [
+   255,
+   165,
+   225
+  ],
+  "jeune": [
+   150,
+   235,
+   165
+  ],
+  "vieux": [
+   255,
+   130,
+   130
+  ],
+  "rival": [
+   175,
+   195,
+   255
+  ],
+  "bizarre": [
+   210,
+   210,
+   210
+  ]
+ },
+ "music": "jinglebells",
+ "music_vol": 0.1,
+ "mayor_at": [
+  "mairie",
+  0,
+  -17.2
+ ],
+ "people": [
+  {
+   "tag": "Chloé",
+   "coat": [
+    0.95,
+    0.45,
+    0.2
+   ],
+   "hair": [
+    0.85,
+    0.65,
+    0.25
+   ],
+   "girl": true,
+   "skirt": [
+    0.1,
+    0.6,
+    0.6
+   ],
+   "at": [
+    "mairie",
+    -4.2,
+    -19.6
+   ]
+  },
+  {
+   "tag": "Bernard",
+   "coat": [
+    0.95,
+    0.78,
+    0.4
+   ],
+   "hair": [
+    0.35,
+    0.22,
+    0.12
+   ],
+   "pants": [
+    0.3,
+    0.25,
+    0.2
+   ],
+   "at": [
+    "mairie",
+    4.2,
+    -19.6
+   ]
+  },
+  {
+   "tag": "Léo",
+   "coat": [
+    0.2,
+    0.7,
+    0.4
+   ],
+   "hair": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "pants": [
+    0.15,
+    0.2,
+    0.35
+   ],
+   "at": [
+    "mairie",
+    -7.4,
+    -20.6
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "line": 0,
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 0,
+     "dy": -17,
+     "cz": 2.2,
+     "d0": 24,
+     "d1": 14,
+     "a0": -14,
+     "a1": -4,
+     "e0": 12,
+     "e1": 8,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "ANNONCE OFFICIELLE DU MAIRE",
+     "color": "dark",
+     "y": 120,
+     "size": 52
+    }
+   ]
+  },
+  {
+   "line": 1
+  },
+  {
+   "line": 2
+  },
+  {
+   "line": 3
+  },
+  {
+   "line": 4,
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 0,
+     "dy": -17.2,
+     "cz": 2.2,
+     "d0": 5.6,
+     "d1": 4.4,
+     "a0": 0,
+     "a1": 0.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "label",
+     "text": "JE DÉMISSIONNE.",
+     "color": "red",
+     "y": 120,
+     "size": 66
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": -7.4,
+     "dy": -20.6,
+     "cz": 1.8,
+     "d0": 6,
+     "d1": 4.6,
+     "a0": -15,
+     "a1": -6.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 6
+  },
+  {
+   "line": 7,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "…D'ARBITRE DE BASKET !",
+     "color": "orange",
+     "y": 120,
+     "size": 56
+    }
+   ],
+   "acts": [
+    {
+     "who": [
+      "p0",
+      "p1",
+      "p2"
+     ],
+     "do": "cheer"
+    },
+    {
+     "who": "crowd",
+     "do": "clap"
+    }
+   ]
+  },
+  {
+   "line": 8
+  },
+  {
+   "line": 9
+  },
+  {
+   "line": 10
+  },
+  {
+   "line": 11
+  },
+  {
+   "line": 12,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "IL RESTE VOTRE MAIRE !",
+     "color": "gold",
+     "y": 120,
+     "size": 54
+    }
+   ],
+   "acts": [
+    {
+     "who": "crowd",
+     "do": "cheer"
+    }
+   ]
+  }
+ ],
+ "description": "Le maire de Petitbourg annonce sa démission… 😱 (attends la fin) #petitbourg #village #annonce #pourtoi",
+ "pinned_comment": "Tu y as cru ? 😅",
+ "highlight": [
+  "petitbourg",
+  "maire",
+  "père",
+  "noël",
+  "abonne-toi",
+  "commentaire"
+ ],
+ "crowd": true
+}

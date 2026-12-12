@@ -8,31 +8,60 @@ ep = json.load(open(sys.argv[1])); out = sys.argv[2]; dry = "--dry" in sys.argv
 os.makedirs(out + "/ov", exist_ok=True)
 FONT = os.path.join(ROOT, "assets", "Poppins-Bold.ttf"); Fn = lambda s: ImageFont.truetype(FONT, s)
 scenes = ep["scenes"]; parts, offs, pos = [], [], 0
+DLG = None
+if ep.get("dialogue"):   # épisode dialogué : une scène par réplique, voix déjà générées (episodes/dialogues/audio/<slug>)
+    _dd = os.path.join(ROOT, "episodes", "dialogues"); DLG = json.load(open(os.path.join(_dd, "audio", "index.json")))[ep["dialogue"]]
+    for i, s in enumerate(scenes):
+        s["lines"] = [re.sub(r"\[.*?\]", "", DLG[s.get("line", i)]["text"]).strip()]
 for s in scenes:
     s["_first"] = pos
     for ln in s["lines"]: parts.append(ln); pos += len(ln) + 1
 text = " ".join(parts)
 mp3 = out + "/voice.mp3"; cache = os.path.join(ROOT, "episodes", "voice_cache", ep["out_name"])
-if not dry and os.path.exists(cache + ".json") and json.load(open(cache + ".json"))["text"] == text:
+TALK = []
+if DLG is not None:
+    import subprocess as _sp
+    LEAD, TAIL, MIN = .6, 2.4, float(ep.get("min_dur", 56))
+    ds = [DLG[s.get("line", i)]["dur"] for i, s in enumerate(scenes)]
+    gap = max(.45, min(1.3, (MIN - LEAD - TAIL - sum(ds)) / max(1, len(ds) - 1)))
+    lst = open(out + "/concat.txt", "w"); t = LEAD; starts = []; _sil = {}
+    def _silence(d):
+        f_ = out + "/sil_%d.wav" % int(d * 1000)
+        if f_ not in _sil: _sp.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "%.3f" % d, f_], check=True); _sil[f_] = 1
+        return f_
+    lst.write("file '%s'\n" % os.path.abspath(_silence(LEAD)))
+    for i, s in enumerate(scenes):
+        L_ = DLG[s.get("line", i)]; d_ = ds[i]; txt = s["lines"][0]
+        lst.write("file '%s'\n" % os.path.abspath(os.path.join(ROOT, "episodes", "dialogues", "audio", ep["dialogue"], L_["file"])))
+        starts += [t + .05 + (d_ - .2) * k / max(1, len(txt)) for k in range(len(txt))] + [t + d_]
+        TALK.append({"who": L_["who"], "t0": round(t, 3), "t1": round(t + d_, 3)})
+        t += d_
+        if i < len(scenes) - 1: lst.write("file '%s'\n" % os.path.abspath(_silence(gap))); t += gap
+    lst.write("file '%s'\n" % os.path.abspath(_silence(TAIL))); lst.close()
+    _sp.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", out + "/concat.txt", "-ac", "1", "-ar", "44100", "-b:a", "160k", mp3], check=True)
+    dur = t; starts = starts[:len(text)]
+    while len(starts) < len(text): starts.append(dur)
+    ep["_scene_t0"] = [x["t0"] for x in TALK]
+elif not dry and os.path.exists(cache + ".json") and json.load(open(cache + ".json"))["text"] == text:
     shutil.copy(cache + ".mp3", mp3); dur, starts = json.load(open(cache + ".json"))["timing"]
 else:
     dur, starts = R.tts(text, ep.get("voice_id", R.DEFAULT_VOICE), mp3, dry=dry)
     if not dry:
         os.makedirs(os.path.dirname(cache), exist_ok=True); shutil.copy(mp3, cache + ".mp3")
         json.dump({"text": text, "timing": [dur, starts]}, open(cache + ".json", "w"))
-DUR = dur + 2.0
+DUR = dur + (0.0 if DLG is not None else 2.0)
 # ---- chanson (concert) : les scènes "song" viennent après la voix et durent le temps du morceau
 SONG = ep.get("song")
 ts = []
 for i, s in enumerate(scenes):
     if s.get("song"): continue
-    ts.append(0.0 if i == 0 else max(0.0, starts[s["_first"]] - 0.15))
+    ts.append(0.0 if i == 0 else (max(0.0, ep["_scene_t0"][i] - 0.2) if DLG is not None else max(0.0, starts[s["_first"]] - 0.15)))
 if SONG:
     t_song = dur + 0.5; sd = float(SONG["dur"]); nsong = sum(1 for s in scenes if s.get("song"))
     for k in range(nsong): ts.append(t_song + sd * k / nsong)
     DUR = t_song + sd + float(SONG.get("tail", 1.5))
 FPS = int(ep.get("fps", 24))
-tm = {"dur": DUR, "fps": FPS, "scenes": [{"t0": ts[i], "t1": ts[i + 1] if i + 1 < len(ts) else DUR} for i in range(len(ts))]}
+tm = {"dur": DUR, "fps": FPS, "scenes": [{"t0": ts[i], "t1": ts[i + 1] if i + 1 < len(ts) else DUR} for i in range(len(ts))], "talk": TALK}
 json.dump(tm, open(out + "/timing.json", "w"))
 if DUR > 62: print(f"ATTENTION : épisode de {DUR:.0f} s (objectif ≤ 60 s). Raccourcis le texte ou mets les pseudos en cartes.")
 # ---- bruitages : whoosh à chaque changement de scène, pop quand un lieu apparaît, tick quand un habitant apparaît
@@ -54,6 +83,7 @@ ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920"
        "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text"]
 def scol(a):
     si = max([i for i in range(len(tm["scenes"])) if tm["scenes"][i]["t0"] <= a + 0.05] or [0]); sp = scenes[si].get("speaker")
+    if not sp and DLG is not None and ep.get("subcol"): sp = {"color": ep["subcol"].get(TALK[si]["who"], [255, 255, 255])}
     return "&H00%02X%02X%02X&" % (sp["color"][2], sp["color"][1], sp["color"][0]) if sp else "&HFFFFFF&"
 for a, b, t in caps:
     cc = scol(a)

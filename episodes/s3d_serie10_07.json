@@ -1,0 +1,280 @@
+{
+ "out_name": "petitbourg_serie10_07_tresor_mairie",
+ "day": 27,
+ "date": "2026-12-12",
+ "rev": 1,
+ "rig": true,
+ "xmas": true,
+ "fps": 24,
+ "dialogue": "tresor_mairie",
+ "min_dur": 56,
+ "cast": {
+  "homme": "p0",
+  "maire": "mayor",
+  "femme": "p1",
+  "jeune": "p2"
+ },
+ "subcol": {
+  "maire": [
+   255,
+   255,
+   255
+  ],
+  "femme": [
+   255,
+   175,
+   95
+  ],
+  "homme": [
+   255,
+   220,
+   130
+  ],
+  "fille": [
+   255,
+   165,
+   225
+  ],
+  "jeune": [
+   150,
+   235,
+   165
+  ],
+  "vieux": [
+   255,
+   130,
+   130
+  ],
+  "rival": [
+   175,
+   195,
+   255
+  ],
+  "bizarre": [
+   210,
+   210,
+   210
+  ]
+ },
+ "music": "jinglebells",
+ "music_vol": 0.1,
+ "mayor_at": [
+  "mairie",
+  -2.2,
+  -16.6
+ ],
+ "people": [
+  {
+   "tag": "Bernard",
+   "coat": [
+    0.95,
+    0.78,
+    0.4
+   ],
+   "hair": [
+    0.35,
+    0.22,
+    0.12
+   ],
+   "pants": [
+    0.3,
+    0.25,
+    0.2
+   ],
+   "at": [
+    "mairie",
+    2.6,
+    -15.8
+   ]
+  },
+  {
+   "tag": "Chloé",
+   "coat": [
+    0.95,
+    0.45,
+    0.2
+   ],
+   "hair": [
+    0.85,
+    0.65,
+    0.25
+   ],
+   "girl": true,
+   "skirt": [
+    0.1,
+    0.6,
+    0.6
+   ],
+   "at": [
+    "mairie",
+    -4.6,
+    -17.6
+   ]
+  },
+  {
+   "tag": "Léo",
+   "coat": [
+    0.2,
+    0.7,
+    0.4
+   ],
+   "hair": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "pants": [
+    0.15,
+    0.2,
+    0.35
+   ],
+   "at": [
+    "mairie",
+    4.9,
+    -17.2
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "line": 0,
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 0,
+     "dy": -14,
+     "cz": 1.5,
+     "d0": 22,
+     "d1": 12,
+     "a0": -14,
+     "a1": -4,
+     "e0": 16,
+     "e1": 10,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "UN COFFRE SOUS LA MAIRIE !",
+     "color": "red",
+     "y": 120,
+     "size": 58
+    }
+   ]
+  },
+  {
+   "line": 1
+  },
+  {
+   "line": 2
+  },
+  {
+   "line": 3
+  },
+  {
+   "line": 4,
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 0,
+     "dy": -14,
+     "cz": 1.2,
+     "d0": 6,
+     "d1": 4.2,
+     "a0": 20,
+     "a1": 8.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "new": [
+    "cartes"
+   ],
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 0,
+     "dy": -14,
+     "cz": 1.6,
+     "d0": 5,
+     "d1": 3.8,
+     "a0": -15,
+     "a1": -6.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "LES NOMS DE TOUS NOS ABONNÉS",
+     "color": "gold",
+     "y": 120,
+     "size": 46
+    }
+   ]
+  },
+  {
+   "line": 7
+  },
+  {
+   "line": 8
+  },
+  {
+   "line": 9
+  },
+  {
+   "line": 10,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "TON NOM EST DANS LE COFFRE ?",
+     "color": "gold",
+     "y": 120,
+     "size": 48
+    }
+   ]
+  }
+ ],
+ "description": "On a trouvé un coffre sous la mairie de Petitbourg… et ce qu'il y a dedans 🥹 #petitbourg #village #tresor #pourtoi",
+ "pinned_comment": "Ton nom est dans le coffre ? 👇",
+ "highlight": [
+  "petitbourg",
+  "maire",
+  "père",
+  "noël",
+  "abonne-toi",
+  "commentaire"
+ ],
+ "lots_extra": [
+  {
+   "key": "coffre",
+   "fn": "coffre",
+   "i": 0,
+   "j": 4,
+   "kw": {
+    "dx": 0,
+    "dy": -14
+   }
+  },
+  {
+   "key": "cartes",
+   "fn": "cartes",
+   "i": 0,
+   "j": 4,
+   "kw": {
+    "dx": 0,
+    "dy": -14
+   }
+  }
+ ]
+}

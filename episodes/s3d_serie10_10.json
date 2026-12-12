@@ -1,0 +1,383 @@
+{
+ "out_name": "petitbourg_serie10_10_chalet_hante",
+ "day": 30,
+ "date": "2026-12-12",
+ "rev": 1,
+ "rig": true,
+ "xmas": true,
+ "fps": 24,
+ "dialogue": "chalet_hante",
+ "min_dur": 56,
+ "cast": {
+  "fille": "p0",
+  "maire": "mayor",
+  "femme": "p1",
+  "vieux": "p2"
+ },
+ "subcol": {
+  "maire": [
+   255,
+   255,
+   255
+  ],
+  "femme": [
+   255,
+   175,
+   95
+  ],
+  "homme": [
+   255,
+   220,
+   130
+  ],
+  "fille": [
+   255,
+   165,
+   225
+  ],
+  "jeune": [
+   150,
+   235,
+   165
+  ],
+  "vieux": [
+   255,
+   130,
+   130
+  ],
+  "rival": [
+   175,
+   195,
+   255
+  ],
+  "bizarre": [
+   210,
+   210,
+   210
+  ]
+ },
+ "music": "jinglebells",
+ "music_vol": 0.1,
+ "mayor_at": [
+  "chalet_live",
+  -1.4,
+  -14.4
+ ],
+ "people": [
+  {
+   "tag": "E'",
+   "coat": [
+    0.95,
+    0.5,
+    0.72
+   ],
+   "hair": [
+    0.3,
+    0.17,
+    0.08
+   ],
+   "girl": true,
+   "skirt": [
+    0.85,
+    0.2,
+    0.45
+   ],
+   "at": [
+    "chalet_live",
+    -4,
+    -15
+   ]
+  },
+  {
+   "tag": "Chloé",
+   "coat": [
+    0.95,
+    0.45,
+    0.2
+   ],
+   "hair": [
+    0.85,
+    0.65,
+    0.25
+   ],
+   "girl": true,
+   "skirt": [
+    0.1,
+    0.6,
+    0.6
+   ],
+   "at": [
+    "chalet_live",
+    -6.8,
+    -15.6
+   ]
+  },
+  {
+   "tag": "PÈRE NOËL",
+   "coat": [
+    0.85,
+    0.08,
+    0.1
+   ],
+   "hair": [
+    1,
+    1,
+    1
+   ],
+   "pants": [
+    0.85,
+    0.08,
+    0.1
+   ],
+   "hat": "santa",
+   "s": 1.12,
+   "at": [
+    "chalet_live",
+    10,
+    -3.8
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "line": 0,
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 0,
+     "dy": -8,
+     "cz": 3,
+     "d0": 28,
+     "d1": 16,
+     "a0": -14,
+     "a1": -4,
+     "e0": 14,
+     "e1": 9,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "LE CHALET HANTÉ ?",
+     "color": "dark",
+     "y": 120,
+     "size": 58
+    }
+   ]
+  },
+  {
+   "line": 1
+  },
+  {
+   "line": 2
+  },
+  {
+   "line": 3,
+   "acts": [
+    {
+     "who": "mayor",
+     "do": "walk",
+     "path": [
+      [
+       "chalet_live",
+       2,
+       -9
+      ],
+      [
+       "chalet_live",
+       5.6,
+       -7.6
+      ]
+     ],
+     "t": [
+      0,
+      4.2
+     ],
+     "face": -50
+    }
+   ],
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 3,
+     "dy": -9,
+     "cz": 1.8,
+     "d0": 10,
+     "d1": 7,
+     "a0": -35,
+     "a1": -20,
+     "e0": 9,
+     "e1": 7,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 5.6,
+     "dy": -7.6,
+     "cz": 2.0,
+     "d0": 5.5,
+     "d1": 4.3,
+     "a0": -40,
+     "a1": -16.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "show": [
+    "p2"
+   ],
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 10,
+     "dy": -3.8,
+     "cz": 1.4,
+     "d0": 5.5,
+     "d1": 4.4,
+     "a0": 15,
+     "a1": 6.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 5.6,
+     "dy": -7.6,
+     "cz": 2.0,
+     "d0": 5,
+     "d1": 4,
+     "a0": -30,
+     "a1": -12.0,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "label",
+     "text": "LE PÈRE NOËL ?!",
+     "color": "red",
+     "y": 120,
+     "size": 54
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 10,
+     "dy": -3.8,
+     "cz": 1.4,
+     "d0": 5.5,
+     "d1": 4.4,
+     "a0": -12,
+     "a1": -4.800000000000001,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 8
+  },
+  {
+   "line": 9
+  },
+  {
+   "line": 10,
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 10,
+     "dy": -3.8,
+     "cz": 1.4,
+     "d0": 5,
+     "d1": 4.2,
+     "a0": 18,
+     "a1": 7.2,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "overlays": [
+    {
+     "type": "label",
+     "text": "TU AURAIS EU PEUR ?",
+     "color": "gold",
+     "y": 120,
+     "size": 54
+    }
+   ],
+   "shots": [
+    {
+     "lot": "chalet_live",
+     "dx": 7,
+     "dy": -6,
+     "cz": 2,
+     "d0": 12,
+     "d1": 17,
+     "a0": -25,
+     "a1": -10,
+     "e0": 12,
+     "e1": 15,
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "description": "Des lumières bougent la nuit dans le chalet d'E'… le maire mène l'enquête 🔦👻 #petitbourg #village #mystere #pourtoi",
+ "pinned_comment": "Tu aurais eu peur ? 👻",
+ "highlight": [
+  "petitbourg",
+  "maire",
+  "père",
+  "noël",
+  "abonne-toi",
+  "commentaire"
+ ],
+ "night": true,
+ "torch": [
+  "mayor"
+ ],
+ "acts_all": [
+  {
+   "who": "p2",
+   "do": "sit"
+  }
+ ],
+ "lots_extra": [
+  {
+   "key": "chalet_live",
+   "fn": "chalet_noel",
+   "i": -4,
+   "j": -2,
+   "kw": {
+    "label": "CHALET D'E'"
+   }
+  }
+ ]
+}
