@@ -136,7 +136,7 @@ for _k, _d in enumerate(EP.get("people", [])):
     if _d.get("girl") and not RIGM: L.girl(_p, tuple(_d["hair"]) if _d.get("hair") else hair(_k), tuple(_d.get("skirt", (.85, .2, .45))), s=_d.get("s", 1.0))
     if _d.get("crown"): C["crown%d" % _k] = L.crown(L.RIG["p%d" % _k]["head"], .62 * _d.get("s", 1.0), _d.get("s", 1.0)) if RIGM else L.crown(_p, 1.84 * _d.get("s", 1.0), _d.get("s", 1.0))
 for _d in EP.get("creatures", []):   # créatures articulées (T-Rex, chien...)
-    _fn = {"trex": L.trex_rig, "dog": L.dog_rig}[_d["kind"]]; _r = _fn(_d["id"], tag=_d.get("tag"), s=_d.get("s", 1.0))
+    _fn = {"trex": L.trex_rig, "dog": L.dog_rig, "pompom": L.pompom_rig}[_d["kind"]]; _r = _fn(_d["id"], tag=_d.get("tag"), s=_d.get("s", 1.0))
     _r.location = (*lotp(_d["at"][0], _d["at"][1], _d["at"][2]), 0); C[_d["id"]] = _r
 if EP.get("fans"):   # public qui applaudit de chaque côté du tapis rouge
     _fl, _fx, _fy = EP["fans"]["at"]; _cc = [(.9, .3, .3), (.3, .6, .9), (.95, .8, .2), (.4, .8, .4), (.8, .4, .8), (.95, .55, .2), (.3, .85, .85)]

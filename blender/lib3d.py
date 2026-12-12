@@ -1192,3 +1192,24 @@ def maison_trex(name):
         for dx in (-.12, .12): sph(r, 11.5 + dx, -6 + dy, .3, .15, (1, 1, .95), seg=8)
     sign(r, "MAISON T-REX", 0, by - 5.2, 6.1, 8.5, 1.5, keep((.2, .4, .15)), (1, 1, 1))
     return r
+
+def pompom_rig(name, tag=None, s=1.0):
+    """Pompom : petite créature céleste originale (lavande, étoile au front, ailes pastel, queue à pompon lumineux)."""
+    k = s * 1.15
+    r = dog_rig(name, tag=None, s=k, c=(.72, .66, 1), ear=(.86, .7, 1))
+    P = RIG[name]; body, hd, tl = P["body"], P["head"], P["tail"]
+    for sx in (-1, 1):   # ailes pastel
+        for j, (rr, dz, col) in enumerate(((.26, .0, (1, .86, .96)), (.18, -.1, (.82, .92, 1)))):
+            w = sph(body, sx * .3 * k, .08 * k, (.32 + dz) * k, rr * k, col, (.12, .9, 1.35), seg=12)
+            w.rotation_euler = (-.5, sx * -.55, sx * .25)
+    glow(hd, 0, -.2 * k, .42 * k, .07 * k, (1, .85, .3), 6, seg=10)   # étoile dorée au front
+    for a in range(5):
+        an = a * 2 * math.pi / 5
+        sph(hd, .1 * k * math.sin(an), -.21 * k, .42 * k + .1 * k * math.cos(an), .045 * k, (1, .82, .25), (1, .6, 1), seg=6)
+    for sx in (-1, 1): sph(hd, sx * .17 * k, -.2 * k, .05 * k, .05 * k, (1, .6, .75), (1, .4, .7), seg=8)   # joues roses
+    glow(tl, 0, .26 * k, .4 * k, .13 * k, (1, .8, .95), 4, seg=12)   # pompon lumineux au bout de la queue
+    for i in range(6):
+        an = i * math.pi / 3
+        glow(body, .5 * k * math.cos(an), .5 * k * math.sin(an), 1.1 * k + .08 * math.sin(i), .025 * k, (1, .95, .7), 8, seg=6)   # petites étincelles
+    if tag: nametag(r, tag, 1.55 * k, size=.32)
+    return r

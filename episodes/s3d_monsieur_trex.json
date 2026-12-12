@@ -2,7 +2,7 @@
  "out_name": "petitbourg_monsieur_trex",
  "day": 26,
  "date": "2026-12-12",
- "rev": 1,
+ "rev": 2,
  "rig": true,
  "xmas": true,
  "fps": 24,
@@ -52,8 +52,8 @@
   },
   {
    "id": "pompon",
-   "kind": "dog",
-   "tag": "Pompon",
+   "kind": "pompom",
+   "tag": "Pompom",
    "at": [
     "trex_maison",
     3.6,
@@ -232,7 +232,7 @@
    "overlays": [
     {
      "type": "label",
-     "text": "POMPON",
+     "text": "POMPOM",
      "color": "orange",
      "y": 120,
      "size": 54
