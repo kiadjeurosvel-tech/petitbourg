@@ -41,7 +41,7 @@ if DLG is not None:
         if i < len(scenes) - 1: lst.write("file '%s'\n" % os.path.abspath(_silence(gap))); t += gap
     lst.write("file '%s'\n" % os.path.abspath(_silence(TAIL))); lst.close()
     _sp.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", out + "/concat.txt", "-ac", "1", "-ar", "44100", "-b:a", "160k", mp3], check=True)
-    dur = t; starts = starts[:len(text)]
+    dur = t + TAIL; starts = starts[:len(text)]   # la fin silencieuse compte dans la durée
     while len(starts) < len(text): starts.append(dur)
     ep["_scene_t0"] = [x["t0"] for x in TALK]
 elif not dry and os.path.exists(cache + ".json") and json.load(open(cache + ".json"))["text"] == text:
