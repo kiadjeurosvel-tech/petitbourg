@@ -1,0 +1,691 @@
+{
+ "model": "eleven_v3",
+ "voices": {
+  "maire": "TX3LPaxmHKxFdv7VOQHJ",
+  "rival": "33ritDQDbehrbmfcJgxF",
+  "homme": "papd083UqIoSWdSkh3fG",
+  "fille": "KmqhNPEmmOndTBOPk4mJ",
+  "femme": "Yx2a8qp2EqI9c5i8MzBo",
+  "vieux": "GFj5Qf6cNQ3Lgp8VKBwc",
+  "jeune": "qGwq3bbZd3aOEpsBcuc6",
+  "bizarre": "Pu9MMuPx0BqjFaVxHf8W",
+  "emo": "ZYOBieLaunTiQrTrvNQq"
+ },
+ "episodes": [
+  {
+   "n": 1,
+   "slug": "sapin_vole",
+   "title": "Qui a volé le sapin ?",
+   "chars": 906,
+   "lines": [
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[shouting] Habitants ! Réveillez-vous ! Le sapin géant a DISPARU !"
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[gasps] Pas le sapin ! C'était le plus beau de toute la région !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[serious] Personne ne quitte la place. Je vais interroger chaque suspect."
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[nervous] Moi ? J'étais au lit à vingt-deux heures, je le jure sur ma boulangerie !"
+    },
+    {
+     "who": "fille",
+     "voice": "KmqhNPEmmOndTBOPk4mJ",
+     "text": "Et moi je dormais… enfin, je regardais des vidéos sous la couette."
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[defensive] Hé, ne me regardez pas comme ça ! Je déteste les sapins, ils piquent."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[suspicious] Justement… c'est louche. Mais attendez… ces traces dans la neige…"
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[whispers] Ce sont des traces de traîneau… et des sabots de rennes !"
+    },
+    {
+     "who": "vieux",
+     "voice": "GFj5Qf6cNQ3Lgp8VKBwc",
+     "text": "[laughs] Ho ho ho ! Désolé, mes amis ! Je l'ai juste emprunté pour m'entraîner à le décorer !"
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[relieved] Ouf… alors je ne suis plus suspect ? Je peux retourner faire mes croissants ?"
+    },
+    {
+     "who": "vieux",
+     "voice": "GFj5Qf6cNQ3Lgp8VKBwc",
+     "text": "[cheerful] Ce soir, il sera de retour sur la place, plus brillant que jamais !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[sighs] Le Père Noël… Tu avais deviné, toi ? Dis-le en commentaire !"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "slug": "maire_arrete",
+   "title": "Le maire est arrêté",
+   "chars": 861,
+   "lines": [
+    {
+     "who": "rival",
+     "voice": "33ritDQDbehrbmfcJgxF",
+     "text": "[firm] Monsieur le maire, ne bougez plus. Vous êtes en état d'arrestation !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[panicked] Moi ?! Mais enfin, qu'est-ce que j'ai fait ?"
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[gasps] Le maire ? Arrêté ? Devant toute la mairie ?"
+    },
+    {
+     "who": "rival",
+     "voice": "33ritDQDbehrbmfcJgxF",
+     "text": "[reading] Vous n'avez pas payé vos propres impôts du village. Depuis trois ans."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[embarrassed] Ah… ça. Je pensais que le maire n'avait pas besoin de payer."
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[laughs] Le maire en prison, c'est la meilleure nouvelle de l'année !"
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[protesting] Attendez ! Sans lui, qui va couper le ruban des nouvelles maisons ?"
+    },
+    {
+     "who": "rival",
+     "voice": "33ritDQDbehrbmfcJgxF",
+     "text": "[cold] La loi est la loi. Sauf si les habitants décident de le pardonner."
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[pleading] Monsieur l'agent, il a construit la patinoire, l'école, la boulangerie…"
+    },
+    {
+     "who": "rival",
+     "voice": "33ritDQDbehrbmfcJgxF",
+     "text": "[unmoved] Et il a oublié de payer. Trois ans. Menottes, s'il vous plaît."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[desperate] Pas les menottes ! Pas devant les caméras !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[pleading] Habitants, mon avenir est entre vos mains. Prison ou pardon ? Votez en commentaire !"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "slug": "intrus_frontiere",
+   "title": "Un intrus à la frontière",
+   "chars": 797,
+   "lines": [
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[stern] Halte ! Douane de Petitbourg. Papiers, s'il vous plaît."
+    },
+    {
+     "who": "bizarre",
+     "voice": "Pu9MMuPx0BqjFaVxHf8W",
+     "text": "[hesitant] Euh… je n'ai pas de papiers. Je n'ai même pas de nom."
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[suspicious] Pas de nom ? Tout le monde à Petitbourg a son nom au-dessus de la tête."
+    },
+    {
+     "who": "bizarre",
+     "voice": "Pu9MMuPx0BqjFaVxHf8W",
+     "text": "[sad] Je sais… je regarde vos vidéos depuis longtemps. Je rêve d'une petite maison ici."
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "Désolé. Pas de nom, pas d'entrée. C'est la loi du village."
+    },
+    {
+     "who": "bizarre",
+     "voice": "Pu9MMuPx0BqjFaVxHf8W",
+     "text": "[sobbing] Alors je vais rester seul… dans la neige…"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[warm] Attendez ! Douanier, laissez-moi lui parler."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[kindly] Mon ami, c'est très simple : il suffit de t'abonner. Et ton nom apparaîtra au-dessus de ta tête."
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[grumbling] Bon… s'il s'abonne, je le laisse passer. Mais je l'ai à l'œil."
+    },
+    {
+     "who": "bizarre",
+     "voice": "Pu9MMuPx0BqjFaVxHf8W",
+     "text": "[happy] Merci, monsieur le douanier ! Je serai le meilleur voisin du monde !"
+    },
+    {
+     "who": "bizarre",
+     "voice": "Pu9MMuPx0BqjFaVxHf8W",
+     "text": "[excited] Vraiment ?! Alors l'intrus… c'est peut-être toi qui regardes cette vidéo !"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "slug": "nuit_eteinte",
+   "title": "La nuit où tout s'est éteint",
+   "chars": 806,
+   "lines": [
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[worried] Une panne… la veille de Noël. Tout Petitbourg est plongé dans le noir."
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[whispers] On ne voit plus rien… même pas l'étoile du sapin."
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[frustrated] Et le dîner de Noël qui était dans le four… c'est fichu."
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[scared] Il fait froid… et j'entends des bruits bizarres."
+    },
+    {
+     "who": "fille",
+     "voice": "KmqhNPEmmOndTBOPk4mJ",
+     "text": "[softly] Attendez. Ne paniquez pas. J'ai une petite lampe dans ma poche."
+    },
+    {
+     "who": "fille",
+     "voice": "KmqhNPEmmOndTBOPk4mJ",
+     "text": "[hopeful] Si chacun allume la sienne, une par une… on peut rallumer Petitbourg."
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[moved] Elle a raison… j'allume la mienne."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[amazed] Regardez… une lumière, puis deux, puis dix… puis tout le village !"
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[relieved] Je n'ai plus peur… c'est encore plus beau qu'avant."
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[laughing] Et le four remarche ! Le dîner est sauvé !"
+    },
+    {
+     "who": "fille",
+     "voice": "KmqhNPEmmOndTBOPk4mJ",
+     "text": "[proud] Vous voyez ? Ensemble, on brille plus fort."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[warmly] Il suffit d'une seule lumière pour commencer. Envoie cette vidéo à quelqu'un qui illumine ta vie."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "slug": "jacuzzi_discorde",
+   "title": "Le jacuzzi de la discorde",
+   "chars": 742,
+   "lines": [
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[annoyed] Hé ! C'est mon tour dans le jacuzzi ! J'attends depuis une heure dans le froid !"
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[mocking] Tu rêves ! J'étais là avant toi. Et l'eau est parfaite."
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[angry] Tu y es depuis ce matin ! Tu ressembles à un pruneau !"
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[laughing] Un pruneau bien au chaud, au moins !"
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[shouting] Sors de là tout de suite !"
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[sighs] Ça recommence… chaque jour la même dispute."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[firmly] STOP ! Assez ! Le maire a une solution."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[proud] J'ai fait construire un toboggan géant… qui arrive directement dans le jacuzzi !"
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[excited] Wouhou ! Bon… d'accord… on partage !"
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[amused] Bon… un toboggan, c'est quand même génial. Pousse-toi, j'arrive !"
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[laughing] Attention en bas ! Ça va éclabousser tout le village !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "Et toi, tu es team pruneau ou team toboggan ? Dis-le en commentaire !"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "slug": "ville_voisine",
+   "title": "Petitbourg contre la ville voisine",
+   "chars": 800,
+   "lines": [
+    {
+     "who": "rival",
+     "voice": "33ritDQDbehrbmfcJgxF",
+     "text": "[arrogant] Bonjour, petit village. Je suis le maire de Grandeville, la ville d'à côté."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[cautious] Bienvenue. Que nous vaut cette visite ?"
+    },
+    {
+     "who": "rival",
+     "voice": "33ritDQDbehrbmfcJgxF",
+     "text": "[smug] Je viens faire une offre. Je rachète Petitbourg. Un million. Tout de suite."
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[gasps] Un million ?!"
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[tempted] Avec un million, on pourrait construire une piscine géante…"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[firm] Silence. Petitbourg n'est pas à vendre. Ni pour un million, ni pour mille millions."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[proud] Ce village a été construit par ses habitants, un abonné à la fois. Ils valent bien plus que ça."
+    },
+    {
+     "who": "rival",
+     "voice": "33ritDQDbehrbmfcJgxF",
+     "text": "[cold] Très bien. Alors préparez-vous… ce sera la guerre des villages."
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[fired up] Personne ne touche à notre village !"
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[proud] Petitbourg ne se vend pas, il se défend !"
+    },
+    {
+     "who": "rival",
+     "voice": "33ritDQDbehrbmfcJgxF",
+     "text": "[threatening] Rira bien qui rira le dernier… On se reverra."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[determined] Habitants, on se bat ? Écrivez « on se bat » en commentaire !"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "slug": "tresor_mairie",
+   "title": "Le trésor sous la mairie",
+   "chars": 785,
+   "lines": [
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[excited] Monsieur le maire ! En creusant pour les travaux, on a trouvé un coffre sous la mairie !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[curious] Un coffre ? Sous MA mairie ? Ouvrez-le… mais doucement."
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[whispers] Il y a peut-être de l'or… ou des bijoux…"
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[greedy] Ou des billets ! Je prends ma part, hein !"
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[struggling] Il est lourd… le cadenas résiste… presque… ça y est !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[surprised] Ce sont… des cartes. Des centaines de petites cartes."
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[reading, moved] Il y a un nom sur chacune… ce sont les noms de tous nos abonnés."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[touched] Depuis le premier jour… chaque personne qui a rejoint Petitbourg."
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[disappointed] Pas d'or ? Même pas un petit billet ?"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[laughing] Mieux que de l'or, mon garçon. Une famille de plusieurs milliers de personnes."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[warmly] Le vrai trésor de Petitbourg, c'est vous. Ton nom est dans le coffre ? Abonne-toi !"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "slug": "maire_demissionne",
+   "title": "Le maire démissionne ?",
+   "chars": 794,
+   "lines": [
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[serious, emotional] Habitants… merci d'être venus. J'ai une annonce très difficile à faire."
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[worried] Oh non… il a l'air triste. Il va partir ?"
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[anxious] Ne me dites pas qu'il est malade…"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[sighs] Après des années de service… j'ai pris ma décision."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[pause] Je démissionne."
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[shocked] QUOI ?! Mais qui va diriger Petitbourg ?"
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[crying] Ce n'est pas possible…"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[cheerful] Je démissionne… de mon poste d'arbitre de basket ! Je me suis trompé à chaque match !"
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[laughs] Tu nous as fait une peur bleue !"
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[relieved] Ouf ! Moi je disais toujours qu'il sifflait n'importe quoi."
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[laughing] Le dernier match, il a sifflé un but… pour l'équipe qui n'était même pas sur le terrain !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[embarrassed] Bon, bon… on ne va pas en parler toute la journée."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[laughing] Je reste votre maire ! Abonne-toi pour ne rater aucune annonce."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "slug": "dernier_habitant",
+   "title": "Le dernier habitant",
+   "chars": 746,
+   "lines": [
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[yawning] Bonjour, Petitbourg ! Quelle belle matinée… hein ?"
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[confused] Bonjour ? Il y a quelqu'un ? La boulangerie est fermée…"
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[worried] La mairie est vide… la patinoire aussi… même le Père Noël n'est pas là."
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[scared, whispering] Où sont passés tout le monde ? Je suis le dernier habitant ?"
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[trembling] J'entends des chuchotements… derrière le grand sapin…"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[shouting] SURPRISE !"
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[excited] Joyeux anniversaire, Petitbourg !"
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[laughing] Tu aurais dû voir ta tête !"
+    },
+    {
+     "who": "jeune",
+     "voice": "qGwq3bbZd3aOEpsBcuc6",
+     "text": "[emotional] Vous avez fait tout ça… pour moi ? Pour nous ?"
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[warmly] Bien sûr ! Sans habitants, il n'y a pas de village."
+    },
+    {
+     "who": "homme",
+     "voice": "papd083UqIoSWdSkh3fG",
+     "text": "[cheerful] Allez, gâteau pour tout le monde ! Même pour le Père Noël !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[warmly] Aujourd'hui, le village fête tous ses habitants. Et toi aussi, tu en fais partie. Abonne-toi !"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "slug": "chalet_hante",
+   "title": "Le chalet hanté",
+   "chars": 763,
+   "lines": [
+    {
+     "who": "fille",
+     "voice": "KmqhNPEmmOndTBOPk4mJ",
+     "text": "[scared, whispering] Monsieur le maire… il y a des lumières dans mon chalet, la nuit. Et des bruits."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[nervous] Des bruits ? Bon… je suis le maire. J'y vais. Avec ma lampe torche."
+    },
+    {
+     "who": "femme",
+     "voice": "Yx2a8qp2EqI9c5i8MzBo",
+     "text": "[worried] Soyez prudent, monsieur le maire !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[whispers] La porte grince… Il y a quelqu'un ? Attention, je suis armé… d'une lampe."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[terrified] J'entends respirer… ça vient du jacuzzi…"
+    },
+    {
+     "who": "vieux",
+     "voice": "GFj5Qf6cNQ3Lgp8VKBwc",
+     "text": "[snoring, then waking] Hmmm… quoi ? Ho ho… Oups."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[shocked] Le Père Noël ?! Dans le jacuzzi d'E' ?!"
+    },
+    {
+     "who": "vieux",
+     "voice": "GFj5Qf6cNQ3Lgp8VKBwc",
+     "text": "[laughs] Une petite sieste bien au chaud avant la grande tournée !"
+    },
+    {
+     "who": "fille",
+     "voice": "KmqhNPEmmOndTBOPk4mJ",
+     "text": "[relieved, laughing] Alors mon chalet n'est pas hanté… il est juste très confortable !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[relieved] Ouf… mon cœur. Père Noël, la prochaine fois, prévenez-nous !"
+    },
+    {
+     "who": "vieux",
+     "voice": "GFj5Qf6cNQ3Lgp8VKBwc",
+     "text": "[mischievous] Promis… mais je garde le peignoir."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "Et toi, tu aurais eu peur ? Commente !"
+    }
+   ]
+  }
+ ]
+}

@@ -87,9 +87,14 @@ if EP.get("feux"):
 def lotp(k, dx=2.6, dy=-7.5): x, y = pos[k]; return (x + dx, y + dy)
 C = {}
 def mk(cid, tag, at, **kw):
-    kw.setdefault("tag", tag); r = (L.person2d if EP.get("flat") else L.person)(cid, **kw); r.location = (at[0], at[1], 0); C[cid] = r; return r
+    kw.setdefault("tag", tag)
+    if not RIGM: kw.pop("girl", None); kw.pop("skirt", None)
+    r = (L.person_rig if RIGM else L.person2d if EP.get("flat") else L.person)(cid, **kw); r.location = (at[0], at[1], 0); C[cid] = r; return r
 BLUE, RED, GRN, YEL = (.15, .35, .85), (.85, .15, .15), (.1, .65, .25), (.95, .8, .1)
-mayor = L.person("mayor", coat=(.48, .29, .17), mayor=True, s=1.0, tag="LE MAIRE"); mayor.location = (0, 0, 0)
+RIGM = bool(EP.get("rig"))
+mayor = (L.person_rig if RIGM else L.person)("mayor", coat=(.48, .29, .17), mayor=True, s=1.0, tag="LE MAIRE"); mayor.location = (0, 0, 0)
+def _mayor_at():
+    if EP.get("mayor_at"): _m = EP["mayor_at"]; mayor.location = (*lotp(_m[0], _m[1], _m[2]), 0)
 hair = lambda i: [(.1, .07, .05), (.45, .25, .1), (.8, .6, .2), (.05, .05, .05)][i % 4]
 owners = {"omar": ("@mar_64kk", (.2, .5, .9)), "rose": ("@nd.k601", (.9, .4, .6)), "elina": ("@elina.2286", (.7, .3, .8)), "keiton": ("@keitonakamuraaaalp", (.3, .75, .85)),
           "raph": ("@raph_ikih", (.35, .35, .4)), "pikta": ("@pikta", (.95, .6, .2)), "hvk": ("@hvksilix", (.3, .9, .9)),
@@ -126,9 +131,9 @@ mk("xy", "Xy", lotp("terrain", -2, 0), coat=(.2, .7, .3), hair=hair(0), pants=(1
 for _k, _d in enumerate(EP.get("people", [])):
     _r, _c = divmod(_k % 12, 6)
     _at = lotp(_d["at"][0], _d["at"][1], _d["at"][2]) if _d.get("at") else lotp(_d.get("lot", "mairie"), -13 + _c * 5.2 + (_r % 2) * 2.2, -11.5 - _r * 4.2)[:2]
-    _p = mk("p%d" % _k, _d["tag"], _at, coat=tuple(_d["coat"]), hair=tuple(_d["hair"]) if _d.get("hair") else hair(_k), pants=tuple(_d.get("pants", (.2, .2, .3))), s=_d.get("s", 1.0))
-    if _d.get("girl"): L.girl(_p, tuple(_d["hair"]) if _d.get("hair") else hair(_k), tuple(_d.get("skirt", (.85, .2, .45))), s=_d.get("s", 1.0))
-    if _d.get("crown"): C["crown%d" % _k] = L.crown(_p, 1.84 * _d.get("s", 1.0), _d.get("s", 1.0))
+    _p = mk("p%d" % _k, _d["tag"], _at, coat=tuple(_d["coat"]), hair=tuple(_d["hair"]) if _d.get("hair") else hair(_k), pants=tuple(_d.get("pants", (.2, .2, .3))), s=_d.get("s", 1.0), girl=bool(_d.get("girl")), skirt=tuple(_d.get("skirt", (.85, .2, .45))))
+    if _d.get("girl") and not RIGM: L.girl(_p, tuple(_d["hair"]) if _d.get("hair") else hair(_k), tuple(_d.get("skirt", (.85, .2, .45))), s=_d.get("s", 1.0))
+    if _d.get("crown"): C["crown%d" % _k] = L.crown(L.RIG["p%d" % _k]["head"], .62 * _d.get("s", 1.0), _d.get("s", 1.0)) if RIGM else L.crown(_p, 1.84 * _d.get("s", 1.0), _d.get("s", 1.0))
 if EP.get("fans"):   # public qui applaudit de chaque côté du tapis rouge
     _fl, _fx, _fy = EP["fans"]["at"]; _cc = [(.9, .3, .3), (.3, .6, .9), (.95, .8, .2), (.4, .8, .4), (.8, .4, .8), (.95, .55, .2), (.3, .85, .85)]
     for i in range(EP["fans"].get("n", 12)):
@@ -343,8 +348,11 @@ for si, s in enumerate(scenes):
         t_ = s["lift"] if not isinstance(s["lift"], bool) else 1.0
         kf(ARM, "rotation_euler", 1, (0, 0, 0), 'CONSTANT'); kf(ARM, "rotation_euler", f0 + int(t_ * FPS), (0, 0, 0), 'BEZIER')
         kf(ARM, "rotation_euler", f0 + int((t_ + 1.1) * FPS), (0, math.radians(-82), 0), 'BEZIER')
+_mayor_at()
+if RIGM:
+    exec(open(os.path.join(os.path.dirname(__file__), "anim_rig.py")).read())
 # idle bobbing
-for o in list(C.values()) + [mayor]:
+for o in ([] if RIGM else list(C.values()) + [mayor]):
     ph = random.randint(0, round(8 * SF))
     for f, z in ((1 + ph, 0), (1 + ph + round(4 * SF), .07), (1 + ph + round(8 * SF), 0)):
         o.location.z = z; o.keyframe_insert("location", frame=f, index=2)

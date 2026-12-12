@@ -995,3 +995,68 @@ def girl(par, hair_c, skirt_c, bow_c=(1, .3, .55), s=1.0):
     for sx in (-1, 1): sph(par, sx * .14 * s, .12 * s, 1.95 * s, .11 * s, bow_c, (1.3, .6, .9), seg=8)
     sph(par, 0, .12 * s, 1.95 * s, .06 * s, bow_c, seg=6)
     cyl(par, 0, 0, .5 * s, .5 * s, .38 * s, skirt_c, v=16)
+
+# ------------------------------------------------------------------ personnages articulés (squelette de pivots, membres arrondis)
+RIG = {}
+def _piv(name, par, loc):
+    e = root(name); e.parent = par; e.location = loc; return e
+def _limb(par, length, r, c, z0=0.0):
+    """membre arrondi qui descend du pivot : cylindre + sphères aux bouts"""
+    cyl(par, 0, 0, z0 - length, r, length, c, v=12); sph(par, 0, 0, z0, r * 1.02, c, seg=12); sph(par, 0, 0, z0 - length, r * .98, c, seg=12)
+def person_rig(name, coat=(.3, .5, .9), hair=(.2, .13, .08), skin=(.95, .73, .55), pants=(.15, .15, .25), hat=None,
+               number=None, tag=None, mayor=False, s=1.0, gk=False, girl=False, skirt=(.85, .2, .45), bow=(1, .3, .55), shoes=(.12, .1, .1)):
+    r = root(name); k = s; P = {}
+    hz = .95 * k   # hanches
+    for side, sx in (("L", -1), ("R", 1)):
+        lg_ = _piv(name + "_leg" + side, r, (sx * .17 * k, 0, hz)); P["leg" + side] = lg_
+        _limb(lg_, .78 * k, .13 * k, pants if not girl else skin)
+        sph(lg_, 0, -.09 * k, -.86 * k, .15 * k, shoes, (1, 1.5, .62), seg=12)
+    body = _piv(name + "_body", r, (0, 0, hz)); P["body"] = body
+    if mayor:
+        sph(body, 0, 0, .5 * k, .5 * k, coat, (1, .82, 1.05), seg=16)
+        sph(body, 0, -.4 * k, .62 * k, .07 * k, (1, .8, .1), seg=8)
+        for a in (-.18, -.09, 0, .09, .18): sph(body, a * k, -.41 * k, (.78 - abs(a) * .8) * k, .035 * k, (1, .8, .1), seg=6)
+    else:
+        sph(body, 0, 0, .42 * k, .36 * k, coat, (1, .72, 1.18), seg=16)
+        if girl: cyl(body, 0, 0, -.18 * k, .46 * k, .34 * k, skirt, v=16); sph(body, 0, 0, .12 * k, .38 * k, skirt, (1, .8, .35), seg=12)
+        else: sph(body, 0, 0, .05 * k, .3 * k, pants, (1.05, .85, .5), seg=12)
+    if number is not None: text(body, str(number), 0, -.29 * k, .5 * k, .32 * k, (1, 1, 1))
+    sw = .44 * k if mayor else .4 * k
+    for side, sx in (("L", -1), ("R", 1)):
+        a_ = _piv(name + "_arm" + side, body, (sx * sw, 0, .8 * k)); P["arm" + side] = a_
+        _limb(a_, .58 * k, .09 * k, coat); sph(a_, 0, 0, -.68 * k, .11 * k, skin, seg=12)
+    hd = _piv(name + "_head", body, (0, 0, .86 * k)); P["head"] = hd
+    hr = .33 * k if mayor else .3 * k; hc = hr + .06 * k
+    cyl(hd, 0, 0, -.04 * k, .1 * k, .12 * k, skin, v=10)
+    sph(hd, 0, 0, hc, hr, skin, seg=20)
+    for ex in (-.11, .11):   # yeux : blanc + pupille + reflet
+        sph(hd, ex * k, -hr * .86, hc + .05 * k, .075 * k, (1, 1, 1), (1, .55, 1.15), seg=12)
+        sph(hd, ex * k, -hr * .86 - .035 * k, hc + .04 * k, .042 * k, (.05, .04, .04), (1, .6, 1.1), seg=10)
+        sph(hd, (ex + .015) * k, -hr * .86 - .06 * k, hc + .07 * k, .013 * k, (1, 1, 1), seg=6)
+        sph(hd, ex * k, -hr * .8, hc + .16 * k, .05 * k, hair if not mayor else (.25, .14, .07), (1.4, .4, .35), seg=8)   # sourcils
+    sph(hd, 0, -hr * .93, hc - .02 * k, .05 * k, (skin[0] * .95, skin[1] * .8, skin[2] * .75), seg=10)   # nez
+    sph(hd, 0, -hr * .85, hc - .13 * k, .075 * k, (.55, .12, .14), (1.3, .35, .5), seg=10)   # bouche (sourire)
+    for ex in (-.17, .17): sph(hd, ex * k, -hr * .78, hc - .06 * k, .05 * k, (1, .55, .55), (1, .3, .7), seg=8)   # joues
+    if mayor:
+        sph(hd, -.08 * k, -hr * .92, hc - .07 * k, .07 * k, (.28, .16, .08), (1.4, .5, .55), seg=10); sph(hd, .08 * k, -hr * .92, hc - .07 * k, .07 * k, (.28, .16, .08), (1.4, .5, .55), seg=10)
+        cyl(hd, 0, 0, hc + hr * .72, .46 * k, .05 * k, (.06, .06, .08), v=20); cyl(hd, 0, 0, hc + hr * .72, .28 * k, .45 * k, (.06, .06, .08), v=20)
+        cyl(hd, 0, 0, hc + hr * .72 + .05 * k, .285 * k, .08 * k, (.8, .62, .1), v=20)
+        sph(hd, 0, .05 * k, hc + .06 * k, hr * 1.02, (.3, .18, .1), (1, .95, .7), seg=14)
+    elif hat == "santa":
+        sph(hd, 0, .02 * k, hc + .12 * k, hr * 1.04, (.85, .08, .1), (1, 1, .75), seg=14); cone4(hd, 0, .05 * k, hc + .25 * k, .4 * k, .4 * k, .5 * k, (.85, .08, .1))
+        sph(hd, 0, .05 * k, hc + .78 * k, .08 * k, (1, 1, 1), seg=8); cyl(hd, 0, 0, hc + .12 * k, hr * 1.06, .09 * k, (1, 1, 1), v=16)
+        sph(hd, 0, -hr * .7, hc - .2 * k, .26 * k, (1, 1, 1), (1, .6, 1), seg=12)
+    elif hat == "cap":
+        sph(hd, 0, .02 * k, hc + .08 * k, hr * 1.03, coat, (1, 1, .7), seg=14); box(hd, 0, -hr * .9, hc + .1 * k, .4 * k, .3 * k, .05 * k, coat)
+    else:
+        sph(hd, 0, .04 * k, hc + .07 * k, hr * 1.05, hair, (1, 1, .78), seg=14)
+        sph(hd, 0, -hr * .55, hc + .2 * k, hr * .7, hair, (1.25, .5, .45), seg=12)   # frange
+    if girl:
+        box(hd, 0, .16 * k, hc - .55 * k, .6 * k, .18 * k, .7 * k, hair, .7)
+        for sx in (-1, 1): box(hd, sx * .3 * k, .0, hc - .45 * k, .12 * k, .26 * k, .55 * k, hair, .7)
+        for sx in (-1, 1): sph(hd, sx * .15 * k, .14 * k, hc + .33 * k, .12 * k, bow, (1.3, .6, .9), seg=8)
+        sph(hd, 0, .14 * k, hc + .33 * k, .065 * k, bow, seg=6)
+        for ex in (-.11, .11): box(hd, (ex + (.04 if ex > 0 else -.04)) * k, -hr * .9, hc + .1 * k, .05 * k, .02 * k, .025 * k, (.05, .04, .04))   # cils
+    RIG[name] = P
+    if tag: nametag(r, tag, (3.0 if mayor else 2.45) * k)
+    return r

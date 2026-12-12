@@ -1,0 +1,211 @@
+{
+ "out_name": "petitbourg_test_anim",
+ "day": 15,
+ "date": "2026-12-12",
+ "rev": 1,
+ "rig": true,
+ "xmas": true,
+ "music": "jinglebells",
+ "music_vol": 0.18,
+ "mayor_at": [
+  "mairie",
+  0,
+  -4
+ ],
+ "people": [
+  {
+   "tag": "E'",
+   "coat": [
+    0.95,
+    0.5,
+    0.72
+   ],
+   "hair": [
+    0.3,
+    0.17,
+    0.08
+   ],
+   "girl": true,
+   "skirt": [
+    0.85,
+    0.2,
+    0.45
+   ],
+   "at": [
+    "mairie",
+    -2.2,
+    -17
+   ]
+  },
+  {
+   "tag": "T_59dk",
+   "coat": [
+    0.15,
+    0.4,
+    0.85
+   ],
+   "hair": [
+    0.08,
+    0.06,
+    0.05
+   ],
+   "pants": [
+    0.15,
+    0.15,
+    0.2
+   ],
+   "at": [
+    "mairie",
+    2.2,
+    -17
+   ]
+  }
+ ],
+ "fans": {
+  "at": [
+   "mairie",
+   0,
+   -9
+  ],
+  "n": 10
+ },
+ "scenes": [
+  {
+   "lines": [
+    "Bienvenue à Petitbourg ! Regardez bien : maintenant, ici, tout le monde bouge pour de vrai !"
+   ],
+   "acts": [
+    {
+     "who": "mayor",
+     "do": "walk",
+     "path": [
+      [
+       "mairie",
+       0,
+       -14
+      ]
+     ],
+     "t": [
+      0.3,
+      4.8
+     ]
+    },
+    {
+     "who": "mayor",
+     "do": "wave",
+     "t": [
+      5.0,
+      null
+     ],
+     "face": 0
+    },
+    {
+     "who": "p0",
+     "do": "walk",
+     "path": [
+      [
+       "mairie",
+       -2.2,
+       -19.5
+      ],
+      [
+       "mairie",
+       -1.5,
+       -16.5
+      ]
+     ],
+     "t": [
+      1.0,
+      4.5
+     ],
+     "face": 0
+    },
+    {
+     "who": "p1",
+     "do": "walk",
+     "path": [
+      [
+       "mairie",
+       2.2,
+       -19.5
+      ],
+      [
+       "mairie",
+       1.5,
+       -16.5
+      ]
+     ],
+     "t": [
+      1.2,
+      4.7
+     ],
+     "face": 0
+    }
+   ],
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 0,
+     "dy": -12,
+     "cz": 1.8,
+     "d0": 20,
+     "d1": 13,
+     "a0": -18,
+     "a1": -6,
+     "e0": 12,
+     "e1": 8,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "TEST : PERSONNAGES ANIMÉS",
+     "color": "red",
+     "y": 110,
+     "size": 54
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Et vous, habitants, applaudissez !"
+   ],
+   "acts": [
+    {
+     "who": "fans",
+     "do": "clap"
+    },
+    {
+     "who": "mayor",
+     "do": "talk"
+    },
+    {
+     "who": "p0",
+     "do": "wave"
+    },
+    {
+     "who": "p1",
+     "do": "cheer"
+    }
+   ],
+   "shots": [
+    {
+     "lot": "mairie",
+     "dx": 0,
+     "dy": -14,
+     "cz": 1.5,
+     "d0": 9,
+     "d1": 11,
+     "a0": 10,
+     "a1": -8,
+     "e0": 10,
+     "e1": 12,
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "description": "Test animation",
+ "pinned_comment": ""
+}
