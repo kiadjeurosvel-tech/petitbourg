@@ -1,0 +1,736 @@
+{
+ "sapin_vole": [
+  {
+   "file": "00_maire.mp3",
+   "who": "maire",
+   "text": "[shouting] Habitants ! Réveillez-vous ! Le sapin géant a DISPARU !",
+   "dur": 5.04
+  },
+  {
+   "file": "01_femme.mp3",
+   "who": "femme",
+   "text": "[gasps] Pas le sapin ! C'était le plus beau de toute la région !",
+   "dur": 4.48
+  },
+  {
+   "file": "02_maire.mp3",
+   "who": "maire",
+   "text": "[serious] Personne ne quitte la place. Je vais interroger chaque suspect.",
+   "dur": 4.0
+  },
+  {
+   "file": "03_homme.mp3",
+   "who": "homme",
+   "text": "[nervous] Moi ? J'étais au lit à vingt-deux heures, je le jure sur ma boulangerie !",
+   "dur": 4.56
+  },
+  {
+   "file": "04_fille.mp3",
+   "who": "fille",
+   "text": "Et moi je dormais… enfin, je regardais des vidéos sous la couette.",
+   "dur": 3.84
+  },
+  {
+   "file": "05_jeune.mp3",
+   "who": "jeune",
+   "text": "[defensive] Hé, ne me regardez pas comme ça ! Je déteste les sapins, ils piquent.",
+   "dur": 3.92
+  },
+  {
+   "file": "06_maire.mp3",
+   "who": "maire",
+   "text": "[suspicious] Justement… c'est louche. Mais attendez… ces traces dans la neige…",
+   "dur": 6.32
+  },
+  {
+   "file": "07_femme.mp3",
+   "who": "femme",
+   "text": "[whispers] Ce sont des traces de traîneau… et des sabots de rennes !",
+   "dur": 4.48
+  },
+  {
+   "file": "08_vieux.mp3",
+   "who": "vieux",
+   "text": "[laughs] Ho ho ho ! Désolé, mes amis ! Je l'ai juste emprunté pour m'entraîner à le décorer !",
+   "dur": 6.0
+  },
+  {
+   "file": "09_homme.mp3",
+   "who": "homme",
+   "text": "[relieved] Ouf… alors je ne suis plus suspect ? Je peux retourner faire mes croissants ?",
+   "dur": 4.96
+  },
+  {
+   "file": "10_vieux.mp3",
+   "who": "vieux",
+   "text": "[cheerful] Ce soir, il sera de retour sur la place, plus brillant que jamais !",
+   "dur": 4.16
+  },
+  {
+   "file": "11_maire.mp3",
+   "who": "maire",
+   "text": "[sighs] Le Père Noël… Tu avais deviné, toi ? Dis-le en commentaire !",
+   "dur": 4.8
+  }
+ ],
+ "maire_arrete": [
+  {
+   "file": "00_rival.mp3",
+   "who": "rival",
+   "text": "[firm] Monsieur le maire, ne bougez plus. Vous êtes en état d'arrestation !",
+   "dur": 2.96
+  },
+  {
+   "file": "01_maire.mp3",
+   "who": "maire",
+   "text": "[panicked] Moi ?! Mais enfin, qu'est-ce que j'ai fait ?",
+   "dur": 2.32
+  },
+  {
+   "file": "02_femme.mp3",
+   "who": "femme",
+   "text": "[gasps] Le maire ? Arrêté ? Devant toute la mairie ?",
+   "dur": 5.36
+  },
+  {
+   "file": "03_rival.mp3",
+   "who": "rival",
+   "text": "[reading] Vous n'avez pas payé vos propres impôts du village. Depuis trois ans.",
+   "dur": 3.36
+  },
+  {
+   "file": "04_maire.mp3",
+   "who": "maire",
+   "text": "[embarrassed] Ah… ça. Je pensais que le maire n'avait pas besoin de payer.",
+   "dur": 5.52
+  },
+  {
+   "file": "05_jeune.mp3",
+   "who": "jeune",
+   "text": "[laughs] Le maire en prison, c'est la meilleure nouvelle de l'année !",
+   "dur": 5.92
+  },
+  {
+   "file": "06_homme.mp3",
+   "who": "homme",
+   "text": "[protesting] Attendez ! Sans lui, qui va couper le ruban des nouvelles maisons ?",
+   "dur": 3.92
+  },
+  {
+   "file": "07_rival.mp3",
+   "who": "rival",
+   "text": "[cold] La loi est la loi. Sauf si les habitants décident de le pardonner.",
+   "dur": 3.36
+  },
+  {
+   "file": "08_femme.mp3",
+   "who": "femme",
+   "text": "[pleading] Monsieur l'agent, il a construit la patinoire, l'école, la boulangerie…",
+   "dur": 4.16
+  },
+  {
+   "file": "09_rival.mp3",
+   "who": "rival",
+   "text": "[unmoved] Et il a oublié de payer. Trois ans. Menottes, s'il vous plaît.",
+   "dur": 3.52
+  },
+  {
+   "file": "10_maire.mp3",
+   "who": "maire",
+   "text": "[desperate] Pas les menottes ! Pas devant les caméras !",
+   "dur": 2.16
+  },
+  {
+   "file": "11_maire.mp3",
+   "who": "maire",
+   "text": "[pleading] Habitants, mon avenir est entre vos mains. Prison ou pardon ? Votez en commentaire !",
+   "dur": 6.96
+  }
+ ],
+ "intrus_frontiere": [
+  {
+   "file": "00_homme.mp3",
+   "who": "homme",
+   "text": "[stern] Halte ! Douane de Petitbourg. Papiers, s'il vous plaît.",
+   "dur": 3.92
+  },
+  {
+   "file": "01_bizarre.mp3",
+   "who": "bizarre",
+   "text": "[hesitant] Euh… je n'ai pas de papiers. Je n'ai même pas de nom.",
+   "dur": 3.76
+  },
+  {
+   "file": "02_homme.mp3",
+   "who": "homme",
+   "text": "[suspicious] Pas de nom ? Tout le monde à Petitbourg a son nom au-dessus de la tête.",
+   "dur": 4.64
+  },
+  {
+   "file": "03_bizarre.mp3",
+   "who": "bizarre",
+   "text": "[sad] Je sais… je regarde vos vidéos depuis longtemps. Je rêve d'une petite maison ici.",
+   "dur": 5.6
+  },
+  {
+   "file": "04_homme.mp3",
+   "who": "homme",
+   "text": "Désolé. Pas de nom, pas d'entrée. C'est la loi du village.",
+   "dur": 3.04
+  },
+  {
+   "file": "05_bizarre.mp3",
+   "who": "bizarre",
+   "text": "[sobbing] Alors je vais rester seul… dans la neige…",
+   "dur": 3.92
+  },
+  {
+   "file": "06_maire.mp3",
+   "who": "maire",
+   "text": "[warm] Attendez ! Douanier, laissez-moi lui parler.",
+   "dur": 2.64
+  },
+  {
+   "file": "07_maire.mp3",
+   "who": "maire",
+   "text": "[kindly] Mon ami, c'est très simple : il suffit de t'abonner. Et ton nom apparaîtra au-dessus de ta tête.",
+   "dur": 5.68
+  },
+  {
+   "file": "08_homme.mp3",
+   "who": "homme",
+   "text": "[grumbling] Bon… s'il s'abonne, je le laisse passer. Mais je l'ai à l'œil.",
+   "dur": 5.36
+  },
+  {
+   "file": "09_bizarre.mp3",
+   "who": "bizarre",
+   "text": "[happy] Merci, monsieur le douanier ! Je serai le meilleur voisin du monde !",
+   "dur": 3.84
+  },
+  {
+   "file": "10_bizarre.mp3",
+   "who": "bizarre",
+   "text": "[excited] Vraiment ?! Alors l'intrus… c'est peut-être toi qui regardes cette vidéo !",
+   "dur": 6.88
+  }
+ ],
+ "nuit_eteinte": [
+  {
+   "file": "00_maire.mp3",
+   "who": "maire",
+   "text": "[worried] Une panne… la veille de Noël. Tout Petitbourg est plongé dans le noir.",
+   "dur": 6.0
+  },
+  {
+   "file": "01_femme.mp3",
+   "who": "femme",
+   "text": "[whispers] On ne voit plus rien… même pas l'étoile du sapin.",
+   "dur": 3.84
+  },
+  {
+   "file": "02_homme.mp3",
+   "who": "homme",
+   "text": "[frustrated] Et le dîner de Noël qui était dans le four… c'est fichu.",
+   "dur": 4.32
+  },
+  {
+   "file": "03_jeune.mp3",
+   "who": "jeune",
+   "text": "[scared] Il fait froid… et j'entends des bruits bizarres.",
+   "dur": 2.88
+  },
+  {
+   "file": "04_fille.mp3",
+   "who": "fille",
+   "text": "[softly] Attendez. Ne paniquez pas. J'ai une petite lampe dans ma poche.",
+   "dur": 3.36
+  },
+  {
+   "file": "05_fille.mp3",
+   "who": "fille",
+   "text": "[hopeful] Si chacun allume la sienne, une par une… on peut rallumer Petitbourg.",
+   "dur": 4.32
+  },
+  {
+   "file": "06_femme.mp3",
+   "who": "femme",
+   "text": "[moved] Elle a raison… j'allume la mienne.",
+   "dur": 2.56
+  },
+  {
+   "file": "07_maire.mp3",
+   "who": "maire",
+   "text": "[amazed] Regardez… une lumière, puis deux, puis dix… puis tout le village !",
+   "dur": 8.16
+  },
+  {
+   "file": "08_jeune.mp3",
+   "who": "jeune",
+   "text": "[relieved] Je n'ai plus peur… c'est encore plus beau qu'avant.",
+   "dur": 2.8
+  },
+  {
+   "file": "09_homme.mp3",
+   "who": "homme",
+   "text": "[laughing] Et le four remarche ! Le dîner est sauvé !",
+   "dur": 3.36
+  },
+  {
+   "file": "10_fille.mp3",
+   "who": "fille",
+   "text": "[proud] Vous voyez ? Ensemble, on brille plus fort.",
+   "dur": 2.8
+  },
+  {
+   "file": "11_maire.mp3",
+   "who": "maire",
+   "text": "[warmly] Il suffit d'une seule lumière pour commencer. Envoie cette vidéo à quelqu'un qui illumine ta vie.",
+   "dur": 6.72
+  }
+ ],
+ "jacuzzi_discorde": [
+  {
+   "file": "00_homme.mp3",
+   "who": "homme",
+   "text": "[annoyed] Hé ! C'est mon tour dans le jacuzzi ! J'attends depuis une heure dans le froid !",
+   "dur": 4.8
+  },
+  {
+   "file": "01_jeune.mp3",
+   "who": "jeune",
+   "text": "[mocking] Tu rêves ! J'étais là avant toi. Et l'eau est parfaite.",
+   "dur": 3.36
+  },
+  {
+   "file": "02_homme.mp3",
+   "who": "homme",
+   "text": "[angry] Tu y es depuis ce matin ! Tu ressembles à un pruneau !",
+   "dur": 3.52
+  },
+  {
+   "file": "03_jeune.mp3",
+   "who": "jeune",
+   "text": "[laughing] Un pruneau bien au chaud, au moins !",
+   "dur": 3.04
+  },
+  {
+   "file": "04_homme.mp3",
+   "who": "homme",
+   "text": "[shouting] Sors de là tout de suite !",
+   "dur": 1.44
+  },
+  {
+   "file": "05_femme.mp3",
+   "who": "femme",
+   "text": "[sighs] Ça recommence… chaque jour la même dispute.",
+   "dur": 4.32
+  },
+  {
+   "file": "06_maire.mp3",
+   "who": "maire",
+   "text": "[firmly] STOP ! Assez ! Le maire a une solution.",
+   "dur": 3.52
+  },
+  {
+   "file": "07_maire.mp3",
+   "who": "maire",
+   "text": "[proud] J'ai fait construire un toboggan géant… qui arrive directement dans le jacuzzi !",
+   "dur": 5.44
+  },
+  {
+   "file": "08_jeune.mp3",
+   "who": "jeune",
+   "text": "[excited] Wouhou ! Bon… d'accord… on partage !",
+   "dur": 3.28
+  },
+  {
+   "file": "09_homme.mp3",
+   "who": "homme",
+   "text": "[amused] Bon… un toboggan, c'est quand même génial. Pousse-toi, j'arrive !",
+   "dur": 4.56
+  },
+  {
+   "file": "10_femme.mp3",
+   "who": "femme",
+   "text": "[laughing] Attention en bas ! Ça va éclabousser tout le village !",
+   "dur": 3.76
+  },
+  {
+   "file": "11_maire.mp3",
+   "who": "maire",
+   "text": "Et toi, tu es team pruneau ou team toboggan ? Dis-le en commentaire !",
+   "dur": 4.08
+  }
+ ],
+ "ville_voisine": [
+  {
+   "file": "00_rival.mp3",
+   "who": "rival",
+   "text": "[arrogant] Bonjour, petit village. Je suis le maire de Grandeville, la ville d'à côté.",
+   "dur": 4.08
+  },
+  {
+   "file": "01_maire.mp3",
+   "who": "maire",
+   "text": "[cautious] Bienvenue. Que nous vaut cette visite ?",
+   "dur": 2.64
+  },
+  {
+   "file": "02_rival.mp3",
+   "who": "rival",
+   "text": "[smug] Je viens faire une offre. Je rachète Petitbourg. Un million. Tout de suite.",
+   "dur": 5.44
+  },
+  {
+   "file": "03_femme.mp3",
+   "who": "femme",
+   "text": "[gasps] Un million ?!",
+   "dur": 2.32
+  },
+  {
+   "file": "04_homme.mp3",
+   "who": "homme",
+   "text": "[tempted] Avec un million, on pourrait construire une piscine géante…",
+   "dur": 5.28
+  },
+  {
+   "file": "05_maire.mp3",
+   "who": "maire",
+   "text": "[firm] Silence. Petitbourg n'est pas à vendre. Ni pour un million, ni pour mille millions.",
+   "dur": 7.2
+  },
+  {
+   "file": "06_maire.mp3",
+   "who": "maire",
+   "text": "[proud] Ce village a été construit par ses habitants, un abonné à la fois. Ils valent bien plus que ça.",
+   "dur": 5.76
+  },
+  {
+   "file": "07_rival.mp3",
+   "who": "rival",
+   "text": "[cold] Très bien. Alors préparez-vous… ce sera la guerre des villages.",
+   "dur": 5.28
+  },
+  {
+   "file": "08_jeune.mp3",
+   "who": "jeune",
+   "text": "[fired up] Personne ne touche à notre village !",
+   "dur": 2.64
+  },
+  {
+   "file": "09_femme.mp3",
+   "who": "femme",
+   "text": "[proud] Petitbourg ne se vend pas, il se défend !",
+   "dur": 2.8
+  },
+  {
+   "file": "10_rival.mp3",
+   "who": "rival",
+   "text": "[threatening] Rira bien qui rira le dernier… On se reverra.",
+   "dur": 3.36
+  },
+  {
+   "file": "11_maire.mp3",
+   "who": "maire",
+   "text": "[determined] Habitants, on se bat ? Écrivez « on se bat » en commentaire !",
+   "dur": 4.24
+  }
+ ],
+ "tresor_mairie": [
+  {
+   "file": "00_homme.mp3",
+   "who": "homme",
+   "text": "[excited] Monsieur le maire ! En creusant pour les travaux, on a trouvé un coffre sous la mairie !",
+   "dur": 4.64
+  },
+  {
+   "file": "01_maire.mp3",
+   "who": "maire",
+   "text": "[curious] Un coffre ? Sous MA mairie ? Ouvrez-le… mais doucement.",
+   "dur": 5.12
+  },
+  {
+   "file": "02_femme.mp3",
+   "who": "femme",
+   "text": "[whispers] Il y a peut-être de l'or… ou des bijoux…",
+   "dur": 4.4
+  },
+  {
+   "file": "03_jeune.mp3",
+   "who": "jeune",
+   "text": "[greedy] Ou des billets ! Je prends ma part, hein !",
+   "dur": 2.24
+  },
+  {
+   "file": "04_homme.mp3",
+   "who": "homme",
+   "text": "[struggling] Il est lourd… le cadenas résiste… presque… ça y est !",
+   "dur": 6.0
+  },
+  {
+   "file": "05_maire.mp3",
+   "who": "maire",
+   "text": "[surprised] Ce sont… des cartes. Des centaines de petites cartes.",
+   "dur": 5.84
+  },
+  {
+   "file": "06_femme.mp3",
+   "who": "femme",
+   "text": "[reading, moved] Il y a un nom sur chacune… ce sont les noms de tous nos abonnés.",
+   "dur": 5.04
+  },
+  {
+   "file": "07_maire.mp3",
+   "who": "maire",
+   "text": "[touched] Depuis le premier jour… chaque personne qui a rejoint Petitbourg.",
+   "dur": 4.0
+  },
+  {
+   "file": "08_jeune.mp3",
+   "who": "jeune",
+   "text": "[disappointed] Pas d'or ? Même pas un petit billet ?",
+   "dur": 2.72
+  },
+  {
+   "file": "09_maire.mp3",
+   "who": "maire",
+   "text": "[laughing] Mieux que de l'or, mon garçon. Une famille de plusieurs milliers de personnes.",
+   "dur": 6.16
+  },
+  {
+   "file": "10_maire.mp3",
+   "who": "maire",
+   "text": "[warmly] Le vrai trésor de Petitbourg, c'est vous. Ton nom est dans le coffre ? Abonne-toi !",
+   "dur": 6.72
+  }
+ ],
+ "maire_demissionne": [
+  {
+   "file": "00_maire.mp3",
+   "who": "maire",
+   "text": "[serious, emotional] Habitants… merci d'être venus. J'ai une annonce très difficile à faire.",
+   "dur": 6.4
+  },
+  {
+   "file": "01_femme.mp3",
+   "who": "femme",
+   "text": "[worried] Oh non… il a l'air triste. Il va partir ?",
+   "dur": 3.84
+  },
+  {
+   "file": "02_homme.mp3",
+   "who": "homme",
+   "text": "[anxious] Ne me dites pas qu'il est malade…",
+   "dur": 2.08
+  },
+  {
+   "file": "03_maire.mp3",
+   "who": "maire",
+   "text": "[sighs] Après des années de service… j'ai pris ma décision.",
+   "dur": 4.16
+  },
+  {
+   "file": "04_maire.mp3",
+   "who": "maire",
+   "text": "[pause] Je démissionne.",
+   "dur": 2.32
+  },
+  {
+   "file": "05_jeune.mp3",
+   "who": "jeune",
+   "text": "[shocked] QUOI ?! Mais qui va diriger Petitbourg ?",
+   "dur": 2.4
+  },
+  {
+   "file": "06_femme.mp3",
+   "who": "femme",
+   "text": "[crying] Ce n'est pas possible…",
+   "dur": 1.36
+  },
+  {
+   "file": "07_maire.mp3",
+   "who": "maire",
+   "text": "[cheerful] Je démissionne… de mon poste d'arbitre de basket ! Je me suis trompé à chaque match !",
+   "dur": 5.36
+  },
+  {
+   "file": "08_jeune.mp3",
+   "who": "jeune",
+   "text": "[laughs] Tu nous as fait une peur bleue !",
+   "dur": 2.8
+  },
+  {
+   "file": "09_homme.mp3",
+   "who": "homme",
+   "text": "[relieved] Ouf ! Moi je disais toujours qu'il sifflait n'importe quoi.",
+   "dur": 3.28
+  },
+  {
+   "file": "10_femme.mp3",
+   "who": "femme",
+   "text": "[laughing] Le dernier match, il a sifflé un but… pour l'équipe qui n'était même pas sur le terrain !",
+   "dur": 5.12
+  },
+  {
+   "file": "11_maire.mp3",
+   "who": "maire",
+   "text": "[embarrassed] Bon, bon… on ne va pas en parler toute la journée.",
+   "dur": 4.08
+  },
+  {
+   "file": "12_maire.mp3",
+   "who": "maire",
+   "text": "[laughing] Je reste votre maire ! Abonne-toi pour ne rater aucune annonce.",
+   "dur": 4.08
+  }
+ ],
+ "dernier_habitant": [
+  {
+   "file": "00_jeune.mp3",
+   "who": "jeune",
+   "text": "[yawning] Bonjour, Petitbourg ! Quelle belle matinée… hein ?",
+   "dur": 4.0
+  },
+  {
+   "file": "01_jeune.mp3",
+   "who": "jeune",
+   "text": "[confused] Bonjour ? Il y a quelqu'un ? La boulangerie est fermée…",
+   "dur": 4.08
+  },
+  {
+   "file": "02_jeune.mp3",
+   "who": "jeune",
+   "text": "[worried] La mairie est vide… la patinoire aussi… même le Père Noël n'est pas là.",
+   "dur": 5.28
+  },
+  {
+   "file": "03_jeune.mp3",
+   "who": "jeune",
+   "text": "[scared, whispering] Où sont passés tout le monde ? Je suis le dernier habitant ?",
+   "dur": 3.84
+  },
+  {
+   "file": "04_jeune.mp3",
+   "who": "jeune",
+   "text": "[trembling] J'entends des chuchotements… derrière le grand sapin…",
+   "dur": 3.36
+  },
+  {
+   "file": "05_maire.mp3",
+   "who": "maire",
+   "text": "[shouting] SURPRISE !",
+   "dur": 2.08
+  },
+  {
+   "file": "06_femme.mp3",
+   "who": "femme",
+   "text": "[excited] Joyeux anniversaire, Petitbourg !",
+   "dur": 2.0
+  },
+  {
+   "file": "07_homme.mp3",
+   "who": "homme",
+   "text": "[laughing] Tu aurais dû voir ta tête !",
+   "dur": 2.24
+  },
+  {
+   "file": "08_jeune.mp3",
+   "who": "jeune",
+   "text": "[emotional] Vous avez fait tout ça… pour moi ? Pour nous ?",
+   "dur": 3.76
+  },
+  {
+   "file": "09_femme.mp3",
+   "who": "femme",
+   "text": "[warmly] Bien sûr ! Sans habitants, il n'y a pas de village.",
+   "dur": 3.28
+  },
+  {
+   "file": "10_homme.mp3",
+   "who": "homme",
+   "text": "[cheerful] Allez, gâteau pour tout le monde ! Même pour le Père Noël !",
+   "dur": 3.28
+  },
+  {
+   "file": "11_maire.mp3",
+   "who": "maire",
+   "text": "[warmly] Aujourd'hui, le village fête tous ses habitants. Et toi aussi, tu en fais partie. Abonne-toi !",
+   "dur": 6.88
+  }
+ ],
+ "chalet_hante": [
+  {
+   "file": "00_fille.mp3",
+   "who": "fille",
+   "text": "[scared, whispering] Monsieur le maire… il y a des lumières dans mon chalet, la nuit. Et des bruits.",
+   "dur": 4.64
+  },
+  {
+   "file": "01_maire.mp3",
+   "who": "maire",
+   "text": "[nervous] Des bruits ? Bon… je suis le maire. J'y vais. Avec ma lampe torche.",
+   "dur": 5.84
+  },
+  {
+   "file": "02_femme.mp3",
+   "who": "femme",
+   "text": "[worried] Soyez prudent, monsieur le maire !",
+   "dur": 1.84
+  },
+  {
+   "file": "03_maire.mp3",
+   "who": "maire",
+   "text": "[whispers] La porte grince… Il y a quelqu'un ? Attention, je suis armé… d'une lampe.",
+   "dur": 7.44
+  },
+  {
+   "file": "04_maire.mp3",
+   "who": "maire",
+   "text": "[terrified] J'entends respirer… ça vient du jacuzzi…",
+   "dur": 3.28
+  },
+  {
+   "file": "05_vieux.mp3",
+   "who": "vieux",
+   "text": "[snoring, then waking] Hmmm… quoi ? Ho ho… Oups.",
+   "dur": 3.52
+  },
+  {
+   "file": "06_maire.mp3",
+   "who": "maire",
+   "text": "[shocked] Le Père Noël ?! Dans le jacuzzi d'E' ?!",
+   "dur": 3.2
+  },
+  {
+   "file": "07_vieux.mp3",
+   "who": "vieux",
+   "text": "[laughs] Une petite sieste bien au chaud avant la grande tournée !",
+   "dur": 4.0
+  },
+  {
+   "file": "08_fille.mp3",
+   "who": "fille",
+   "text": "[relieved, laughing] Alors mon chalet n'est pas hanté… il est juste très confortable !",
+   "dur": 3.6
+  },
+  {
+   "file": "09_maire.mp3",
+   "who": "maire",
+   "text": "[relieved] Ouf… mon cœur. Père Noël, la prochaine fois, prévenez-nous !",
+   "dur": 4.64
+  },
+  {
+   "file": "10_vieux.mp3",
+   "who": "vieux",
+   "text": "[mischievous] Promis… mais je garde le peignoir.",
+   "dur": 2.48
+  },
+  {
+   "file": "11_maire.mp3",
+   "who": "maire",
+   "text": "Et toi, tu aurais eu peur ? Commente !",
+   "dur": 2.8
+  }
+ ]
+}
