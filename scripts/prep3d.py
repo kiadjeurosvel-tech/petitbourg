@@ -21,9 +21,9 @@ mp3 = out + "/voice.mp3"; cache = os.path.join(ROOT, "episodes", "voice_cache", 
 TALK = []
 if DLG is not None:
     import subprocess as _sp
-    LEAD, TAIL, MIN = .6, 2.4, float(ep.get("min_dur", 56))
+    LEAD, TAIL, MIN = .6, 2.4, float(ep.get("min_dur", 57))
     ds = [DLG[s.get("line", i)]["dur"] for i, s in enumerate(scenes)]
-    gap = max(.45, min(1.3, (MIN - LEAD - TAIL - sum(ds)) / max(1, len(ds) - 1)))
+    gap = max(.45, min(1.8, (MIN - LEAD - TAIL - sum(ds)) / max(1, len(ds) - 1)))
     lst = open(out + "/concat.txt", "w"); t = LEAD; starts = []; _sil = {}
     def _silence(d):
         f_ = out + "/sil_%d.wav" % int(d * 1000)

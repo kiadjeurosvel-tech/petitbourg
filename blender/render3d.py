@@ -275,9 +275,9 @@ if EP.get("empty"):   # village vide : seuls le maire et les acteurs de l'épiso
             for q_ in [o_] + list(o_.children_recursive): q_.hide_render = True; q_.hide_viewport = True
 # --- NUIT : lune, village sombre ; "lights_on" sur une scène = tout se rallume ; "torch" = lampe torche
 if EP.get("night"):
-    sun.energy = .55; sun.color = (.55, .65, 1); w.node_tree.nodes["Background"].inputs[0].default_value = (.03, .05, .16, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .35
+    sun.energy = float(EP.get("moon", .55)); sun.color = (.6, .7, 1); w.node_tree.nodes["Background"].inputs[0].default_value = (.04, .07, .2, 1); w.node_tree.nodes["Background"].inputs[1].default_value = float(EP.get("night_sky", .35))
     for _c in EP.get("torch", []):
-        _ld = bpy.data.lights.new("torch_" + _c, 'SPOT'); _ld.energy = 900; _ld.spot_size = math.radians(40); _ld.color = (1, .92, .7)
+        _ld = bpy.data.lights.new("torch_" + _c, 'SPOT'); _ld.energy = 2200; _ld.spot_size = math.radians(40); _ld.color = (1, .92, .7)
         _lo = bpy.data.objects.new("torch_" + _c, _ld); sc.collection.objects.link(_lo); _lo.parent = C.get(_c, mayor) if _c != "mayor" else mayor
         _lo.location = (.4, -.6, 1.6); _lo.rotation_euler = (math.radians(80), 0, 0)
     for _c in EP.get("lamps", []):   # petite lampe dans la main

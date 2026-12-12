@@ -49,6 +49,11 @@ for k, e in enumerate(ev):
 mix.append("".join(parts) + f"amix=inputs={len(parts)}:duration=longest:normalize=0,alimiter=limit=0.95[a]")
 f += mix
 
+OUT_X = float(os.environ.get("PB_OUTRO", "0"))   # prolonge la fin (dernière image + fondu) pour atteindre la durée minimale
+if OUT_X > 0:
+    f = [x.replace("format=yuv420p[v]", f"format=yuv420p,tpad=stop_mode=clone:stop_duration={OUT_X},fade=t=out:st={dur + OUT_X - 1.2:.2f}:d=1.2[v]") if x.endswith("format=yuv420p[v]") else x for x in f]
+    f = [x.replace("alimiter=limit=0.95[a]", f"alimiter=limit=0.95,apad=pad_dur={OUT_X},afade=t=out:st={dur + OUT_X - 1.5:.2f}:d=1.5[a]") for x in f]
+    dur += OUT_X
 cmd += ["-filter_complex", ";".join(f), "-map", "[v]", "-map", "[a]", "-t", f"{dur:.2f}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-r", str(ofps), "-c:a", "aac", "-b:a", "160k", out]
 subprocess.run(cmd, check=True)

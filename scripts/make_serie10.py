@@ -68,7 +68,7 @@ EPS[5] = dict(lot="chalet_live", extra=[dict(CHALET, kw={"label": "CHALET DU VIL
      1: dict(shots=[close("chalet_live", 9.6, -3.8, 6, 4.6, 15, 1.2)]), 3: dict(shots=[close("chalet_live", 9.6, -3.8, 5.5, 4.4, -12, 1.2)]),
      2: dict(overlays=[label("UN PRUNEAU ?!", "orange")]),
      6: dict(acts=[{"who": "mayor", "do": "walk", "path": [["chalet_live", 4.2, -11]], "t": [0, 2.6], "face": 10}], shots=[wide("chalet_live", dx=3, dy=-11, d0=15, d1=10, a0=-20, a1=-8, e0=10, e1=7, cz=1.8)]),
-     7: dict(new=["toboggan"], shots=[wide("chalet_live", dx=14, dy=-2, d0=30, d1=22, a0=-30, a1=-15, e0=18, e1=12, cz=4)], overlays=[label("TOBOGGAN GÉANT !", "green")]),
+     7: dict(new=["toboggan"], shots=[wide("chalet_live", dx=13, dy=-1, d0=30, d1=24, a0=12, a1=22, e0=24, e1=18, cz=4)], overlays=[label("TOBOGGAN GÉANT !", "green")]),
      8: dict(shots=[close("chalet_live", 9.6, -3.8, 6, 4.6, 15, 1.2)], acts=[{"who": "p1", "do": "cheer"}]),
      11: dict(overlays=[label("TEAM PRUNEAU OU TEAM TOBOGGAN ?", "gold", 44)], shots=[close("chalet_live", 4.2, -11, 7, 5.4, 10, 2.0)])},
  desc="Deux voisins se battent pour le jacuzzi… le maire a une idée de génie 🛝 #petitbourg #village #jacuzzi #pourtoi", pin="Team pruneau 🫐 ou team toboggan 🛝 ?")
@@ -108,14 +108,14 @@ EPS[9] = dict(lot="sapin", empty=True, cast={"jeune": "p0", "maire": "mayor", "f
  sc={0: dict(acts=[{"who": "p0", "do": "tp", "path": [["boul", 0, -16]]}, {"who": "p0", "do": "walk", "path": [["boul", 0, -18.5]], "t": [0.4, 3.2]}], shots=[wide("boul", dy=-14, d0=20, d1=12, e0=12, e1=8, cz=1.8)], overlays=[badge("OÙ SONT LES HABITANTS ?", "dark", 54)]),
      1: dict(shots=[close("boul", 0, -18.5, 6.5, 5, 20, 1.8)]),
      2: dict(acts=[{"who": "p0", "do": "tp", "path": [["mairie", 3, -16]]}, {"who": "p0", "do": "walk", "path": [["mairie", 0, -19]], "t": [0.3, 3.4], "face": 0}], shots=[wide("mairie", dy=-16, d0=22, d1=14, e0=12, e1=8)]),
-     3: dict(acts=[{"who": "p0", "do": "tp", "path": [["sapin", -3, -24]]}, {"who": "p0", "do": "walk", "path": [["sapin", 0, -20.5]], "t": [0.2, 3.0], "face": 0}], shots=[close("sapin", 0, -20.5, 7, 5, 0, 1.8)]),
+     3: dict(acts=[{"who": "p0", "do": "tp", "path": [["sapin", -3, -24]]}, {"who": "p0", "do": "walk", "path": [["sapin", -1, -21.5]], "t": [0.2, 3.0], "face": 0}], shots=[wide("sapin", dx=-2, dy=-22.5, d0=12, d1=9, a0=-20, a1=-8, e0=10, e1=7, cz=1.8)]),
      4: dict(shots=[wide("sapin", dy=-17, d0=12, d1=9, a0=20, a1=10, e0=8, e1=6, cz=2)]),
      5: dict(show=["mayor", "p1", "p2", "@crowd"], shots=[wide("sapin", dy=-15, d0=16, d1=20, a0=-5, a1=5, e0=10, e1=12, cz=2)], acts=[{"who": ["mayor", "p1", "p2"], "do": "cheer"}, {"who": "crowd", "do": "cheer"}], overlays=[badge("SURPRISE !", "gold", 80)]),
      6: dict(acts=[{"who": "crowd", "do": "clap"}]),
-     11: dict(overlays=[label("TU FAIS PARTIE DU VILLAGE", "gold", 48)], shots=[close("sapin", 0, -15.8, 7, 5.4, -8, 2.0)])},
+     11: dict(overlays=[label("TU FAIS PARTIE DU VILLAGE", "gold", 48)], shots=[wide("sapin", dx=0, dy=-17, d0=14, d1=18, a0=25, a1=35, e0=20, e1=24, cz=2)])},
  desc="Un matin, tout Petitbourg a disparu… sauf un habitant 😨 #petitbourg #village #surprise #pourtoi", pin="Tu aurais fait quoi à sa place ? 👇")
 # 10 --------------------------------------------------------------- Le chalet hanté
-EPS[10] = dict(lot="chalet_live", night=True, torch=["mayor"], extra=[dict(CHALET, kw={"label": "CHALET D'E'"})],
+EPS[10] = dict(lot="chalet_live", night=True, moon=1.3, night_sky=.6, torch=["mayor"], extra=[dict(CHALET, kw={"label": "CHALET D'E'"})],
  cast={"fille": "p0", "maire": "mayor", "femme": "p1", "vieux": "p2"}, people=[("e", -4, -15), ("chloe", -6.8, -15.6), ("santa", 10, -3.8)], mayor_at=[-1.4, -14.4],
  acts_all=[{"who": "p2", "do": "sit"}], hide0=["p2"],
  sc={0: dict(shots=[wide("chalet_live", dy=-8, d0=28, d1=16, e0=14, e1=9, cz=3)], overlays=[badge("LE CHALET HANTÉ ?", "dark", 58)]),
@@ -140,7 +140,7 @@ for e in D["episodes"]:
           "dialogue": e["slug"], "min_dur": 56, "cast": X["cast"], "subcol": SUB, "music": "jinglebells", "music_vol": 0.1,
           "mayor_at": [L] + X["mayor_at"], "people": ppl, "scenes": sc, "description": X["desc"], "pinned_comment": X["pin"],
           "highlight": ["petitbourg", "maire", "père", "noël", "abonne-toi", "commentaire"]}
-    for k in ("crowd", "crowd_at", "night", "torch", "lamps", "empty", "fans", "acts_all"):
+    for k in ("moon", "night_sky", "crowd", "crowd_at", "night", "torch", "lamps", "empty", "fans", "acts_all"):
         if k in X: ep[k] = X[k]
     if "extra" in X: ep["lots_extra"] = X["extra"]
     json.dump(ep, open("episodes/s3d_serie10_%02d.json" % n, "w"), ensure_ascii=False, indent=1)

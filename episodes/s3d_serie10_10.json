@@ -359,6 +359,8 @@
   "abonne-toi",
   "commentaire"
  ],
+ "moon": 1.3,
+ "night_sky": 0.6,
  "night": true,
  "torch": [
   "mayor"
