@@ -1,0 +1,33 @@
+name: Remontage (images d'un rendu existant)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "id du rendu s3d dont on reprend les images", required: true }
+      files: { description: "épisodes (séparés par espace)", required: true }
+permissions: { contents: write, actions: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { files: "${{ steps.p.outputs.files }}" }
+    steps:
+      - id: p
+        run: echo "files=$(python3 -c "import json,sys;print(json.dumps(sys.argv[1].split()))" "${{ inputs.files }}")" >> $GITHUB_OUTPUT
+  remux:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { file: "${{ fromJson(needs.plan.outputs.files) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q --break-system-packages pillow numpy || pip install -q pillow numpy
+      - id: n
+        run: echo "name=$(basename ${{ matrix.file }} .json)" >> $GITHUB_OUTPUT
+      - run: python3 scripts/prep3d.py ${{ matrix.file }} work
+      - uses: actions/download-artifact@v4
+        with: { pattern: "fr-${{ steps.n.outputs.name }}-*", path: fr, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ls fr | wc -l
+          N=$(python3 -c "import json;print(json.load(open('${{ matrix.file }}'))['out_name'])")
+          python3 scripts/mux3d.py work fr $N.mp4
+          gh release delete "$N" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$N" $N.mp4 --title "$N" --notes-file work/description.txt

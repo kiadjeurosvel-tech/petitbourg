@@ -27,12 +27,14 @@ if DLG is not None:
     lst = open(out + "/concat.txt", "w"); t = LEAD; starts = []; _sil = {}
     def _silence(d):
         f_ = out + "/sil_%d.wav" % int(d * 1000)
-        if f_ not in _sil: _sp.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "%.3f" % d, f_], check=True); _sil[f_] = 1
+        if f_ not in _sil: _sp.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "%.3f" % d, "-c:a", "pcm_s16le", f_], check=True); _sil[f_] = 1
         return f_
     lst.write("file '%s'\n" % os.path.abspath(_silence(LEAD)))
     for i, s in enumerate(scenes):
         L_ = DLG[s.get("line", i)]; d_ = ds[i]; txt = s["lines"][0]
-        lst.write("file '%s'\n" % os.path.abspath(os.path.join(ROOT, "episodes", "dialogues", "audio", ep["dialogue"], L_["file"])))
+        _w = out + "/line_%02d.wav" % i   # mp3 -> wav : le concat ne mélange pas les formats (sinon bruit de gravier)
+        _sp.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(ROOT, "episodes", "dialogues", "audio", ep["dialogue"], L_["file"]), "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", _w], check=True)
+        lst.write("file '%s'\n" % os.path.abspath(_w))
         starts += [t + .05 + (d_ - .2) * k / max(1, len(txt)) for k in range(len(txt))] + [t + d_]
         TALK.append({"who": L_["who"], "t0": round(t, 3), "t1": round(t + d_, 3)})
         t += d_
