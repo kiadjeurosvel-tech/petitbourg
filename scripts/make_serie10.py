@@ -4,7 +4,7 @@ D = json.load(open("episodes/dialogues/serie10.json"))
 LOOK = {
  "chloe": dict(tag="Chloé", coat=[.95, .45, .2], hair=[.85, .65, .25], girl=True, skirt=[.1, .6, .6]),
  "bernard": dict(tag="Bernard", coat=[.95, .78, .4], hair=[.35, .22, .12], pants=[.3, .25, .2]),
- "leo": dict(tag="Léo", coat=[.2, .7, .4], hair=[.06, .05, .05], pants=[.15, .2, .35]),
+ "leo": dict(tag="Léo", coat=[.85, .22, .2], hair=[.06, .05, .05], pants=[.15, .2, .35]),
  "lili": dict(tag="Lili", coat=[.7, .5, .95], hair=[.4, .22, .1], girl=True, skirt=[.5, .25, .75]),
  "e": dict(tag="E'", coat=[.95, .5, .72], hair=[.3, .17, .08], girl=True, skirt=[.85, .2, .45]),
  "santa": dict(tag="PÈRE NOËL", coat=[.85, .08, .1], hair=[1, 1, 1], pants=[.85, .08, .1], hat="santa", s=1.12),
@@ -15,7 +15,7 @@ LOOK = {
 }
 SUB = {"maire": [255, 255, 255], "femme": [255, 175, 95], "homme": [255, 220, 130], "fille": [255, 165, 225], "jeune": [150, 235, 165], "vieux": [255, 130, 130], "rival": [175, 195, 255], "bizarre": [210, 210, 210]}
 def wide(lot, dx=0, dy=-16, d0=24, d1=16, a0=-14, a1=-4, e0=12, e1=8, cz=2.2): return {"lot": lot, "dx": dx, "dy": dy, "cz": cz, "d0": d0, "d1": d1, "a0": a0, "a1": a1, "e0": e0, "e1": e1, "w": 1}
-def close(lot, dx, dy, d0=6.5, d1=5, a=15, cz=1.8): return {"lot": lot, "dx": dx, "dy": dy, "cz": cz, "d0": d0, "d1": d1, "a0": a, "a1": a * .4, "e0": 9, "e1": 6, "w": 1}
+def close(lot, dx, dy, d0=6.5, d1=5, a=15, cz=1.8): return {"lot": lot, "dx": dx, "dy": dy, "cz": cz + .15, "d0": d0 + .6, "d1": d1 + .6, "a0": a, "a1": a * .4, "e0": 9, "e1": 6, "w": 1}
 def badge(t, c="red", size=58): return {"type": "badge", "text": t, "color": c, "y": 120, "size": size}
 def label(t, c="gold", size=54): return {"type": "label", "text": t, "color": c, "y": 120, "size": size}
 CHALET = {"key": "chalet_live", "fn": "chalet_noel", "i": -4, "j": -2}
@@ -24,7 +24,7 @@ EPS = {}
 EPS[1] = dict(lot="sapin", cast={"maire": "mayor", "femme": "p0", "homme": "p1", "fille": "p2", "jeune": "p3", "vieux": "p4"},
  people=[("chloe", -3.6, -17), ("bernard", 3.6, -17), ("lili", -6.8, -18.6), ("leo", 6.8, -18.6), ("santa", -13, -24)], mayor_at=[0, -15],
  crowd=True, crowd_at="sapin",
- sc={0: dict(shots=[wide("sapin", dy=-12, d0=30, d1=19, e0=16, e1=10)], overlays=[badge("LE SAPIN A DISPARU !")], new=["sapin"][:0]),
+ sc={0: dict(shots=[wide("sapin", dy=-16, d0=22, d1=13, e0=12, e1=8)], overlays=[badge("LE SAPIN A DISPARU !")]),
      6: dict(overlays=[label("DES TRACES DANS LA NEIGE…", "blue", 48)]),
      7: dict(shots=[wide("sapin", dy=-20, d0=12, d1=9, a0=-30, a1=-15, e0=22, e1=16, cz=.5)]),
      8: dict(show=["p4"], acts=[{"who": "p4", "do": "walk", "path": [["sapin", -2.6, -20]], "t": [0.2, 2.6], "face": 0}],
@@ -87,8 +87,8 @@ EPS[6] = dict(lot="mairie", crowd=True, cast={"rival": "p0", "maire": "mayor", "
 EPS[7] = dict(lot="mairie", extra=[{"key": "coffre", "fn": "coffre", "i": 0, "j": 4, "kw": {"dx": 0, "dy": -14}}, {"key": "cartes", "fn": "cartes", "i": 0, "j": 4, "kw": {"dx": 0, "dy": -14}}],
  cast={"homme": "p0", "maire": "mayor", "femme": "p1", "jeune": "p2"}, people=[("bernard", 2.6, -15.8), ("chloe", -4.6, -17.6), ("leo", 4.9, -17.2)], mayor_at=[-2.2, -16.6],
  sc={0: dict(shots=[wide("mairie", dy=-14, d0=22, d1=12, e0=16, e1=10, cz=1.5)], overlays=[badge("UN COFFRE SOUS LA MAIRIE !")]),
-     4: dict(shots=[close("mairie", 0, -14, 6, 4.2, 20, 1.2)]),
-     5: dict(new=["cartes"], shots=[close("mairie", 0, -14, 5, 3.8, -15, 1.6)]),
+     4: dict(shots=[close("mairie", 0, -14, 8, 6.5, 20, 1.3)]),
+     5: dict(new=["cartes"], shots=[close("mairie", 0, -14, 7.5, 6, -15, 1.4)]),
      6: dict(overlays=[label("LES NOMS DE TOUS NOS ABONNÉS", "gold", 46)]),
      10: dict(overlays=[label("TON NOM EST DANS LE COFFRE ?", "gold", 48)])},
  desc="On a trouvé un coffre sous la mairie de Petitbourg… et ce qu'il y a dedans 🥹 #petitbourg #village #tresor #pourtoi", pin="Ton nom est dans le coffre ? 👇")

@@ -281,8 +281,8 @@ if EP.get("night"):
         _lo = bpy.data.objects.new("torch_" + _c, _ld); sc.collection.objects.link(_lo); _lo.parent = C.get(_c, mayor) if _c != "mayor" else mayor
         _lo.location = (.4, -.6, 1.6); _lo.rotation_euler = (math.radians(80), 0, 0)
     for _c in EP.get("lamps", []):   # petite lampe dans la main
-        _hand = L.RIG[_c]["armR"] if _c in L.RIG else (C.get(_c) or mayor); L.glow(_hand, 0, -.12, -.72, .12, (1, .85, .45), 25)
-        _pl = bpy.data.lights.new("lamp_" + _c, 'POINT'); _pl.energy = 60; _pl.color = (1, .8, .5); _po = bpy.data.objects.new("lamp_" + _c, _pl); sc.collection.objects.link(_po); _po.parent = _hand; _po.location = (0, -.3, -.7)
+        _hand = L.RIG[_c]["armR"] if _c in L.RIG else (C.get(_c) or mayor); L.glow(_hand, 0, -.12, -.72, .1, (1, .85, .45), 8)
+        _pl = bpy.data.lights.new("lamp_" + _c, 'POINT'); _pl.energy = 12; _pl.color = (1, .8, .5); _po = bpy.data.objects.new("lamp_" + _c, _pl); sc.collection.objects.link(_po); _po.parent = _hand; _po.location = (0, -.3, -.7)
 lg('built'); joinall(); lg('joined')
 
 # --- animation helpers
@@ -327,7 +327,7 @@ for si_, s_ in enumerate(scenes):   # plan automatique : gros plan sur la person
     if s_.get("shots"): continue
     tk = TM.get("talk", []); cid_ = s_.get("focus") or (CAST.get(tk[si_]["who"]) if si_ < len(tk) else None) or "mayor"
     sg = 1 if si_ % 2 else -1; o_ = C.get(cid_, mayor); big = 1.12 if cid_ == "mayor" else 1.0
-    s_["shots"] = [{"who": cid_, "d0": 6.4 * big, "d1": 5.0 * big, "a0": sg * 22, "a1": sg * 10, "e0": 9, "e1": 6, "cz": 1.85 * big, "w": 1}]
+    s_["shots"] = [{"who": cid_, "d0": 7.0 * big, "d1": 5.6 * big, "a0": sg * 22, "a1": sg * 10, "e0": 9, "e1": 6, "cz": 2.0 * big, "w": 1}]
 CAM_I = 'BEZIER' if FPS >= 24 else 'LINEAR'  # caméra adoucie (accélère / ralentit) en mode fluide
 sc.frame_start, sc.frame_end = 1, NF
 pend = {}
