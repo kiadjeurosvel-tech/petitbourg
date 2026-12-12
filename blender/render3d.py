@@ -135,6 +135,9 @@ for _k, _d in enumerate(EP.get("people", [])):
     _p = mk("p%d" % _k, _d["tag"], _at, coat=tuple(_d["coat"]), hair=tuple(_d["hair"]) if _d.get("hair") else hair(_k), pants=tuple(_d.get("pants", (.2, .2, .3))), s=_d.get("s", 1.0), girl=bool(_d.get("girl")), skirt=tuple(_d.get("skirt", (.85, .2, .45))), hat=_d.get("hat"), mayor=bool(_d.get("mayor_style")))
     if _d.get("girl") and not RIGM: L.girl(_p, tuple(_d["hair"]) if _d.get("hair") else hair(_k), tuple(_d.get("skirt", (.85, .2, .45))), s=_d.get("s", 1.0))
     if _d.get("crown"): C["crown%d" % _k] = L.crown(L.RIG["p%d" % _k]["head"], .62 * _d.get("s", 1.0), _d.get("s", 1.0)) if RIGM else L.crown(_p, 1.84 * _d.get("s", 1.0), _d.get("s", 1.0))
+for _d in EP.get("creatures", []):   # créatures articulées (T-Rex, chien...)
+    _fn = {"trex": L.trex_rig, "dog": L.dog_rig}[_d["kind"]]; _r = _fn(_d["id"], tag=_d.get("tag"), s=_d.get("s", 1.0))
+    _r.location = (*lotp(_d["at"][0], _d["at"][1], _d["at"][2]), 0); C[_d["id"]] = _r
 if EP.get("fans"):   # public qui applaudit de chaque côté du tapis rouge
     _fl, _fx, _fy = EP["fans"]["at"]; _cc = [(.9, .3, .3), (.3, .6, .9), (.95, .8, .2), (.4, .8, .4), (.8, .4, .8), (.95, .55, .2), (.3, .85, .85)]
     for i in range(EP["fans"].get("n", 12)):
@@ -226,6 +229,7 @@ if EP.get("xmas"):
         o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(e.outputs[0], o.inputs[0]); return m
     for key_, m_ in list(L._M.items()):   # herbe et feuillages -> neige
         r_, g_, b_ = key_[:3]
+        if key_ in L.NOSNOW: continue
         if g_ > .45 and g_ > r_ + .12 and g_ > b_ + .12:
             m_.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.9, .93, 1, 1)
     def prim(kind, **kw):
@@ -480,7 +484,7 @@ if MODE == "preview":
         sc.frame_set(f); bpy.context.view_layer.update(); sc.render.filepath = f"{OUT}/p_{k:03d}.png"
         lg(f"frame {f} cam={tuple(round(v,1) for v in cam.matrix_world.translation)} tgt={tuple(round(v,1) for v in tgt.matrix_world.translation)}")
         bpy.ops.render.render(write_still=True); lg("rendered")
-else:
+elif MODE != "none":
     _ch = os.environ.get("PB_CHUNK", "")  # "k/N" : ne rendre qu'une tranche (rendu parallèle)
     if _ch:
         _k, _n = map(int, _ch.split("/")); _sz = -(-NF // _n)

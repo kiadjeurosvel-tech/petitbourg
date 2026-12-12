@@ -70,7 +70,7 @@ def _pose(cid, t, ph, walking, dist):
         if w <= 0: continue
         d = a["do"]; Q = None; tl = t - a["ta"]
         if d == "walk" and walking:
-            phi = 2 * math.pi * dist / STRIDE; A = .5
+            phi = 2 * math.pi * dist / L.RIG[cid].get("stride", STRIDE); A = .5
             Q = {"legL": [A * math.sin(phi), 0, 0], "legR": [-A * math.sin(phi), 0, 0],
                  "armL": [-.45 * math.sin(phi), .1, 0], "armR": [.45 * math.sin(phi), -.1, 0],
                  "head": [.04, 0, 0], "bz": .05 * abs(math.cos(phi)), "blean": .07}
@@ -89,6 +89,9 @@ def _pose(cid, t, ph, walking, dist):
             b = math.sin(2 * math.pi * 1.9 * tl + ph)
             Q = {"armL": [0, 1.6 + .9 * b, 0], "armR": [0, -1.6 + .9 * b, 0], "bz": .07 * abs(b), "head": [0, .15 * b, 0], "blean": .1 * b,
                  "legL": [.25 * max(0, b), 0, 0], "legR": [.25 * max(0, -b), 0, 0]}
+        elif d == "roar":   # rugissement : tête en arrière, bras écartés, buste en arrière
+            e = _sm(tl / .35) * (1 - .3 * _sm((tl - .9) / .4))
+            Q = {"head": [-.5 * e, 0, .12 * math.sin(2 * math.pi * 5 * tl) * e], "armL": [-.3, .9 * e, 0], "armR": [-.3, -.9 * e, 0], "blean": -.14 * e, "bz": .06 * e}
         elif d == "sit":
             Q = {"legL": [-1.45, 0, .05], "legR": [-1.45, 0, -.05], "root_dz": -.55, "armL": [-.3, .5, 0], "armR": [-.3, -.5, 0], "blean": -.08}
         if Q:
@@ -109,7 +112,8 @@ for cid, o in ALL.items():
             P = _pose(cid, (f - 1) / FPS, ph, False, 0)
             _key(body, "location", f, (0, 0, bz0 + P["bz"]), 2)
             for k_ in ("armL", "armR", "head"): _key(R_[k_], "rotation_euler", f, tuple(P[k_]))
-        for ob in (body, R_["armL"], R_["armR"], R_["head"]):
+            if "tail" in R_: _key(R_["tail"], "rotation_euler", f, (0, 0, .3 * math.sin(2 * math.pi * (f - 1) / per)))
+        for ob in (body, R_["armL"], R_["armR"], R_["head"]) + ((R_["tail"],) if "tail" in R_ else ()):
             for fc_ in fcs(ob):
                 try: fc_.modifiers.new('CYCLES')
                 except Exception: pass
@@ -142,6 +146,8 @@ for cid, o in ALL.items():
         _key(body, "location", f, (0, 0, bz0 + P["bz"]))
         _key(body, "rotation_euler", f, (P["blean"], 0, 0))
         for k_ in ("legL", "legR", "armL", "armR", "head"): _key(R_[k_], "rotation_euler", f, tuple(P[k_]))
+        if "legBL" in R_: _key(R_["legBL"], "rotation_euler", f, tuple(P["legR"])); _key(R_["legBR"], "rotation_euler", f, tuple(P["legL"]))
+        if "tail" in R_: _key(R_["tail"], "rotation_euler", f, (0, 0, (.45 if walking else .3) * math.sin(2 * math.pi * (2.2 if walking else 1.1) * t + ph)))
         if "mouth" in R_:
             sp_ = any(a <= t <= b for a, b in TALKS.get(cid, []))
             op = (.5 + .5 * abs(math.sin(2 * math.pi * 4.3 * t + ph)) * (.6 + .4 * math.sin(2 * math.pi * 1.7 * t))) if sp_ else 0.0

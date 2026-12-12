@@ -1086,3 +1086,109 @@ def cartes(name, dx=0, dy=-14):
         box(r, dx + rr_ * math.cos(a), dy + rr_ * math.sin(a) * .6, 1.75 + (k % 5) * .07, .5, .7, .03, cols[k % 5], .3)
     for k in range(8): glow(r, dx - .8 + k * .23, dy, 2.3 + (k % 3) * .25, .07, (1, .9, .5), 12)
     return r
+
+# ------------------------------------------------------------------ Créatures articulées (Monsieur T-Rex, Pompon)
+NOSNOW = set()   # matériaux à ne pas transformer en neige (mode Noël)
+def keep(c, rough=.5):
+    for rg in (.5, .55, .6, .8, rough): NOSNOW.add((round(c[0], 3), round(c[1], 3), round(c[2], 3), rg, 0.0))
+    return c
+
+def _eyes(par, y, z, sx, r, brow=(.15, .3, .1)):
+    for ex in (-sx, sx):
+        sph(par, ex, y, z, r, (1, 1, 1), (1, .6, 1.1), seg=14)
+        sph(par, ex * .97, y - r * .5, z - r * .05, r * .55, (.05, .04, .04), (1, .6, 1.1), seg=12)
+        sph(par, ex * .97 + r * .15, y - r * .85, z + r * .2, r * .17, (1, 1, 1), seg=6)
+        sph(par, ex * 1.05, y - r * .05, z + r * 1.32, r * .5, brow, (1.5, .45, .35), seg=8)
+
+def trex_rig(name, tag=None, s=1.0):
+    """T-Rex gentil, debout, face à -y. Pivots compatibles anim_rig (jambes, bras, tête, bouche) + queue."""
+    r = root(name); k = s; P = {}
+    G = keep((.36, .66, .3)); GD = keep((.24, .48, .2)); BE = (1, .9, .68); SP = (.98, .55, .15); CL = (1, .97, .9)
+    hz = 1.75 * k
+    for side, sx in (("L", -1), ("R", 1)):
+        lg_ = _piv(name + "_leg" + side, r, (sx * .62 * k, .1 * k, hz)); P["leg" + side] = lg_
+        sph(lg_, 0, 0, -.25 * k, .62 * k, G, (.9, 1.2, 1.15), seg=16)                      # cuisse
+        cyl(lg_, 0, .05 * k, -1.55 * k, .27 * k, 1.1 * k, G, v=14)                          # tibia
+        sph(lg_, 0, .05 * k, -1.0 * k, .32 * k, G, seg=12)
+        sph(lg_, 0, -.22 * k, -1.6 * k, .38 * k, G, (1, 1.6, .5), seg=14)                    # pied
+        for cx in (-.18, 0, .18): sph(lg_, cx * k, -.78 * k, -1.62 * k, .09 * k, CL, (1, 1.4, .9), seg=8)   # griffes
+    body = _piv(name + "_body", r, (0, 0, hz)); P["body"] = body
+    sph(body, 0, .15 * k, .75 * k, 1.05 * k, G, (1, 1.1, 1.28), seg=20)                     # torse
+    sph(body, 0, -.62 * k, .6 * k, .78 * k, BE, (.86, .45, 1.12), seg=18)                    # ventre crème
+    for i in range(5): box(body, 0, -.96 * k, (.05 + i * .3) * k, .9 * k, .03 * k, .035 * k, (.95, .82, .58))   # rayures du ventre
+    tl = _piv(name + "_tail", body, (0, .9 * k, .35 * k)); P["tail"] = tl                    # queue (pivot à part, elle balance)
+    for i in range(7):
+        rr = (.72 - i * .09) * k
+        sph(tl, 0, (.25 + i * .5) * k, (-.12 - i * .13) * k, rr, G, (1, 1.2, .9), seg=14)
+        if i < 6: cone4(tl, 0, (.25 + i * .5) * k, (-.12 - i * .13) * k + rr * .82, rr * .55, rr * .55, rr * .6, SP)
+    for i in range(3): cone4(body, 0, (.95 - i * .45) * k, (1.75 - i * .02) * k, .32 * k, .32 * k, .38 * k, SP)   # pics du dos
+    # noeud papillon rouge (Monsieur)
+    sph(body, -.17 * k, -.72 * k, 1.68 * k, .17 * k, (.9, .1, .15), (1.1, .5, .8), seg=10); sph(body, .17 * k, -.72 * k, 1.68 * k, .17 * k, (.9, .1, .15), (1.1, .5, .8), seg=10)
+    sph(body, 0, -.78 * k, 1.68 * k, .08 * k, (.75, .05, .1), seg=8)
+    for side, sx in (("L", -1), ("R", 1)):                                                   # petits bras
+        a_ = _piv(name + "_arm" + side, body, (sx * .78 * k, -.55 * k, 1.35 * k)); P["arm" + side] = a_
+        _limb(a_, .5 * k, .13 * k, G); sph(a_, 0, -.06 * k, -.6 * k, .16 * k, G, seg=10)
+        for cx in (-.07, .07): sph(a_, cx * k, -.2 * k, -.68 * k, .05 * k, CL, (1, 1.6, 1), seg=6)
+    hd = _piv(name + "_head", body, (0, -.35 * k, 1.95 * k)); P["head"] = hd
+    cyl(hd, 0, .1 * k, -.35 * k, .55 * k, .55 * k, G, v=16)                                  # cou
+    sph(hd, 0, -.2 * k, .62 * k, .8 * k, G, (.98, 1.12, .9), seg=20)                        # crâne + museau (court, bouille ronde)
+    sph(hd, 0, -.62 * k, .3 * k, .55 * k, G, (.92, 1.0, .5), seg=16)                         # mâchoire
+    sph(hd, 0, -.66 * k, .2 * k, .46 * k, BE, (.86, .92, .34), seg=14)                       # menton clair
+    _eyes(hd, -.86 * k, 1.0 * k, .33 * k, .25 * k, GD)                                       # grands yeux devant
+    for nx in (-.12, .12): sph(hd, nx * k, -1.1 * k, .72 * k, .045 * k, (.1, .2, .08), seg=6)   # narines
+    for ex in (-.5, .5): sph(hd, ex * k, -.85 * k, .52 * k, .11 * k, (1, .55, .55), (1, .4, .7), seg=8)   # joues
+    mo = _piv(name + "_mouth", hd, (0, -1.08 * k, .42 * k)); P["mouth"] = mo                  # grand sourire
+    sph(mo, 0, 0, 0, .32 * k, (.45, .06, .1), (1.3, .25, .3), seg=12)
+    sph(mo, 0, -.04 * k, -.04 * k, .14 * k, (1, .45, .5), (1.2, .3, .35), seg=8)              # langue
+    for tx in (-.26, .26): cone4(mo, tx * k, -.07 * k, .03 * k, .07 * k, .05 * k, .08 * k, CL)
+    P["stride"] = 3.4 * k
+    RIG[name] = P
+    if tag: nametag(r, tag, 5.05 * k, size=.42)
+    return r
+
+def dog_rig(name, tag=None, s=1.0, c=(1, .9, .72), ear=(.85, .62, .38)):
+    """petit chien (Pompon) à 4 pattes, face à -y. legL/legR = pattes avant, legBL/legBR = pattes arrière."""
+    r = root(name); k = s; P = {}; hz = .42 * k
+    for side, sx, yy in (("L", -1, -.27), ("R", 1, -.27), ("BL", -1, .27), ("BR", 1, .27)):
+        lg_ = _piv(name + "_leg" + side, r, (sx * .15 * k, yy * k, hz)); P["leg" + side] = lg_
+        _limb(lg_, .34 * k, .075 * k, c); sph(lg_, 0, -.03 * k, -.38 * k, .09 * k, (1, .97, .9), (1, 1.3, .7), seg=8)
+    body = _piv(name + "_body", r, (0, 0, hz)); P["body"] = body
+    sph(body, 0, 0, .08 * k, .33 * k, c, (.85, 1.45, .85), seg=16)
+    cyl(body, 0, -.34 * k, .2 * k, .17 * k, .07 * k, (.9, .12, .15), v=14)   # collier rouge
+    sph(body, 0, -.5 * k, .16 * k, .05 * k, (1, .8, .15), seg=8)
+    for side, sx in (("L", -1), ("R", 1)): P["arm" + side] = _piv(name + "_arm" + side, body, (sx * .2 * k, -.2 * k, .1 * k))
+    tl = _piv(name + "_tail", body, (0, .45 * k, .2 * k)); P["tail"] = tl
+    for i in range(4): sph(tl, 0, (.04 + i * .06) * k, (.04 + i * .09) * k, (.08 - i * .01) * k, c, seg=8)
+    hd = _piv(name + "_head", body, (0, -.42 * k, .32 * k)); P["head"] = hd
+    sph(hd, 0, 0, .12 * k, .27 * k, c, seg=16)
+    sph(hd, 0, -.25 * k, .04 * k, .14 * k, (1, .97, .9), (1, 1.1, .8), seg=12)
+    sph(hd, 0, -.38 * k, .08 * k, .055 * k, (.08, .06, .06), seg=8)
+    _eyes(hd, -.22 * k, .2 * k, .11 * k, .07 * k, ear)
+    for sx in (-1, 1):
+        e = sph(hd, sx * .25 * k, .02 * k, .05 * k, .2 * k, ear, (.4, .55, 1.1), seg=10); e.rotation_euler = (0, sx * .35, 0)
+    mo = _piv(name + "_mouth", hd, (0, -.33 * k, -.04 * k)); P["mouth"] = mo
+    sph(mo, 0, 0, 0, .05 * k, (1, .4, .5), (1.2, .5, .6), seg=8)
+    P["stride"] = 1.0 * k
+    RIG[name] = P
+    if tag: nametag(r, tag, 1.25 * k, size=.3)
+    return r
+
+def maison_trex(name):
+    W = keep((.55, .78, .45)); RF = keep((.22, .45, .2))
+    r = house(name, W, RF, 14, 9.5); by = 4
+    for i in range(7): cone4(r, -5.4 + i * 1.8, by, 8.3, 1.1, 1.1, 1.4, (.98, .55, .15))   # plaques de dino sur le toit
+    box(r, -1.5, by - 4.82, .15, 2.8, .14, 4.4, (.45, .25, .12))                                 # porte géante
+    sph(r, -1.5, by - 4.9, 4.35, 1.4, (.45, .25, .12), (1, .08, .35), seg=12)
+    sph(r, -.5, by - 4.95, 2.2, .14, (1, .8, .15), seg=8)
+    for i, (x, y) in enumerate(((-1.2, -2.2), (-.4, -4.4), (-1.3, -6.6), (-.5, -8.8), (-1.4, -11))):   # empreintes
+        sph(r, x, y, .17, .7, (.35, .3, .22), (.8, 1.1, .04), seg=10)
+        for t in (-.35, 0, .35): sph(r, x + t, y - .9, .17, .2, (.35, .3, .22), (.8, 1.4, .04), seg=6)
+    # coin de Pompon : niche, gamelle, os
+    box(r, 9.5, -4, .15, 2.4, 2.2, 1.6, (.95, .9, .8)); gable(r, 9.5, -4, 1.75, 2.4, 2.2, 1, (.85, .15, .2), .2)
+    box(r, 9.5, -5.15, .2, .9, .1, .9, (.1, .08, .06))
+    cyl(r, 7.6, -5.4, .15, .35, .18, (.2, .5, .95), v=12)
+    cyl(r, 11.5, -6, .3, .09, 1.2, (1, 1, .95), v=8, rx=math.pi / 2)
+    for dy in (-.6, .6):
+        for dx in (-.12, .12): sph(r, 11.5 + dx, -6 + dy, .3, .15, (1, 1, .95), seg=8)
+    sign(r, "MAISON T-REX", 0, by - 5.2, 6.1, 8.5, 1.5, keep((.2, .4, .15)), (1, 1, 1))
+    return r

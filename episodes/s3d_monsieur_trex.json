@@ -1,0 +1,456 @@
+{
+ "out_name": "petitbourg_monsieur_trex",
+ "day": 26,
+ "date": "2026-12-12",
+ "rev": 1,
+ "rig": true,
+ "xmas": true,
+ "fps": 24,
+ "dialogue": "monsieur_trex",
+ "min_dur": 28,
+ "cast": {
+  "maire": "mayor",
+  "trex": "trex"
+ },
+ "subcol": {
+  "maire": [
+   255,
+   255,
+   255
+  ],
+  "trex": [
+   150,
+   235,
+   165
+  ]
+ },
+ "music": "jinglebells",
+ "music_vol": 0.1,
+ "lots_extra": [
+  {
+   "key": "trex_maison",
+   "fn": "maison_trex",
+   "i": -3,
+   "j": 5
+  }
+ ],
+ "mayor_at": [
+  "trex_maison",
+  -7,
+  -14.5
+ ],
+ "creatures": [
+  {
+   "id": "trex",
+   "kind": "trex",
+   "tag": "Monsieur T-Rex",
+   "at": [
+    "trex_maison",
+    1.5,
+    -8.5
+   ]
+  },
+  {
+   "id": "pompon",
+   "kind": "dog",
+   "tag": "Pompon",
+   "at": [
+    "trex_maison",
+    3.6,
+    -9.6
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "line": 0,
+   "shots": [
+    {
+     "lot": "trex_maison",
+     "dx": 1.8,
+     "dy": -8.8,
+     "cz": 2.6,
+     "d0": 17,
+     "d1": 12.5,
+     "a0": -22,
+     "a1": -8,
+     "e0": 9,
+     "e1": 6,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "badge",
+     "text": "NOUVEL HABITANT",
+     "color": "green",
+     "y": 120,
+     "size": 58
+    }
+   ],
+   "acts": [
+    {
+     "who": "pompon",
+     "do": "walk",
+     "path": [
+      [
+       "trex_maison",
+       4.6,
+       -8.2
+      ],
+      [
+       "trex_maison",
+       3.0,
+       -7.4
+      ],
+      [
+       "trex_maison",
+       0.2,
+       -9.9
+      ],
+      [
+       "trex_maison",
+       3.6,
+       -10.2
+      ]
+     ],
+     "t": [
+      0.3,
+      4.0
+     ]
+    },
+    {
+     "who": "trex",
+     "do": "talk",
+     "t": [
+      0.5,
+      3.5
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "shots": [
+    {
+     "lot": "trex_maison",
+     "dx": 1.5,
+     "dy": -8.5,
+     "cz": 2.6,
+     "d0": 14.5,
+     "d1": 12,
+     "a0": 16,
+     "a1": 6,
+     "e0": 5,
+     "e1": 7,
+     "w": 1
+    }
+   ],
+   "acts": [
+    {
+     "who": "trex",
+     "do": "roar",
+     "t": [
+      0,
+      1.4
+     ],
+     "face": 0
+    },
+    {
+     "who": "trex",
+     "do": "wave",
+     "t": [
+      1.6,
+      null
+     ],
+     "face": 0
+    },
+    {
+     "who": "pompon",
+     "do": "cheer",
+     "t": [
+      0.2,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "shots": [
+    {
+     "lot": "trex_maison",
+     "dx": -0.6,
+     "dy": -13.3,
+     "cz": 2.3,
+     "d0": 8.5,
+     "d1": 7,
+     "a0": -10,
+     "a1": -4,
+     "e0": 7,
+     "e1": 5,
+     "w": 1
+    }
+   ],
+   "acts": [
+    {
+     "who": "mayor",
+     "do": "walk",
+     "path": [
+      [
+       "trex_maison",
+       -0.6,
+       -13.3
+      ]
+     ],
+     "t": [
+      0,
+      1.4
+     ],
+     "face": -8
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "shots": [
+    {
+     "lot": "trex_maison",
+     "dx": 8,
+     "dy": -14,
+     "cz": 2.3,
+     "d0": 19,
+     "d1": 15,
+     "a0": 30,
+     "a1": 20,
+     "e0": 9,
+     "e1": 7,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "label",
+     "text": "POMPON",
+     "color": "orange",
+     "y": 120,
+     "size": 54
+    }
+   ],
+   "acts": [
+    {
+     "who": "trex",
+     "do": "walk",
+     "path": [
+      [
+       "trex_maison",
+       5,
+       -11.5
+      ],
+      [
+       "trex_maison",
+       10.2,
+       -15
+      ]
+     ],
+     "t": [
+      0,
+      3.8
+     ]
+    },
+    {
+     "who": "pompon",
+     "do": "walk",
+     "path": [
+      [
+       "trex_maison",
+       4.8,
+       -13.4
+      ],
+      [
+       "trex_maison",
+       8.6,
+       -16.2
+      ]
+     ],
+     "t": [
+      0.5,
+      4.2
+     ]
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "shots": [
+    {
+     "lot": "boul",
+     "dx": -0.6,
+     "dy": -8.5,
+     "cz": 2.8,
+     "d0": 17,
+     "d1": 14,
+     "a0": -14,
+     "a1": -4,
+     "e0": 13,
+     "e1": 10,
+     "w": 1
+    }
+   ],
+   "acts": [
+    {
+     "who": "trex",
+     "do": "tp",
+     "path": [
+      [
+       "boul",
+       -1.8,
+       -9
+      ]
+     ],
+     "t": [
+      0
+     ],
+     "face": 0
+    },
+    {
+     "who": "pompon",
+     "do": "tp",
+     "path": [
+      [
+       "boul",
+       0.6,
+       -9.8
+      ]
+     ],
+     "t": [
+      0
+     ],
+     "face": -20
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "shots": [
+    {
+     "lot": "trex_maison",
+     "dx": 0.5,
+     "dy": -9.5,
+     "cz": 3.6,
+     "d0": 27,
+     "d1": 21,
+     "a0": -24,
+     "a1": -10,
+     "e0": 14,
+     "e1": 10,
+     "w": 1
+    }
+   ],
+   "overlays": [
+    {
+     "type": "label",
+     "text": "BIENVENUE MONSIEUR T-REX",
+     "color": "green",
+     "y": 120,
+     "size": 50
+    }
+   ],
+   "acts": [
+    {
+     "who": "trex",
+     "do": "tp",
+     "path": [
+      [
+       "trex_maison",
+       1.5,
+       -8.5
+      ]
+     ],
+     "t": [
+      0
+     ],
+     "face": 0
+    },
+    {
+     "who": "trex",
+     "do": "wave",
+     "t": [
+      0.3,
+      null
+     ],
+     "face": 0
+    },
+    {
+     "who": "pompon",
+     "do": "tp",
+     "path": [
+      [
+       "trex_maison",
+       3.6,
+       -9.6
+      ]
+     ],
+     "t": [
+      0
+     ],
+     "face": 0
+    },
+    {
+     "who": "pompon",
+     "do": "cheer",
+     "t": [
+      0.4,
+      2.5
+     ]
+    },
+    {
+     "who": "mayor",
+     "do": "clap",
+     "t": [
+      1.6,
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "shots": [
+    {
+     "lot": "trex_maison",
+     "dx": 1,
+     "dy": -9,
+     "cz": 3.2,
+     "d0": 30,
+     "d1": 62,
+     "a0": -12,
+     "a1": -30,
+     "e0": 14,
+     "e1": 30,
+     "w": 1
+    }
+   ],
+   "acts": [
+    {
+     "who": "trex",
+     "do": "wave",
+     "t": [
+      0,
+      null
+     ],
+     "face": 0
+    },
+    {
+     "who": "pompon",
+     "do": "cheer",
+     "t": [
+      0,
+      null
+     ]
+    }
+   ]
+  }
+ ]
+}
