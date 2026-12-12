@@ -9,7 +9,8 @@
   "vieux": "GFj5Qf6cNQ3Lgp8VKBwc",
   "jeune": "qGwq3bbZd3aOEpsBcuc6",
   "bizarre": "Pu9MMuPx0BqjFaVxHf8W",
-  "emo": "ZYOBieLaunTiQrTrvNQq"
+  "emo": "ZYOBieLaunTiQrTrvNQq",
+  "trex": "mQS95w8LbLFsF6QihxDH"
  },
  "episodes": [
   {
@@ -684,6 +685,49 @@
      "who": "maire",
      "voice": "TX3LPaxmHKxFdv7VOQHJ",
      "text": "Et toi, tu aurais eu peur ? Commente !"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "slug": "monsieur_trex",
+   "title": "Monsieur T-Rex, nouvel habitant",
+   "chars": 369,
+   "lines": [
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "[excited] Petitbourg, attention… un nouvel habitant vient d'arriver !"
+    },
+    {
+     "who": "trex",
+     "voice": "mQS95w8LbLFsF6QihxDH",
+     "text": "[roars] Rooaaar… oh, pardon ! Bonjour tout le monde !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "Pas de panique : c'est le T-Rex le plus gentil du village."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "Et voici Pompon, son petit compagnon. Il le suit partout."
+    },
+    {
+     "who": "trex",
+     "voice": "mQS95w8LbLFsF6QihxDH",
+     "text": "[amused] Partout. Même à la boulangerie."
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "Bienvenue chez toi, Monsieur T-Rex !"
+    },
+    {
+     "who": "maire",
+     "voice": "TX3LPaxmHKxFdv7VOQHJ",
+     "text": "Toi aussi, tu veux ta maison ? Écris-la en commentaire !"
     }
    ]
   }
