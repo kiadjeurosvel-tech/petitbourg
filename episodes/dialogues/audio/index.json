@@ -732,5 +732,49 @@
    "text": "Et toi, tu aurais eu peur ? Commente !",
    "dur": 2.8
   }
+ ],
+ "monsieur_trex": [
+  {
+   "file": "00_maire.mp3",
+   "who": "maire",
+   "text": "[excited] Petitbourg, attention… un nouvel habitant vient d'arriver !",
+   "dur": 3.76
+  },
+  {
+   "file": "01_trex.mp3",
+   "who": "trex",
+   "text": "[roars] Rooaaar… oh, pardon ! Bonjour tout le monde !",
+   "dur": 4.24
+  },
+  {
+   "file": "02_maire.mp3",
+   "who": "maire",
+   "text": "Pas de panique : c'est le T-Rex le plus gentil du village.",
+   "dur": 4.08
+  },
+  {
+   "file": "03_maire.mp3",
+   "who": "maire",
+   "text": "Et voici Pompon, son petit compagnon. Il le suit partout.",
+   "dur": 4.0
+  },
+  {
+   "file": "04_trex.mp3",
+   "who": "trex",
+   "text": "[amused] Partout. Même à la boulangerie.",
+   "dur": 2.24
+  },
+  {
+   "file": "05_maire.mp3",
+   "who": "maire",
+   "text": "Bienvenue chez toi, Monsieur T-Rex !",
+   "dur": 2.16
+  },
+  {
+   "file": "06_maire.mp3",
+   "who": "maire",
+   "text": "Toi aussi, tu veux ta maison ? Écris-la en commentaire !",
+   "dur": 2.72
+  }
  ]
 }
