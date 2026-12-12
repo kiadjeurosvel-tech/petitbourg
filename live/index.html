@@ -245,7 +245,7 @@ const IDLE=[
  "__COUNT__"];
 let lastAct=Date.now(),idleBusy=false;
 setInterval(async()=>{if(demo||idleBusy||busy||queue.length||$("setup").style.display!=="none"||Date.now()-lastAct<3500)return;
-  idleBusy=true;let l=pick(IDLE);if(l==="__COUNT__")l=accepted?("Déjà "+accepted+" nouveaux habitants aujourd'hui ! Et toi, tu viens ?"):"Personne à la douane… Sois le premier habitant du jour !";
+  idleBusy=true;let l;do{l=pick(IDLE)}while(l===window._lastIdle&&IDLE.length>1);window._lastIdle=l;if(l==="__COUNT__")l=accepted?("Déjà "+accepted+" nouveaux habitants aujourd'hui ! Et toi, tu viens ?"):"Personne à la douane… Sois le premier habitant du jour !";
   await readAloud(l);lastAct=Date.now();idleBusy=false},1000);
 // lecture des commentaires à voix haute (voix du téléphone, gratuite)
 const BAD=/(pute|putain|salope|connard|connasse|encul|nique|fdp|ntm|batard|bâtard|pd\b|nazi|n[i1]gg|fuck|bitch|shit|merde|bite\b|chatte|sexe|porn|http|www\.|\.com)/i;
@@ -263,6 +263,7 @@ const DEMO_M=["je viens pour le concert 🎤","je veux voir le Père Noël","j'a
 const CARS=["#ff3348","#2b7de9","#1fc25c","#ffb21f","#9b59ff","#18c6b8","#ff6fd0","#ff7a1f"];
 const SLOT=[{t:22.5,w:18},{t:31,w:25},{t:41,w:32},{t:53,w:40}];
 const DAY="pb_acc_"+new Date().toDateString();
+let side=[],ST={},LAST={},turn="car",sideBusy=false;
 let queue=[],seen=new Set(),accepted=Number(store.get(DAY)||0),busy=false,num=Number(store.get("pb_num")||100),lastReal=0,demo=false,ws=null;
 $("cnum").textContent=accepted;
 const carSvg=c=>`<svg viewBox="0 0 100 74"><ellipse cx="50" cy="70" rx="45" ry="4" fill="#000" opacity=".35"/><path d="M8 42 Q8 30 20 27 L27 11 Q29 6 35 6 H65 Q71 6 73 11 L80 27 Q92 30 92 42 V58 Q92 64 86 64 H14 Q8 64 8 58Z" fill="${c}"/><path d="M30 26 L35 13 H65 L70 26Z" fill="#2b3550"/><path d="M33 25 L37 15 H48 L45 25Z" fill="#fff" opacity=".18"/><rect x="11" y="33" width="17" height="7" rx="3" fill="#ff2a2a"/><rect x="72" y="33" width="17" height="7" rx="3" fill="#ff2a2a"/><rect x="13" y="34.5" width="6" height="4" rx="1.5" fill="#ffb0a0"/><rect x="81" y="34.5" width="6" height="4" rx="1.5" fill="#ffb0a0"/><rect x="36" y="44" width="28" height="9" rx="2" fill="#fff" stroke="#222" stroke-width=".8"/><text x="50" y="51" font-size="6" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#222">PB-${Math.floor(R()*900+100)}</text><rect x="8" y="55" width="84" height="5" rx="2" fill="#000" opacity=".25"/><rect x="11" y="60" width="16" height="10" rx="3" fill="#15151b"/><rect x="73" y="60" width="16" height="10" rx="3" fill="#15151b"/><circle cx="20" cy="62" r="2.4" fill="#888"/></svg>`;
@@ -270,7 +271,9 @@ function clean(s,n){s=String(s||"").replace(/[<>]/g,"").trim();return s.length>n
 function add(user,motif,avatar,real,nick){
   const id=(user||"").toLowerCase(); if(!id)return;
   if(real)lastReal=Date.now();
-  if(seen.has(id)||queue.some(q=>q.id===id)||queue.length>=30)return;
+  const nk=clean(String(nick||"").replace(/[^\p{L}\p{N} '-]/gu,"").trim(),24);
+  if(seen.has(id)&&ST[id]==="no")seen.delete(id); // refusé avant : nouvelle chance
+  else if(seen.has(id)||queue.some(q=>q.id===id)||queue.length>=30){side.push({id,user:clean(user,22),nick:nk,motif:clean(motif,90)||"…"});return}
   const el=document.createElement("div");el.className="car";el.innerHTML=carSvg(pick(CARS))+`<div class="tag"><b>@${clean(user,18)}</b><i>« ${clean(motif,46)||"…"} »</i></div>`;
   el.style.top="62vh";el.style.width="40vw";el.style.opacity=0;$("queue").appendChild(el);
   queue.push({id,user:clean(user,22),nick:clean(String(nick||"").replace(/[^\p{L}\p{N} '-]/gu,"").trim(),24),motif:clean(motif,64)||"…",avatar,el});
@@ -284,7 +287,7 @@ function confetti(){for(let i=0;i<46;i++){const c=document.createElement("div");
 function verdict(t,ok){const v=$("verdict");v.textContent=t;v.style.color=ok?"#3dff8a":"#ff4458";v.classList.add("on");setTimeout(()=>v.classList.remove("on"),1300)}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function step(){
-  if(busy||!queue.length)return; busy=true;
+  if(busy||!queue.length||(side.length&&turn==="car"))return; busy=true;
   const q=queue[0]; num++; store.set("pb_num",num);
   const p=$("pass"),st=$("stamp"); st.className="";
   $("pnum").textContent="N° "+String(num).padStart(4,"0"); $("pname").textContent="@"+q.user; $("pmotif").textContent="« "+q.motif+" »";
@@ -309,11 +312,23 @@ async function step(){
   q.el.querySelector(".tag").style.opacity=0;
   if(ok){$("gate").classList.add("up");await sleep(350);q.el.style.top="16vh";q.el.style.width="4vw";q.el.style.opacity=0}
   else{q.el.style.transform="translateX(-50%) rotate(180deg)";await sleep(500);q.el.style.top="70vh";q.el.style.width="44vw";q.el.style.opacity=0}
-  seen.add(q.id); queue.shift(); layout(); lastAct=Date.now(); await sleep(1000);
+  seen.add(q.id); ST[q.id]=ok?"ok":"no"; LAST[q.id]=txt.toLowerCase().trim(); turn="side"; queue.shift(); layout(); lastAct=Date.now(); await sleep(1000);
   $("gate").classList.remove("up"); p.classList.remove("in"); q.el.remove();
   await sleep(500); busy=false;
 }
 setInterval(step,250);
+// réponses à TOUS les autres commentaires (personne déjà passée ou déjà dans la file)
+setInterval(async()=>{if(busy||sideBusy||idleBusy||!side.length||$("setup").style.display!=="none")return;
+  if(queue.length&&turn==="car")return;
+  sideBusy=true;busy=true;const c=side.shift(),nick=c.nick||speakName(c.user),txt=c.motif.replace(/[«»"]/g,""),low=txt.toLowerCase().trim(),short=side.length>4;
+  lastAct=Date.now();
+  if(BAD.test(txt))await readAloud(nick+", ce message est censuré par la mairie !");
+  else if(LAST[c.id]===low)await readAloud(pick([nick+", tu l'as déjà dit, c'est bien noté !",nick+", message reçu deux fois, le maire a compris !"]));
+  else if(isHi(txt))await readAloud(pick(["Re-bonjour "+nick+" !","Coucou "+nick+", content de te revoir !"]));
+  else if(isQ(txt)){if(!short)await readAloud(nick+" demande : "+txt);await readAloud((short?nick+", ":"")+answer(txt))}
+  else{await readAloud(nick+" dit : "+txt);
+    if(!short)await readAloud(ST[c.id]==="ok"?pick(["Merci "+nick+" ! Tu es déjà habitant de Petitbourg.","Bien noté "+nick+", le maire te salue !","Merci "+nick+", ça fait plaisir !"]):pick(["Patience "+nick+", ta voiture arrive bientôt à la douane !",nick+", ta voiture est dans la file, ça arrive !"]))}
+  LAST[c.id]=low;lastAct=Date.now();turn="car";busy=false;sideBusy=false},300);
 setInterval(()=>{$("idle").style.opacity=(!queue.length&&!busy)?1:0},300);
 setInterval(()=>{if(demo&&queue.length<3)add(pick(DEMO_N)+"_"+Math.floor(R()*90+10),pick(DEMO_M),null,false)},3500);
 
