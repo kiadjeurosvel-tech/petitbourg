@@ -153,6 +153,7 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
   <h2>🏡 Douane de Petitbourg</h2>
   <p>Réglage à faire une seule fois. La clé reste sur ce téléphone.</p>
   <label>Pseudo TikTok (sans @)<input id="iuser" value="petitbourg.village" autocapitalize="off" autocorrect="off"></label>
+  <label>Adresse de l'IA (facultatif)<input id="iia" placeholder="https://petitbourg-ia….workers.dev" autocapitalize="off" autocorrect="off"></label>
   <label>Clé Euler Stream<input id="ikey" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
   <label style="display:flex;gap:2vw;align-items:center"><input id="iread" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> La secrétaire lit les commentaires à voix haute</label>
   <label style="display:flex;gap:2vw;align-items:center"><input id="idbg" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> Afficher le diagnostic de connexion (pour les tests)</label>
@@ -224,6 +225,12 @@ const FAQ=[[/combien/i,"__COUNT__"],[/qui es[- ]?tu|t.es qui|tu es qui|c.est qui
  [/anniv/i,"Joyeux anniversaire ! Tout Petitbourg te souhaite une super journée !"]];
 const isQ=t=>/\?|^\s*(qui|quoi|comment|pourquoi|quand|o[uù]|combien|est[- ]ce|c.est quoi|tu |vous )/i.test(t);
 const isHi=t=>/^\s*(salut|bonjour|bonsoir|coucou|hello|hey|yo|wesh|cc|slt)\b[\s!.]*\S{0,12}$/i.test(t);
+// IA (Cloudflare Workers AI) : réponses libres, sinon réponses de secours ci-dessous
+const IA_DEFAULT="";let IA_OK=null;
+async function askAI(q,nick){const url=store.get("pb_ia")||IA_DEFAULT;if(!url)return "";
+  try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),7000);
+    const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q,name:nick,habitants:accepted}),signal:c.signal});clearTimeout(tm);
+    const j=await r.json();const a=String(j.a||"").trim();IA_OK=!!a;if(a&&!BAD.test(a))return a}catch(e){IA_OK=false}return ""}
 function answer(t){for(const[r,a]of FAQ)if(r.test(t))return a==="__COUNT__"?("Aujourd'hui, "+accepted+" nouveaux habitants sont déjà entrés à Petitbourg !"):a;return "Excellente question ! Je la note pour le conseil municipal de Petitbourg."}
 const IDLE=[
  "Bonsoir à tous ! Ici la secrétaire de la mairie. La douane de Petitbourg est ouverte !",
@@ -299,7 +306,7 @@ async function step(){
   await readAloud("Monsieur le maire, voici "+nick+" !"); if(!rush) await say("p");
   if(bad){$("pmotif").textContent="« ✂️ censuré par la mairie »";await readAloud("Hum… ce message est censuré par la mairie !")}
   else if(isHi(txt)){bubble("Salut "+clean(nick,14)+" ! 👋");await readAloud("Bienvenue à toi, "+nick+" !")}
-  else if(isQ(txt)){await readAloud(nick+" demande : "+txt);const a=answer(txt);bubble(a.length>40?a.slice(0,38)+"…":a);await readAloud(a)}
+  else if(isQ(txt)){const pa=askAI(txt,nick);await readAloud(nick+" demande : "+txt);const a=(await pa)||answer(txt);await readAloud(a)}
   else await readAloud(nick+" dit : "+txt);
   await sleep(200);
   const m=q.motif.toLowerCase(), noel=/no[eë]l|sapin|cadeau|p[eè]re|chocolat|concert|maire/.test(m);
@@ -325,7 +332,7 @@ setInterval(async()=>{if(busy||sideBusy||idleBusy||!side.length||$("setup").styl
   if(BAD.test(txt))await readAloud(nick+", ce message est censuré par la mairie !");
   else if(LAST[c.id]===low)await readAloud(pick([nick+", tu l'as déjà dit, c'est bien noté !",nick+", message reçu deux fois, le maire a compris !"]));
   else if(isHi(txt))await readAloud(pick(["Re-bonjour "+nick+" !","Coucou "+nick+", content de te revoir !"]));
-  else if(isQ(txt)){if(!short)await readAloud(nick+" demande : "+txt);await readAloud((short?nick+", ":"")+answer(txt))}
+  else if(isQ(txt)){const pa=askAI(txt,nick);if(!short)await readAloud(nick+" demande : "+txt);await readAloud((await pa)||((short?nick+", ":"")+answer(txt)))}
   else{await readAloud(nick+" dit : "+txt);
     if(!short)await readAloud(ST[c.id]==="ok"?pick(["Merci "+nick+" ! Tu es déjà habitant de Petitbourg.","Bien noté "+nick+", le maire te salue !","Merci "+nick+", ça fait plaisir !"]):pick(["Patience "+nick+", ta voiture arrive bientôt à la douane !",nick+", ta voiture est dans la file, ça arrive !"]))}
   LAST[c.id]=low;lastAct=Date.now();turn="car";busy=false;sideBusy=false},300);
@@ -362,12 +369,12 @@ function connect(){
   ws.onerror=()=>status("🔴 erreur de connexion");
 }
 function start(isDemo){
-  demo=isDemo; store.set("pb_user",$("iuser").value.trim()); store.set("pb_key",$("ikey").value.trim());
+  demo=isDemo; store.set("pb_user",$("iuser").value.trim()); store.set("pb_key",$("ikey").value.trim()); store.set("pb_ia",$("iia").value.trim());
   $("setup").style.display="none"; unlockAudio(); const mu=$("music"); mu.volume=.3; mu.onended=nextTrack;nextTrack();
   if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});
   if(isDemo)status("🎮 mode démo");else{accepted=0;store.set(DAY,0);$("cnum").textContent=0;if($("idbg").checked)$("dbg").style.display="block";connect()} layout();
 }
-$("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key");
+$("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key"); $("iia").value=store.get("pb_ia");
 $("btest").onclick=async()=>{unlockAudio();await loadVoices();say("ok");await sleep(2600);await readAloud("Petitbourg village dit : bonjour tout le monde !")};
 $("bstart").onclick=()=>start(false); $("bdemo").onclick=()=>start(true);
 let taps=0,tt=0;$("hide").onclick=()=>{taps=(Date.now()-tt<700)?taps+1:1;tt=Date.now();if(taps>=3){$("setup").style.display="flex";demo=true;try{ws&&ws.close()}catch(e){}}};

@@ -1,0 +1,23 @@
+name: Déployer l'IA de Petitbourg (Cloudflare)
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier les secrets
+        env: { T: "${{ secrets.CLOUDFLARE_API_TOKEN }}", A: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
+        run: |
+          [ -n "$T" ] || { echo "::error::Secret CLOUDFLARE_API_TOKEN manquant"; exit 1; }
+          [ -n "$A" ] || { echo "::error::Secret CLOUDFLARE_ACCOUNT_ID manquant"; exit 1; }
+      - uses: cloudflare/wrangler-action@v3
+        id: w
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          command: deploy
+      - name: Adresse de l'IA
+        run: echo "URL=${{ steps.w.outputs.deployment-url }}"
