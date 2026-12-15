@@ -99,6 +99,15 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 #setup button{font-size:4.8vw;font-weight:900;padding:1.8vh;border:none;border-radius:14px;color:#fff;background:var(--green);box-shadow:0 5px 0 #0b6a30}
 #setup button.alt{background:#3a4fb0;box-shadow:0 5px 0 #1d2a70}
 #setup p{font-size:3.2vw;opacity:.8;line-height:1.4}
+#setup{justify-content:flex-start;padding-top:8vh;overflow-y:auto}
+#setup button.big{font-size:6vw;padding:2.6vh}
+#setup .row2{display:flex;gap:3vw}#setup .row2 button{flex:1}
+#setup #ready{font:800 3.4vw/1.6 system-ui;background:#ffffff12;border-radius:12px;padding:1.2vh 3vw}
+#setup details{background:#ffffff0d;border-radius:12px;padding:1.2vh 3vw}
+#setup summary{font:900 4.2vw system-ui;cursor:pointer;padding:.4vh 0}
+#setup details[open]{display:flex;flex-direction:column;gap:1.4vh}
+#setup label.chk{display:flex;gap:2vw;align-items:center}#setup label.chk input{width:6vw;height:6vw;margin:0}
+#setup p:empty{display:none}#setup .hint{text-align:center;font-size:2.8vw}
 #hide{position:absolute;top:0;left:0;width:12vw;height:6vh;z-index:15;opacity:0}
 </style>
 </head>
@@ -166,20 +175,19 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 
 <div id="setup">
   <h2>🏡 Douane de Petitbourg</h2>
-  <p>Réglage à faire une seule fois. La clé reste sur ce téléphone.</p>
-  <label>Pseudo TikTok (sans @)<input id="iuser" value="petitbourg.village" autocapitalize="off" autocorrect="off"></label>
-  <label>Clé Gemini pour l'IA (facultatif)<input id="igem" type="password" placeholder="colle ta clé AIza…" autocapitalize="off" autocorrect="off"></label>
-  <label>Clé Euler Stream<input id="ikey" type="password" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
-  <label style="display:flex;gap:2vw;align-items:center"><input id="iread" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> La secrétaire lit les commentaires à voix haute</label>
-  <label style="display:flex;gap:2vw;align-items:center"><input id="idbg" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> Afficher le diagnostic de connexion (pour les tests)</label>
-  <button id="brecap" class="alt">🏁 Fin du live : voir le récap</button>
-  <button id="btia" class="alt">🤖 Tester l'IA</button>
-  <p id="iastat">IA : colle ta clé Gemini puis appuie sur « Tester l'IA ».</p>
-  <button id="btest" class="alt">🔊 Tester la voix du maire</button>
-  <p id="vstat">Voix du maire : appuie sur « Tester » pour vérifier le son.</p>
-  <button id="bstart">▶ Démarrer (chat en direct)</button>
-  <button id="bdemo" class="alt">🎮 Mode démo (sans chat)</button>
-  <p>Pendant le live : appuie 3 fois en haut à gauche de l'écran pour revenir ici.</p>
+  <div id="ready"></div>
+  <button id="bstart" class="big">▶ Démarrer le live</button>
+  <div class="row2"><button id="bdemo" class="alt">🎮 Démo</button><button id="brecap" class="alt">🏁 Récap</button></div>
+  <details id="cfg"><summary>⚙️ Réglages et tests</summary>
+    <label>Pseudo TikTok (sans @)<input id="iuser" value="petitbourg.village" autocapitalize="off" autocorrect="off"></label>
+    <label>Clé Euler Stream (chat)<input id="ikey" type="password" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
+    <label>Clé Gemini (IA, facultatif)<input id="igem" type="password" placeholder="colle ta clé AIza…" autocapitalize="off" autocorrect="off"></label>
+    <label class="chk"><input id="iread" type="checkbox" checked> Lire les commentaires à voix haute</label>
+    <label class="chk"><input id="idbg" type="checkbox"> Diagnostic de connexion</label>
+    <div class="row2"><button id="btest" class="alt">🔊 Voix</button><button id="btia" class="alt">🤖 IA</button></div>
+    <p id="vstat"></p><p id="iastat"></p>
+  </details>
+  <p class="hint">Pendant le live : 3 appuis en haut à gauche pour revenir ici.</p>
 </div>
 </div>
 
@@ -518,7 +526,10 @@ function start(isDemo){
   T0=Date.now();nextGrinch=isDemo?35000:240000;nextLaw=isDemo?80000:480000;
   if(isDemo)status("🎮 mode démo");else{accepted=0;store.set(DAY,0);$("cnum").textContent=0;if($("idbg").checked)$("dbg").style.display="block";connect()} layout();
 }
-$("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key"); $("igem").value=store.get("pb_gem");
+function readyInfo(){const u=store.get("pb_user")||"petitbourg.village",k=store.get("pb_key"),g=store.get("pb_gem");
+  $("ready").innerHTML="👤 @"+esc(u)+"<br>"+(k?"✅ Chat prêt":"⚠️ Clé Euler manquante")+" · "+(g?"✅ IA prête":"➖ IA désactivée")+"<br>🏡 "+Object.keys(DB.u).length+" habitants enregistrés";
+  if(!k)$("cfg").open=true}
+$("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key"); $("igem").value=store.get("pb_gem"); setTimeout(readyInfo,0); ["iuser","ikey","igem"].forEach(i=>$(i).addEventListener("change",()=>{store.set({iuser:"pb_user",ikey:"pb_key",igem:"pb_gem"}[i],$(i).value.trim());readyInfo()}));
 $("btest").onclick=async()=>{unlockAudio();await loadVoices();say("ok");await sleep(2600);await readAloud("Petitbourg village dit : bonjour tout le monde !")};
 $("btia").onclick=async()=>{const k=$("igem").value.trim();store.set("pb_gem",k);const st=$("iastat");
   if(!k){st.textContent="❌ Aucune clé collée.";return}
@@ -527,7 +538,7 @@ $("btia").onclick=async()=>{const k=$("igem").value.trim();store.set("pb_gem",k)
   if(a){st.textContent="✅ L'IA fonctionne ! Réponse : « "+a+" »";unlockAudio();readAloud(a)}
   else{const e=IA_LASTERR||"";st.textContent="❌ Pas de réponse. "+(/400|INVALID|API_KEY/i.test(e)?"Clé refusée : vérifie qu'elle est bien collée (elle commence par AIza).":/429|RESOURCE|QUOTA/i.test(e)?"Quota dépassé ou compte sans accès gratuit pour l'instant.":/403|PERMISSION/i.test(e)?"Accès refusé pour cette clé.":/injoignable/i.test(e)?"Connexion à Google impossible (réseau).":"Détail : "+e)+" Le jeu utilisera les réponses prévues."}};
 $("bstart").onclick=()=>start(false); $("bdemo").onclick=()=>start(true);
-let taps=0,tt=0;$("hide").onclick=()=>{taps=(Date.now()-tt<700)?taps+1:1;tt=Date.now();if(taps>=3){$("setup").style.display="flex";demo=true;try{ws&&ws.close()}catch(e){}}};
+let taps=0,tt=0;$("hide").onclick=()=>{taps=(Date.now()-tt<700)?taps+1:1;tt=Date.now();if(taps>=3){$("setup").style.display="flex";readyInfo();demo=true;try{ws&&ws.close()}catch(e){}}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{})});
 layout();
 </script>
