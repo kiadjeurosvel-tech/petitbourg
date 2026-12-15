@@ -39,6 +39,18 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 #verdict{position:absolute;left:0;right:0;top:36vh;text-align:center;z-index:8;font-size:13vw;letter-spacing:1px;opacity:0;transform:scale(.3);transition:transform .35s cubic-bezier(.2,1.8,.4,1),opacity .2s;-webkit-text-stroke:2px #000;text-shadow:0 6px 0 #000,0 0 24px rgba(0,0,0,.6);pointer-events:none}
 #idle{position:absolute;left:6vw;right:6vw;top:15vh;z-index:6;text-align:center;background:#0d0d22d9;border:3px solid var(--gold);border-radius:16px;padding:2vh 3vw;font-size:5.4vw;color:var(--gold);transition:opacity .4s}
 #idle small{color:#fff;font-size:3.8vw;font-family:system-ui;font-weight:800}
+#law{position:absolute;top:10.6vh;left:4vw;right:4vw;z-index:7;display:none;text-align:center;font:900 2.7vw system-ui;background:#ffd54a;color:#16161d;border:2px solid #16161d;border-radius:99px;padding:.3vh 2vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ev{position:absolute;left:4vw;right:4vw;top:13vh;z-index:12;background:#0d0d22f2;border:3px solid #ffd54a;border-radius:18px;padding:1.6vh 4vw;text-align:center;transform:scale(.4);opacity:0;transition:.35s cubic-bezier(.2,1.5,.4,1);pointer-events:none}
+#ev.on{transform:none;opacity:1}
+#ev h3{font-size:5.6vw;color:#ffd54a;margin-bottom:1vh}
+#ev p{font:800 3.6vw/1.35 system-ui;margin:.5vh 0}#ev p.clue{color:#7dff9a}#ev p.big{font-size:14vw}#ev p.big2{font-size:4.6vw;color:#ffd54a}#ev p.eff{color:#9fd4ff}
+#ev .opt{position:relative;display:flex;align-items:center;gap:2vw;background:#ffffff1a;border-radius:10px;margin:.7vh 0;padding:.8vh 2vw;overflow:hidden;font:800 3.4vw system-ui;text-align:left}
+#ev .opt b{font-size:5vw;color:#ffd54a;z-index:1}#ev .opt span{flex:1;z-index:1}#ev .opt em{font-style:normal;z-index:1;font-size:4vw}
+#ev .opt i{position:absolute;left:0;top:0;bottom:0;background:#1fc25c88;transition:width .4s}
+#ev #evtime,#ev #props{font:800 3.2vw system-ui;color:#fff;margin-top:.6vh}#ev #props div{color:#ffd54a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#recap{position:absolute;inset:0;z-index:30;background:rgba(8,6,30,.97);display:none;flex-direction:column;padding:6vh 5vw;gap:1.5vh;font-family:system-ui}
+#recap h2{color:#ffd54a;font:6vw "Arial Black",system-ui}#recap pre{flex:1;overflow:auto;white-space:pre-wrap;font:700 3.4vw/1.5 system-ui;background:#ffffff12;border-radius:12px;padding:2vh 3vw}
+#recap button{font:900 4.4vw system-ui;padding:1.6vh;border:none;border-radius:14px;color:#fff;background:#1fc25c;box-shadow:0 5px 0 #0b6a30}#recap button.alt{background:#3a4fb0;box-shadow:0 5px 0 #1d2a70}
 #verdict.on{opacity:1;transform:scale(1) rotate(-4deg)}
 #wait{position:absolute;top:36.5vh;left:22vw;z-index:6;font-size:2.6vw;background:#0d0d22d9;border:2px solid #4b5cff;padding:.7vh 2vw;border-radius:10px;width:32vw}
 #wait b{color:#8fa0ff;font-size:2.6vw}
@@ -134,6 +146,9 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 </div>
 
 <div id="verdict"></div>
+<div id="law"></div>
+<div id="ev"></div>
+<div id="recap"><h2>🏁 Récap du live</h2><pre id="rtext"></pre><button id="rcopy">📋 Copier le récap (pour Claude)</button><button id="rread" class="alt">🔊 La secrétaire lit le récap</button><button id="rclose" class="alt">↩️ Retour</button></div>
 <div id="idle">🚦 La douane est ouverte !<br><small>Écris un commentaire pour<br>faire entrer ta voiture 👇</small></div>
 <div id="wait"><b>🚗 FILE D'ATTENTE</b><div id="wlist"></div></div>
 <div id="cta">💬 COMMENTE<br>pour entrer à Petitbourg !</div>
@@ -157,6 +172,7 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
   <label>Clé Euler Stream<input id="ikey" type="password" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
   <label style="display:flex;gap:2vw;align-items:center"><input id="iread" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> La secrétaire lit les commentaires à voix haute</label>
   <label style="display:flex;gap:2vw;align-items:center"><input id="idbg" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> Afficher le diagnostic de connexion (pour les tests)</label>
+  <button id="brecap" class="alt">🏁 Fin du live : voir le récap</button>
   <button id="btia" class="alt">🤖 Tester l'IA</button>
   <p id="iastat">IA : colle ta clé Gemini puis appuie sur « Tester l'IA ».</p>
   <button id="btest" class="alt">🔊 Tester la voix du maire</button>
@@ -280,7 +296,7 @@ const IDLE=[
  "Likez le live pour réchauffer le village, il fait froid ici !",
  "__COUNT__"];
 let lastAct=Date.now(),idleBusy=false;
-setInterval(async()=>{if(demo||idleBusy||busy||queue.length||$("setup").style.display!=="none"||Date.now()-lastAct<3500)return;
+setInterval(async()=>{if(EV||demo||idleBusy||busy||queue.length||$("setup").style.display!=="none"||Date.now()-lastAct<3500)return;
   idleBusy=true;let l;do{l=pick(IDLE)}while(l===window._lastIdle&&IDLE.length>1);window._lastIdle=l;if(l==="__COUNT__")l=accepted?("Déjà "+accepted+" nouveaux habitants aujourd'hui ! Et toi, tu viens ?"):"Personne à la douane… Sois le premier habitant du jour !";
   await readAloud(l);lastAct=Date.now();idleBusy=false},1000);
 // lecture des commentaires à voix haute (voix du téléphone, gratuite)
@@ -290,13 +306,14 @@ if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pick
 function speakName(u){return String(u).replace(/[._]+/g," ").replace(/\d+/g,"").trim()||"voyageur"}
 function secShow(t){const b=$("sbub");b.innerHTML="<i>Secrétaire :</i> "+String(t).replace(/[<>]/g,"");b.classList.add("on");const m=document.querySelector("#sec .secr");m.classList.remove("talk");void m.offsetWidth;m.classList.add("talk")}
 function secHide(){$("sbub").classList.remove("on")}
-function readAloud(text){secShow(text);return new Promise(res0=>{const res=()=>{setTimeout(secHide,600);res0()};if(!("speechSynthesis" in window)||!$("iread").checked)return res();
+function readAloud(text){if(LAW&&LAW.type==="PIRATE"&&text&&!/^Arrr/.test(text))text="Arrr ! "+text;secShow(text);return new Promise(res0=>{const res=()=>{setTimeout(secHide,600);res0()};if(!("speechSynthesis" in window)||!$("iread").checked)return res();
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="fr-FR";if(FRV)u.voice=FRV;u.pitch=1.08;u.rate=1.05;u.volume=1;
   const mu=$("music");mu.volume=.08;let done=false;const end=()=>{if(!done){done=true;mu.volume=.3;res()}};u.onend=end;u.onerror=end;setTimeout(end,9000);speechSynthesis.speak(u)}catch(e){res()}})}
 function unlockAudio(){loadVoices();try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 const DEMO_N=["lea_77","maxou","sarah.bzh","yanis_off","ines.mtl","tom_23","kenza","noah.rx","jade_sn","lucas.fr","amina","theo_34","mamadou.k","chloe.lyn"];
 const DEMO_M=["je viens pour le concert 🎤","je veux voir le Père Noël","j'apporte des croissants","je cherche du chocolat chaud","je viens jouer au basket 🏀","je veux une maison !","c'est l'anniv de ma mamie","je suis perdu 😂","je veux patiner ⛸️"];
 const CARS=["#ff3348","#2b7de9","#1fc25c","#ffb21f","#9b59ff","#18c6b8","#ff6fd0","#ff7a1f"];
+const COLN=["rouge","bleu","vert","jaune","violet","turquoise","rose","orange"];
 const SLOT=[{t:22.5,w:18},{t:31,w:25},{t:41,w:32},{t:53,w:40}];
 const DAY="pb_acc_"+new Date().toDateString();
 let side=[],ST={},LAST={},turn="car",sideBusy=false;
@@ -306,13 +323,19 @@ const carSvg=c=>`<svg viewBox="0 0 100 74"><ellipse cx="50" cy="70" rx="45" ry="
 function clean(s,n){s=String(s||"").replace(/[<>]/g,"").trim();return s.length>n?s.slice(0,n-1)+"…":s}
 function add(user,motif,avatar,real,nick){
   const id=(user||"").toLowerCase(); if(!id)return;
+  const tx=String(motif||"").trim(), nk0=clean(String(nick||"").replace(/[^\p{L}\p{N} '-]/gu,"").trim(),24)||clean(user,18);
+  const vm=tx.match(/^\s*([1-3])\s*(?:\uFE0F?\u20E3)?\s*[!.]*\s*$/u);
+  if(VOTE&&vm){const n=Number(vm[1]);if(n<=VOTE.opts.length){VOTE.t[id]=n;renderVote()}if(real)lastReal=Date.now();return}
+  if(PROP&&/^\s*lo[iy]\b/i.test(tx)){const t=clean(tx.replace(/^\s*lo[iy]\s*[:\-,!]?\s*/i,""),70);if(t.length>2&&!BAD.test(t)&&!PROP.list.some(x=>x.id===id))PROP.list.push({id,nick:nk0,t});if(real)lastReal=Date.now();return}
+  if(real){REC.comments++;const cm=norm(tx).match(/(cameroun|france|belgique|suisse|canada|quebec|allemagne|cote d.?ivoire|senegal|maroc|algerie|tunisie|congo|gabon|mali|haiti|benin|togo|guinee|burkina|madagascar|tchad|niger|rwanda|luxembourg|italie|espagne|angleterre|usa|etats.unis)/);if(cm)REC.countries[cm[1]]=(REC.countries[cm[1]]||0)+1}
   if(real)lastReal=Date.now();
   const nk=clean(String(nick||"").replace(/[^\p{L}\p{N} '-]/gu,"").trim(),24);
   if(seen.has(id)&&ST[id]==="no")seen.delete(id); // refusé avant : nouvelle chance
   else if(seen.has(id)||queue.some(q=>q.id===id)||queue.length>=30){side.push({id,user:clean(user,22),nick:nk,motif:clean(motif,90)||"…"});return}
-  const el=document.createElement("div");el.className="car";el.innerHTML=carSvg(pick(CARS))+`<div class="tag"><b>@${clean(user,18)}</b><i>« ${clean(motif,46)||"…"} »</i></div>`;
+  const el=document.createElement("div");el.className="car";const ci=Math.floor(R()*CARS.length);el.innerHTML=carSvg(CARS[ci])+`<div class="tag"><b>@${clean(user,18)}</b><i>« ${clean(motif,46)||"…"} »</i></div>`;
   el.style.top="62vh";el.style.width="40vw";el.style.opacity=0;$("queue").appendChild(el);
-  queue.push({id,user:clean(user,22),nick:clean(String(nick||"").replace(/[^\p{L}\p{N} '-]/gu,"").trim(),24),motif:clean(motif,64)||"…",avatar,el});
+  queue.push({id,user:clean(user,22),nick:clean(String(nick||"").replace(/[^\p{L}\p{N} '-]/gu,"").trim(),24),motif:clean(motif,64)||"…",avatar,el,color:COLN[ci]});
+  if(LAW&&LAW.type==="COLOR"&&COLN[ci]===LAW.color&&queue.length>2){const q=queue.pop();queue.splice(1,0,q)}
   requestAnimationFrame(layout); play("spop",.45);
 }
 function layout(){queue.forEach((q,i)=>{const sl=SLOT[Math.min(i,SLOT.length-1)];q.el.style.top=sl.t+"vh";q.el.style.width=sl.w+"vw";q.el.style.transform="translateX(-50%)";q.el.style.zIndex=10+i;q.el.style.opacity=i<SLOT.length-1?1:0;q.el.classList.toggle("far",false);q.el.querySelector(".tag").style.opacity=i<3?1:0});
@@ -323,27 +346,34 @@ function confetti(){for(let i=0;i<46;i++){const c=document.createElement("div");
 function verdict(t,ok){const v=$("verdict");v.textContent=t;v.style.color=ok?"#3dff8a":"#ff4458";v.classList.add("on");setTimeout(()=>v.classList.remove("on"),1300)}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function step(){
-  if(busy||!queue.length||(side.length&&turn==="car"))return; busy=true;
+  if(EV||busy||!queue.length||(side.length&&turn==="car"))return; busy=true;
   const q=queue[0]; num++; store.set("pb_num",num);
   const p=$("pass"),st=$("stamp"); st.className="";
-  $("pnum").textContent="N° "+String(num).padStart(4,"0"); $("pname").textContent="@"+q.user; $("pmotif").textContent="« "+q.motif+" »";
-  $("pjob").textContent=pick(JOBS); $("mrz").textContent=("P<PBG<<"+q.user.toUpperCase().replace(/[^A-Z0-9]/g,"<")+"<<<<<<<<<<<<<<<<<<<<").slice(0,34);
+  const rec=DB.u[q.id], ret=!!(rec&&rec.ok); q.job=ret?rec.job:pick(JOBS);
+  if(ret&&rec.lastS!==SESSION){rec.visits=(rec.visits||1)+1;rec.lastS=SESSION;if(!demo)saveDB()}
+  $("pnum").textContent="N° "+String(ret?rec.num:DB.next).padStart(4,"0")+(ret?" ⭐":""); $("pname").textContent="@"+q.user; $("pmotif").textContent="« "+q.motif+" »";
+  $("pjob").textContent=q.job; $("mrz").textContent=("P<PBG<<"+q.user.toUpperCase().replace(/[^A-Z0-9]/g,"<")+"<<<<<<<<<<<<<<<<<<<<").slice(0,34);
   const a=$("ava"); if(q.avatar){a.style.backgroundImage=`url("${q.avatar}")`;a.textContent=""}else{a.style.backgroundImage="";a.textContent=pick(["😀","😎","🤠","🥳","🧑‍🎄","🤓","😇","🦸"])}
   p.classList.add("in"); lastAct=Date.now(); while(idleBusy)await sleep(200);
   const nick=q.nick||speakName(q.user), rush=queue.length>4, txt=q.motif.replace(/[«»"]/g,"");
   const bad=BAD.test(q.motif);
-  await readAloud("Monsieur le maire, voici "+nick+" !"); if(!rush) await say("p");
+  if(ret)await readAloud("Monsieur le maire, revoici "+nick+", habitant numéro "+rec.num+(rec.visits>1?", c'est sa "+rec.visits+"e visite":"")+" !");
+  else await readAloud("Monsieur le maire, voici "+nick+" !");
+  if(!rush) await say("p");
   if(bad){$("pmotif").textContent="« ✂️ censuré par la mairie »";await readAloud("Hum… ce message est censuré par la mairie !")}
   else if(isHi(txt)){bubble("Salut "+clean(nick,14)+" ! 👋");await readAloud("Bienvenue à toi, "+nick+" !")}
-  else if(isQ(txt)){const pa=askAI(txt,nick);await readAloud(nick+" demande : "+txt);const a=(await pa)||answer(txt);await readAloud(a)}
+  else if(isQ(txt)){REC.questions++;const pa=askAI(txt,nick);await readAloud(nick+" demande : "+txt);const a=(await pa)||answer(txt);await readAloud(a)}
   else{const pr=reactAI(txt,nick);await readAloud(nick+" dit : "+txt);const r=await pr;if(r)await readAloud(r)}
   await sleep(200);
   const m=q.motif.toLowerCase(), noel=/no[eë]l|sapin|cadeau|p[eè]re|chocolat|concert|maire/.test(m);
-  const ok=!bad&&(noel||R()<.78), v=ok?OK[num%3]:NO[num%3];
+  const ok=!bad&&(ret||lawDecide(q,txt,noel)), v=ret?["BON RETOUR","Habitant n° "+rec.num]:(ok?OK[num%3]:NO[num%3]);
   st.innerHTML=v[0]+"<small>"+v[1]+"</small>"; st.style.color=st.style.borderColor=ok?"#12923f":"#d11a2a";
-  st.classList.add("on"); play("sstamp",.9); verdict(ok?pick(BIG_OK):pick(BIG_NO),ok); await say(ok?"ok":"no");
-  if(ok){confetti();accepted++;if(!demo)store.set(DAY,accepted);$("cnum").textContent=accepted}
-  if(!rush)await readAloud(ok?("C'est noté ! "+nick+" est l'habitant numéro "+accepted+" de Petitbourg !"):("Désolée "+nick+", retente ta chance avec un autre commentaire !"));
+  st.classList.add("on"); play("sstamp",.9); verdict(ret?"BON RETOUR !":(ok?pick(BIG_OK):pick(BIG_NO)),ok); await say(ok?"ok":"no");
+  if(ok&&!ret){confetti();accepted++;if(!demo)store.set(DAY,accepted);$("cnum").textContent=accepted;
+    DB.u[q.id]={num:DB.next++,job:q.job,nick,first:new Date().toLocaleDateString("fr-FR"),visits:1,lastS:SESSION,ok:true};if(!demo)saveDB();REC.news.push(nick)}
+  if(ret)REC.back.push(nick); if(!ok)REC.refus++;
+  if(!rush)await readAloud(ret?("Bon retour parmi nous, "+nick+" !"):ok?("C'est noté ! "+nick+" est l'habitant numéro "+DB.u[q.id].num+" de Petitbourg !"):
+    (LAW&&LAW.type==="WORD"&&!bad?("Désolée "+nick+", la loi dit qu'il faut écrire « "+LAW.word+" » pour entrer !"):("Désolée "+nick+", retente ta chance avec un autre commentaire !")));
   else await sleep(600);
   q.el.querySelector(".tag").style.opacity=0;
   if(ok){$("gate").classList.add("up");await sleep(350);q.el.style.top="16vh";q.el.style.width="4vw";q.el.style.opacity=0}
@@ -353,15 +383,99 @@ async function step(){
   await sleep(500); busy=false;
 }
 setInterval(step,250);
+// ===== passeports permanents (gardés sur ce téléphone)
+let DB={u:{},next:1};try{const d=JSON.parse(store.get("pb_db")||"null");if(d&&d.u)DB=d}catch(e){}
+function saveDB(){store.set("pb_db",JSON.stringify(DB))}
+const SESSION=Date.now();
+function norm(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+function esc(t){return String(t||"").replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}
+// ===== récap du live
+const REC={start:Date.now(),news:[],back:[],refus:0,comments:0,questions:0,laws:[],grinch:{caught:0,escaped:0,innocents:0},countries:{}};
+function recapText(){const dur=Math.max(1,Math.round((Date.now()-REC.start)/60000));
+  const pays=Object.entries(REC.countries).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+" ("+v+")").join(", ")||"—";
+  return "RÉCAP LIVE PETITBOURG – "+new Date(REC.start).toLocaleDateString("fr-FR")+" ("+dur+" min)\n"+
+  "Commentaires : "+REC.comments+" · Questions : "+REC.questions+"\n"+
+  "Nouveaux habitants ("+REC.news.length+") : "+(REC.news.join(", ")||"—")+"\n"+
+  "Habitants revenus ("+REC.back.length+") : "+(REC.back.join(", ")||"—")+"\n"+
+  "Refoulés : "+REC.refus+"\n"+
+  "Lois votées : "+(REC.laws.join(" | ")||"—")+"\n"+
+  "Grinch : attrapé "+REC.grinch.caught+" fois, échappé "+REC.grinch.escaped+" fois, innocents fouillés "+REC.grinch.innocents+"\n"+
+  "Pays présents : "+pays+"\n"+
+  "Total des habitants enregistrés : "+Object.keys(DB.u).length}
+function showRecap(){const t=recapText();store.set("pb_last_recap",t);$("rtext").textContent=t;$("recap").style.display="flex"}
+$("brecap").onclick=showRecap;$("rclose").onclick=()=>{$("recap").style.display="none"};
+$("rcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("rtext").textContent);$("rcopy").textContent="✅ Copié ! Colle-le dans Claude"}catch(e){$("rcopy").textContent="Sélectionne le texte et copie-le"}};
+$("rread").onclick=()=>{unlockAudio();readAloud("Récap du live ! "+REC.comments+" commentaires, "+REC.news.length+" nouveaux habitants"+(REC.laws.length?", et la loi votée : "+REC.laws[REC.laws.length-1]:"")+". Merci à tous, et à demain à Petitbourg !")};
+// ===== lois & événements
+let EV=false,LAW=null,VOTE=null,PROP=null,T0=0,nextGrinch=0,nextLaw=0;
+function evShow(title,html){const e=$("ev");e.innerHTML="<h3>"+title+"</h3>"+html;e.classList.add("on")}
+function evHide(){$("ev").classList.remove("on")}
+async function waitIdle(){for(let i=0;i<150&&(busy||sideBusy||idleBusy);i++)await sleep(200);try{speechSynthesis.cancel()}catch(e){}}
+function renderVote(){if(!VOTE||!$("evopts"))return;const c=[0,0,0,0];Object.values(VOTE.t).forEach(n=>c[n]++);const tot=Math.max(1,c[1]+c[2]+c[3]);
+  $("evopts").innerHTML=VOTE.opts.map((o,i)=>`<div class="opt"><i style="width:${Math.round(c[i+1]/tot*100)}%"></i><b>${i+1}</b><span>${esc(o)}</span><em>${c[i+1]}</em></div>`).join("")}
+function renderProp(){const d=$("props");if(d&&PROP)d.innerHTML=PROP.list.slice(-4).map(p=>`<div>📜 ${esc(p.nick)} : ${esc(p.t)}</div>`).join("")||"<div>En attente de propositions…</div>"}
+async function runVote(title,opts,secs,intro){VOTE={opts,t:{}};evShow(title,`<div id="evopts"></div><div id="evtime"></div>`);renderVote();
+  if(intro)readAloud(intro);const end=Date.now()+secs*1000;
+  while(Date.now()<end){$("evtime").textContent="⏱️ "+Math.ceil((end-Date.now())/1000)+" s · écris "+opts.map((_,i)=>i+1).join(" ou ");await sleep(300)}
+  const c=[0,0,0,0];Object.values(VOTE.t).forEach(n=>c[n]++);VOTE=null;let best=1;for(let i=2;i<=opts.length;i++)if(c[i]>c[best])best=i;
+  return{win:best,counts:c,total:c[1]+c[2]+c[3]}}
+function classifyLaw(t){const s=norm(t);
+  if(/pirate/.test(s))return{type:"PIRATE",desc:"🏴‍☠️ La secrétaire parle comme un pirate !",say:"Arrr, moussaillons !"};
+  const col=COLN.find(c=>s.includes(c));if(col)return{type:"COLOR",color:col,desc:"🚗 Les voitures "+col+"s passent en priorité et sont acceptées !",say:"Les voitures "+col+"s sont les reines du village !"};
+  const w=(s.match(/(bonjour|salut|merci|s.il (?:te|vous) plait|chocolat|noel|cadeau|neige|danse|chanson|sapin|basket|pizza|amour|maire)/)||[])[1];
+  if(w&&/(dire|ecrire|parler|faut|oblig|doit|doivent|sinon)/.test(s)){const word=/plait/.test(w)?"s'il vous plaît":w;return{type:"WORD",word:norm(word).includes("plait")?"plait":norm(word),shown:word,desc:"🗣️ Pour entrer, il faut écrire « "+word+" » !",say:"Pour entrer, il faudra écrire "+word+" !"}}
+  if(/(personne|ferm|interdit|refus|aucun)/.test(s))return{type:"ALL_NO",desc:"⛔ La douane refuse presque tout le monde !",say:"Bon courage pour entrer !"};
+  if(/(tout le monde|tous|accept|ouvert|gratuit|libre)/.test(s))return{type:"ALL_OK",desc:"✅ Tout le monde est accepté !",say:"Tout le monde entre à Petitbourg !"};
+  return{type:"SYMB",desc:"📜 Loi symbolique : le maire la signe avec honneur !",say:"Le maire la signe avec honneur !"}}
+function lawDecide(q,txt,noel){const L=LAW&&LAW.type;
+  if(L==="ALL_OK")return true;if(L==="ALL_NO")return R()<.15;
+  if(L==="WORD")return norm(txt).includes(LAW.word);
+  if(L==="COLOR"&&q.color===LAW.color)return true;
+  return noel||R()<.78}
+async function lawEvent(){EV=true;await waitIdle();PROP={list:[],read:0};
+  evShow("📜 PROPOSEZ UNE LOI !",`<p>Écris <b>LOI</b> + ton idée</p><p style="opacity:.8">ex. : loi tout le monde doit dire bonjour</p><div id="props"></div><div id="evtime"></div>`);renderProp();
+  await readAloud("C'est l'heure de voter une nouvelle loi pour Petitbourg ! Écrivez LOI suivi de votre idée. Par exemple : loi, tout le monde doit dire bonjour !");
+  const end=Date.now()+50000;
+  while(Date.now()<end){const t=$("evtime");if(t)t.textContent="⏱️ "+Math.ceil((end-Date.now())/1000)+" s";
+    if(PROP.read<PROP.list.length){const p=PROP.list[PROP.read++];renderProp();await readAloud(p.nick+" propose : "+p.t)}else await sleep(400)}
+  const L=PROP.list;PROP=null;
+  if(!L.length){await readAloud(LAW?"Aucune proposition… la loi actuelle reste en vigueur !":"Aucune loi proposée cette fois… On réessaiera tout à l'heure !");evHide();EV=false;lastAct=Date.now();return}
+  const opts=[...L].sort(()=>R()-.5).slice(0,3);let win;
+  if(opts.length===1){win=opts[0];await readAloud("Une seule proposition… elle est adoptée !")}
+  else{const v=await runVote("🗳️ VOTEZ LA LOI !",opts.map(o=>o.t),30,"On vote ! Écrivez "+opts.map((_,i)=>i+1).join(", ")+" dans le chat !");win=opts[v.win-1]}
+  LAW=classifyLaw(win.t);REC.laws.push(win.t+" (par "+win.nick+")");
+  $("law").textContent="📜 LOI : "+win.t;$("law").style.display="block";
+  evShow("📜 LOI ADOPTÉE !",`<p class="big2">« ${esc(win.t)} »</p><p>proposée par ${esc(win.nick)}</p><p class="eff">${esc(LAW.desc)}</p>`);confetti();await say("ok");
+  await readAloud("La loi est adoptée : "+win.t+" ! Proposée par "+win.nick+". "+LAW.say);
+  await sleep(1500);evHide();EV=false;lastAct=Date.now()}
+const CLUES_G=["ses chaussures sont vertes","il sent le sapin brûlé","il cache un sac de cadeaux","il a des poils verts sur les mains","il ricane bizarrement","il refuse de chanter Jingle Bells"];
+const CLUES_I=["il porte un bonnet rouge","il sourit à tout le monde","il a apporté des biscuits","il fredonne Jingle Bells","il a un pull de Noël"];
+const FAKE=["papy_noel","lutin_sympa","jean_neige","marie.flocon","bob_renne","gerard_sapin"];
+async function grinchEvent(){EV=true;await waitIdle();
+  const isG=R()<.55,name=pick(FAKE)+"_"+Math.floor(R()*90+10),clue=isG?(R()<.75?pick(CLUES_G):pick(CLUES_I)):(R()<.75?pick(CLUES_I):pick(CLUES_G));
+  await readAloud("Attention ! Un voyageur suspect arrive à la douane… "+name.replace(/[._]/g," ")+". Indice : "+clue+". Est-ce le Grinch déguisé ?");
+  const v=await runVote("🕵️ SUSPECT : @"+esc(name)+"<br><span style='font-size:3.4vw;color:#7dff9a'>🔎 "+esc(clue)+"</span>",["Le laisser passer ✅","Fouiller la voiture 🔍"],25,"Écrivez 1 pour le laisser passer, 2 pour fouiller sa voiture !");
+  const fouille=v.total>0&&v.win===2;
+  if(fouille&&isG){REC.grinch.caught++;evShow("🎉 C'ÉTAIT LE GRINCH !","<p class='big'>😈💚</p><p>Bravo Petitbourg, le village est sauvé !</p>");confetti();await say("no");await readAloud("C'était bien le Grinch ! Bravo à tous, le village est sauvé !")}
+  else if(fouille){REC.grinch.innocents++;evShow("😅 OUPS…","<p class='big'>🧳</p><p>C'était juste un touriste !</p>");await readAloud("Oups… c'était juste un touriste. Désolée monsieur, bon séjour à Petitbourg !")}
+  else if(isG){REC.grinch.escaped++;evShow("😈 LE GRINCH S'EST ÉCHAPPÉ !","<p class='big'>🎁💨</p><p>Il a volé un cadeau du village…</p>");await readAloud("Oh non ! C'était le Grinch ! Il a volé un cadeau du village… Soyez plus vigilants la prochaine fois !")}
+  else{evShow("✅ VOYAGEUR HONNÊTE","<p class='big'>🙂</p><p>Bienvenue à Petitbourg !</p>");await say("ok")}
+  await sleep(2200);evHide();EV=false;lastAct=Date.now()}
+setInterval(()=>{if(!T0||EV||$("setup").style.display!=="none"||$("recap").style.display==="flex")return;
+  const cyc=demo?150000:600000,el=Date.now()-T0;
+  if(el>nextGrinch){nextGrinch+=cyc;grinchEvent()}else if(el>nextLaw){nextLaw+=cyc;lawEvent()}},1000);
+// démo : faux votes et fausses propositions
+setInterval(()=>{if(!demo)return;if(VOTE&&R()<.6)VOTE.t["bot"+Math.floor(R()*999)]=1+Math.floor(R()*VOTE.opts.length),renderVote();
+  if(PROP&&PROP.list.length<4&&R()<.1){PROP.list.push({id:"b"+R(),nick:pick(DEMO_N),t:pick(["tout le monde doit dire bonjour","les voitures rouges passent en priorité","le maire parle comme un pirate","personne n'entre ce soir","il faut écrire chocolat pour entrer"])})}},700);
 // réponses à TOUS les autres commentaires (personne déjà passée ou déjà dans la file)
-setInterval(async()=>{if(busy||sideBusy||idleBusy||!side.length||$("setup").style.display!=="none")return;
+setInterval(async()=>{if(EV||busy||sideBusy||idleBusy||!side.length||$("setup").style.display!=="none")return;
   if(queue.length&&turn==="car")return;
   sideBusy=true;busy=true;const c=side.shift(),nick=c.nick||speakName(c.user),txt=c.motif.replace(/[«»"]/g,""),low=txt.toLowerCase().trim(),short=side.length>4;
   lastAct=Date.now();
   if(BAD.test(txt))await readAloud(nick+", ce message est censuré par la mairie !");
   else if(LAST[c.id]===low)await readAloud(pick([nick+", tu l'as déjà dit, c'est bien noté !",nick+", message reçu deux fois, le maire a compris !"]));
   else if(isHi(txt))await readAloud(pick(["Re-bonjour "+nick+" !","Coucou "+nick+", content de te revoir !"]));
-  else if(isQ(txt)){const pa=askAI(txt,nick);if(!short)await readAloud(nick+" demande : "+txt);await readAloud((await pa)||((short?nick+", ":"")+answer(txt)))}
+  else if(isQ(txt)){REC.questions++;const pa=askAI(txt,nick);if(!short)await readAloud(nick+" demande : "+txt);await readAloud((await pa)||((short?nick+", ":"")+answer(txt)))}
   else{const pr=short?Promise.resolve(""):reactAI(txt,nick);await readAloud(nick+" dit : "+txt);const r=await pr;
     if(r)await readAloud(r);else if(!short)await readAloud(ST[c.id]==="ok"?pick(["Merci "+nick+" ! Tu es déjà habitant de Petitbourg.","Bien noté "+nick+", le maire te salue !","Merci "+nick+", ça fait plaisir !"]):pick(["Patience "+nick+", ta voiture arrive bientôt à la douane !",nick+", ta voiture est dans la file, ça arrive !"]))}
   LAST[c.id]=low;lastAct=Date.now();turn="car";busy=false;sideBusy=false},300);
@@ -401,6 +515,7 @@ function start(isDemo){
   demo=isDemo; store.set("pb_user",$("iuser").value.trim()); store.set("pb_key",$("ikey").value.trim()); store.set("pb_gem",$("igem").value.trim());
   $("setup").style.display="none"; unlockAudio(); const mu=$("music"); mu.volume=.3; mu.onended=nextTrack;nextTrack();
   if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});
+  T0=Date.now();nextGrinch=isDemo?35000:240000;nextLaw=isDemo?80000:480000;
   if(isDemo)status("🎮 mode démo");else{accepted=0;store.set(DAY,0);$("cnum").textContent=0;if($("idbg").checked)$("dbg").style.display="block";connect()} layout();
 }
 $("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key"); $("igem").value=store.get("pb_gem");
