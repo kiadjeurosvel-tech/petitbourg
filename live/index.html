@@ -246,10 +246,13 @@ Règles de réponse :
 - Ne te moque jamais de quelqu'un et ne répète jamais d'insulte.`;
 const GEM_MODELS=["gemini-flash-lite-latest","gemini-flash-latest","gemini-2.5-flash-lite","gemini-2.5-flash"];let IA_OK=null,iaLast=0;
 function tidyIA(t){return String(t||"").replace(/[*_#`>\[\]]/g,"").replace(/https?:\/\/\S+/g,"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").replace(/\s+/g," ").trim().slice(0,240)}
-async function askAI(q,nick){const key=store.get("pb_gem");if(!key)return "";
-  if(Date.now()-iaLast<12000)return ""; iaLast=Date.now(); // quota gratuit : ~5 questions/minute max
+async function reactAI(t,nick){ // réaction personnalisée à un commentaire (moins prioritaire que les questions)
+  if(!store.get("pb_gem")||Date.now()-iaLast<20000||t.replace(/[^\p{L}]/gu,"").length<4)return "";
+  return askAI(t,nick,true)}
+async function askAI(q,nick,react){const key=store.get("pb_gem");if(!key)return "";
+  if(Date.now()-iaLast<12000)return ""; iaLast=Date.now(); // quota gratuit : ~5 requêtes/minute max
   const body={systemInstruction:{parts:[{text:SYS_IA+"\nContexte du live : "+accepted+" nouveaux habitants acceptés aujourd'hui."}]},
-    contents:[{role:"user",parts:[{text:nick+" écrit dans le chat : « "+q+" »"}]}],generationConfig:{maxOutputTokens:120,temperature:.7}};
+    contents:[{role:"user",parts:[{text:nick+" écrit dans le chat : « "+q+" »"+(react?"\nCe n'est pas une question : réagis en UNE phrase courte et chaleureuse (15 mots maximum), personnalisée à ce qu'il a écrit, sans poser de question.":"")}]}],generationConfig:{maxOutputTokens:120,temperature:.7}};
   for(const m of GEM_MODELS){try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),7000);
     const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:c.signal});clearTimeout(tm);
     if(r.status===404)continue; const j=await r.json(); const a=tidyIA(j?.candidates?.[0]?.content?.parts?.map(x=>x.text||"").join(" "));
@@ -333,7 +336,7 @@ async function step(){
   if(bad){$("pmotif").textContent="« ✂️ censuré par la mairie »";await readAloud("Hum… ce message est censuré par la mairie !")}
   else if(isHi(txt)){bubble("Salut "+clean(nick,14)+" ! 👋");await readAloud("Bienvenue à toi, "+nick+" !")}
   else if(isQ(txt)){const pa=askAI(txt,nick);await readAloud(nick+" demande : "+txt);const a=(await pa)||answer(txt);await readAloud(a)}
-  else await readAloud(nick+" dit : "+txt);
+  else{const pr=reactAI(txt,nick);await readAloud(nick+" dit : "+txt);const r=await pr;if(r)await readAloud(r)}
   await sleep(200);
   const m=q.motif.toLowerCase(), noel=/no[eë]l|sapin|cadeau|p[eè]re|chocolat|concert|maire/.test(m);
   const ok=!bad&&(noel||R()<.78), v=ok?OK[num%3]:NO[num%3];
@@ -359,8 +362,8 @@ setInterval(async()=>{if(busy||sideBusy||idleBusy||!side.length||$("setup").styl
   else if(LAST[c.id]===low)await readAloud(pick([nick+", tu l'as déjà dit, c'est bien noté !",nick+", message reçu deux fois, le maire a compris !"]));
   else if(isHi(txt))await readAloud(pick(["Re-bonjour "+nick+" !","Coucou "+nick+", content de te revoir !"]));
   else if(isQ(txt)){const pa=askAI(txt,nick);if(!short)await readAloud(nick+" demande : "+txt);await readAloud((await pa)||((short?nick+", ":"")+answer(txt)))}
-  else{await readAloud(nick+" dit : "+txt);
-    if(!short)await readAloud(ST[c.id]==="ok"?pick(["Merci "+nick+" ! Tu es déjà habitant de Petitbourg.","Bien noté "+nick+", le maire te salue !","Merci "+nick+", ça fait plaisir !"]):pick(["Patience "+nick+", ta voiture arrive bientôt à la douane !",nick+", ta voiture est dans la file, ça arrive !"]))}
+  else{const pr=short?Promise.resolve(""):reactAI(txt,nick);await readAloud(nick+" dit : "+txt);const r=await pr;
+    if(r)await readAloud(r);else if(!short)await readAloud(ST[c.id]==="ok"?pick(["Merci "+nick+" ! Tu es déjà habitant de Petitbourg.","Bien noté "+nick+", le maire te salue !","Merci "+nick+", ça fait plaisir !"]):pick(["Patience "+nick+", ta voiture arrive bientôt à la douane !",nick+", ta voiture est dans la file, ça arrive !"]))}
   LAST[c.id]=low;lastAct=Date.now();turn="car";busy=false;sideBusy=false},300);
 setInterval(()=>{$("idle").style.opacity=(!queue.length&&!busy)?1:0},300);
 setInterval(()=>{if(demo&&queue.length<3)add(pick(DEMO_N)+"_"+Math.floor(R()*90+10),pick(DEMO_M),null,false)},3500);
