@@ -286,7 +286,7 @@ async function askAI(q,nick,react){const key=store.get("pb_gem");if(!key)return 
   return ""}
 let IA_LASTERR="";
 function dbgIA(t){IA_LASTERR=t;const d=$("dbg");if(d&&d.style.display==="block")d.textContent=(d.textContent.split("\n🤖")[0])+"\n"+t}
-function answer(t){for(const[r,a]of FAQ)if(r.test(t))return a==="__COUNT__"?("Aujourd'hui, "+accepted+" nouveaux habitants sont déjà entrés à Petitbourg !"):a;return "Excellente question ! Je la note pour le conseil municipal de Petitbourg."}
+function answer(t){for(const[r,a]of FAQ)if(r.test(t))return a==="__COUNT__"?(accepted===1?"Aujourd'hui, un nouvel habitant est déjà entré à Petitbourg !":"Aujourd'hui, "+accepted+" nouveaux habitants sont déjà entrés à Petitbourg !"):a;return "Excellente question ! Je la note pour le conseil municipal de Petitbourg."}
 const IDLE=[
  "Bonsoir à tous ! Ici la secrétaire de la mairie. La douane de Petitbourg est ouverte !",
  "Vous venez d'arriver ? Bienvenue ! Écrivez un commentaire et votre voiture passe la frontière !",
@@ -355,8 +355,12 @@ function bubble(t){const b=$("bubble");b.textContent=t;b.classList.add("on");$("
 function confetti(){for(let i=0;i<46;i++){const c=document.createElement("div");c.className="conf";c.style.background=pick(LC);c.style.left="50vw";c.style.top="42vh";c.style.setProperty("--dx",(R()*90-45)+"vw");c.style.setProperty("--dy",(R()*-40+10)+"vh");c.style.animationDelay=R()*.15+"s";$("app").appendChild(c);setTimeout(()=>c.remove(),1900)}}
 function verdict(t,ok){const v=$("verdict");v.textContent=t;v.style.color=ok?"#3dff8a":"#ff4458";v.classList.add("on");setTimeout(()=>v.classList.remove("on"),1300)}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let busySince=0;
 async function step(){
-  if(EV||busy||!queue.length||(side.length&&turn==="car"))return; busy=true;
+  if(EV||busy||!queue.length||(side.length&&turn==="side"))return; busy=true; busySince=Date.now();
+  try{await stepInner()}catch(e){console.log("step",e);try{const q=queue.shift();if(q&&q.el)q.el.remove();$("pass").classList.remove("in");$("gate").classList.remove("up");layout()}catch(_){}} finally{busy=false}
+}
+async function stepInner(){
   const q=queue[0]; num++; store.set("pb_num",num);
   const p=$("pass"),st=$("stamp"); st.className="";
   const rec=DB.u[q.id], ret=!!(rec&&rec.ok); q.job=ret?rec.job:pick(JOBS);
@@ -393,6 +397,10 @@ async function step(){
   await sleep(500); busy=false;
 }
 setInterval(step,250);
+setInterval(()=>{const n=Date.now();
+  if(busy&&busySince&&n-busySince>60000){busy=false;sideBusy=false;console.log("watchdog: busy reset")}
+  if(EV&&evSince&&n-evSince>150000){EV=false;VOTE=null;PROP=null;evHide();console.log("watchdog: event reset")}
+  if(idleBusy&&n-lastAct>40000){idleBusy=false}},5000);
 // ===== passeports permanents (gardés sur ce téléphone)
 let DB={u:{},next:1};try{const d=JSON.parse(store.get("pb_db")||"null");if(d&&d.u)DB=d}catch(e){}
 function saveDB(){store.set("pb_db",JSON.stringify(DB))}
@@ -442,17 +450,19 @@ function lawDecide(q,txt,noel){const L=LAW&&LAW.type;
   if(L==="WORD")return norm(txt).includes(LAW.word);
   if(L==="COLOR"&&q.color===LAW.color)return true;
   return noel||R()<.78}
-async function lawEvent(){EV=true;await waitIdle();PROP={list:[],read:0};
+let evSince=0;
+async function lawEvent(){EV=true;evSince=Date.now();try{await lawInner()}catch(e){console.log("law",e);VOTE=null;PROP=null}finally{evHide();EV=false;lastAct=Date.now()}}
+async function lawInner(){await waitIdle();PROP={list:[],read:0};
   evShow("📜 PROPOSEZ UNE LOI !",`<p>Écris <b>LOI</b> + ton idée</p><p style="opacity:.8">ex. : loi tout le monde doit dire bonjour</p><div id="props"></div><div id="evtime"></div>`);renderProp();
   await readAloud("C'est l'heure de voter une nouvelle loi pour Petitbourg ! Écrivez LOI suivi de votre idée. Par exemple : loi, tout le monde doit dire bonjour !");
-  const end=Date.now()+50000;
+  const end=Date.now()+35000;
   while(Date.now()<end){const t=$("evtime");if(t)t.textContent="⏱️ "+Math.ceil((end-Date.now())/1000)+" s";
     if(PROP.read<PROP.list.length){const p=PROP.list[PROP.read++];renderProp();await readAloud(p.nick+" propose : "+p.t)}else await sleep(400)}
   const L=PROP.list;PROP=null;
   if(!L.length){await readAloud(LAW?"Aucune proposition… la loi actuelle reste en vigueur !":"Aucune loi proposée cette fois… On réessaiera tout à l'heure !");evHide();EV=false;lastAct=Date.now();return}
   const opts=[...L].sort(()=>R()-.5).slice(0,3);let win;
   if(opts.length===1){win=opts[0];await readAloud("Une seule proposition… elle est adoptée !")}
-  else{const v=await runVote("🗳️ VOTEZ LA LOI !",opts.map(o=>o.t),30,"On vote ! Écrivez "+opts.map((_,i)=>i+1).join(", ")+" dans le chat !");win=opts[v.win-1]}
+  else{const v=await runVote("🗳️ VOTEZ LA LOI !",opts.map(o=>o.t),20,"On vote ! Écrivez "+opts.map((_,i)=>i+1).join(", ")+" dans le chat !");win=opts[v.win-1]}
   LAW=classifyLaw(win.t);REC.laws.push(win.t+" (par "+win.nick+")");
   $("law").textContent="📜 LOI : "+win.t;$("law").style.display="block";
   evShow("📜 LOI ADOPTÉE !",`<p class="big2">« ${esc(win.t)} »</p><p>proposée par ${esc(win.nick)}</p><p class="eff">${esc(LAW.desc)}</p>`);confetti();await say("ok");
@@ -461,10 +471,11 @@ async function lawEvent(){EV=true;await waitIdle();PROP={list:[],read:0};
 const CLUES_G=["ses chaussures sont vertes","il sent le sapin brûlé","il cache un sac de cadeaux","il a des poils verts sur les mains","il ricane bizarrement","il refuse de chanter Jingle Bells"];
 const CLUES_I=["il porte un bonnet rouge","il sourit à tout le monde","il a apporté des biscuits","il fredonne Jingle Bells","il a un pull de Noël"];
 const FAKE=["papy_noel","lutin_sympa","jean_neige","marie.flocon","bob_renne","gerard_sapin"];
-async function grinchEvent(){EV=true;await waitIdle();
+async function grinchEvent(){EV=true;evSince=Date.now();try{await grinchInner()}catch(e){console.log("grinch",e);VOTE=null}finally{evHide();EV=false;lastAct=Date.now()}}
+async function grinchInner(){await waitIdle();
   const isG=R()<.55,name=pick(FAKE)+"_"+Math.floor(R()*90+10),clue=isG?(R()<.75?pick(CLUES_G):pick(CLUES_I)):(R()<.75?pick(CLUES_I):pick(CLUES_G));
   await readAloud("Attention ! Un voyageur suspect arrive à la douane… "+name.replace(/[._]/g," ")+". Indice : "+clue+". Est-ce le Grinch déguisé ?");
-  const v=await runVote("🕵️ SUSPECT : @"+esc(name)+"<br><span style='font-size:3.4vw;color:#7dff9a'>🔎 "+esc(clue)+"</span>",["Le laisser passer ✅","Fouiller la voiture 🔍"],25,"Écrivez 1 pour le laisser passer, 2 pour fouiller sa voiture !");
+  const v=await runVote("🕵️ SUSPECT : @"+esc(name)+"<br><span style='font-size:3.4vw;color:#7dff9a'>🔎 "+esc(clue)+"</span>",["Le laisser passer ✅","Fouiller la voiture 🔍"],18,"Écrivez 1 pour le laisser passer, 2 pour fouiller sa voiture !");
   const fouille=v.total>0&&v.win===2;
   if(fouille&&isG){REC.grinch.caught++;evShow("🎉 C'ÉTAIT LE GRINCH !","<p class='big'>😈💚</p><p>Bravo Petitbourg, le village est sauvé !</p>");confetti();await say("no");await readAloud("C'était bien le Grinch ! Bravo à tous, le village est sauvé !")}
   else if(fouille){REC.grinch.innocents++;evShow("😅 OUPS…","<p class='big'>🧳</p><p>C'était juste un touriste !</p>");await readAloud("Oups… c'était juste un touriste. Désolée monsieur, bon séjour à Petitbourg !")}
@@ -480,7 +491,9 @@ setInterval(()=>{if(!demo)return;if(VOTE&&R()<.6)VOTE.t["bot"+Math.floor(R()*999
 // réponses à TOUS les autres commentaires (personne déjà passée ou déjà dans la file)
 setInterval(async()=>{if(EV||busy||sideBusy||idleBusy||!side.length||$("setup").style.display!=="none")return;
   if(queue.length&&turn==="car")return;
-  sideBusy=true;busy=true;const c=side.shift(),nick=c.nick||speakName(c.user),txt=c.motif.replace(/[«»"]/g,""),low=txt.toLowerCase().trim(),short=side.length>4;
+  sideBusy=true;busy=true;busySince=Date.now();try{await sideInner()}catch(e){console.log("side",e)}finally{lastAct=Date.now();turn="car";busy=false;sideBusy=false}},300);
+async function sideInner(){
+  const c=side.shift(),nick=c.nick||speakName(c.user),txt=c.motif.replace(/[«»"]/g,""),low=txt.toLowerCase().trim(),short=side.length>4;
   lastAct=Date.now();
   if(BAD.test(txt))await readAloud(nick+", ce message est censuré par la mairie !");
   else if(LAST[c.id]===low)await readAloud(pick([nick+", tu l'as déjà dit, c'est bien noté !",nick+", message reçu deux fois, le maire a compris !"]));
@@ -488,7 +501,7 @@ setInterval(async()=>{if(EV||busy||sideBusy||idleBusy||!side.length||$("setup").
   else if(isQ(txt)){REC.questions++;const pa=askAI(txt,nick);if(!short)await readAloud(nick+" demande : "+txt);await readAloud((await pa)||((short?nick+", ":"")+answer(txt)))}
   else{const pr=short?Promise.resolve(""):reactAI(txt,nick);await readAloud(nick+" dit : "+txt);const r=await pr;
     if(r)await readAloud(r);else if(!short)await readAloud(ST[c.id]==="ok"?pick(["Merci "+nick+" ! Tu es déjà habitant de Petitbourg.","Bien noté "+nick+", le maire te salue !","Merci "+nick+", ça fait plaisir !"]):pick(["Patience "+nick+", ta voiture arrive bientôt à la douane !",nick+", ta voiture est dans la file, ça arrive !"]))}
-  LAST[c.id]=low;lastAct=Date.now();turn="car";busy=false;sideBusy=false},300);
+  LAST[c.id]=low}
 setInterval(()=>{$("idle").style.opacity=(!queue.length&&!busy)?1:0},300);
 setInterval(()=>{if(demo&&queue.length<3)add(pick(DEMO_N)+"_"+Math.floor(R()*90+10),pick(DEMO_M),null,false)},3500);
 
