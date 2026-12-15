@@ -38,6 +38,7 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 #stamp small{display:block;font-size:2.2vw;font-family:system-ui;font-weight:800}
 #verdict{position:absolute;left:0;right:0;top:36vh;text-align:center;z-index:8;font-size:13vw;letter-spacing:1px;opacity:0;transform:scale(.3);transition:transform .35s cubic-bezier(.2,1.8,.4,1),opacity .2s;-webkit-text-stroke:2px #000;text-shadow:0 6px 0 #000,0 0 24px rgba(0,0,0,.6);pointer-events:none}
 #idle{position:absolute;left:6vw;right:6vw;top:15vh;z-index:6;text-align:center;background:#0d0d22d9;border:3px solid var(--gold);border-radius:16px;padding:2vh 3vw;font-size:5.4vw;color:var(--gold);transition:opacity .4s}
+#conn{margin-top:1vh;font:800 3vw/1.3 system-ui;color:#fff;background:#c8102e;border-radius:10px;padding:.6vh 2vw;display:none}
 #idle small{color:#fff;font-size:3.8vw;font-family:system-ui;font-weight:800}
 #law{position:absolute;top:10.6vh;left:4vw;right:4vw;z-index:7;display:none;text-align:center;font:900 2.7vw system-ui;background:#ffd54a;color:#16161d;border:2px solid #16161d;border-radius:99px;padding:.3vh 2vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ev{position:absolute;left:4vw;right:4vw;top:13vh;z-index:12;background:#0d0d22f2;border:3px solid #ffd54a;border-radius:18px;padding:1.6vh 4vw;text-align:center;transform:scale(.4);opacity:0;transition:.35s cubic-bezier(.2,1.5,.4,1);pointer-events:none}
@@ -159,7 +160,7 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
 <div id="law"></div>
 <div id="ev"></div>
 <div id="recap"><h2>🏁 Récap du live</h2><pre id="rtext"></pre><button id="rcopy">📋 Copier le récap (pour Claude)</button><button id="rread" class="alt">🔊 La secrétaire lit le récap</button><button id="rclose" class="alt">↩️ Retour</button></div>
-<div id="idle">🚦 La douane est ouverte !<br><small>Écris un commentaire pour<br>faire entrer ta voiture 👇</small></div>
+<div id="idle">🚦 La douane est ouverte !<br><small>Écris un commentaire pour<br>faire entrer ta voiture 👇</small><div id="conn"></div></div>
 <div id="wait"><b>🚗 FILE D'ATTENTE</b><div id="wlist"></div></div>
 <div id="cta">💬 COMMENTE<br>pour entrer à Petitbourg !</div>
 
@@ -505,7 +506,10 @@ async function sideInner(){
 setInterval(()=>{$("idle").style.opacity=(!queue.length&&!busy)?1:0},300);
 setInterval(()=>{if(demo&&queue.length<3)add(pick(DEMO_N)+"_"+Math.floor(R()*90+10),pick(DEMO_M),null,false)},3500);
 
-function status(t){$("status").textContent=t}
+let CONN={ok:false,msg:"",n:0};
+function status(t){$("status").textContent=t;
+  const c=$("conn");if(!c)return;if(demo){c.style.display="none";return}
+  if(/🟢/.test(t)){CONN.ok=true;c.style.display="none"}else{CONN.ok=false;c.style.display="block";c.textContent="⚠️ Chat non reçu : "+t.replace(/^[^ ]+ /,"")+(CONN.msg?" – "+CONN.msg:"")}}
 let NMSG=0,NCOM=0;function dbg(t){const d=$("dbg");if(d)d.textContent=t}
 function scan(o,out,d){
   if(!o||typeof o!=="object"||d>8)return;
@@ -531,7 +535,7 @@ function connect(){
     dbg("messages reçus : "+NMSG+" · commentaires lus : "+NCOM+"\ndernier : "+types.slice(0,120)+(out.length?"":"\n"+JSON.stringify(j).slice(0,160)));
     out.forEach(([n,m,av,kind,nk])=>{if(kind==="gift"){lastReal=Date.now();const q=queue.find(x=>x.id===String(n).toLowerCase());if(q&&queue.indexOf(q)>1){queue.splice(queue.indexOf(q),1);queue.splice(1,0,q);layout();say("g")}else add(n,m,av,true,nk)}else add(n,m,av,true,nk)})};
   ws.onclose=e=>{const W={4404:"tu n'es pas (encore) en LIVE sur ce compte",4401:"clé ou pseudo refusé (vérifie la clé Euler)",4429:"trop de connexions, attends 1 minute",4005:"le live est terminé",4500:"TikTok a coupé la connexion",4556:"TikTok ne répond pas",4557:"live introuvable",1011:"erreur du serveur Euler",1006:"connexion bloquée (réseau ou clé)"};
-    status("🔴 coupé ("+(e.code||"")+")");dbg("❌ code "+e.code+" : "+(W[e.code]||"raison inconnue")+(e.reason?" – "+e.reason:"")+"\nnouvel essai dans 5 s…");if(!demo)setTimeout(connect,5000)};
+    CONN.msg=(W[e.code]||"");status("🔴 coupé ("+(e.code||"")+")");dbg("❌ code "+e.code+" : "+(W[e.code]||"raison inconnue")+(e.reason?" – "+e.reason:"")+"\nnouvel essai dans 5 s…");if(!demo)setTimeout(connect,5000)};
   ws.onerror=()=>status("🔴 erreur de connexion");
 }
 function start(isDemo){
