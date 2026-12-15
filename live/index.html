@@ -153,8 +153,8 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
   <h2>🏡 Douane de Petitbourg</h2>
   <p>Réglage à faire une seule fois. La clé reste sur ce téléphone.</p>
   <label>Pseudo TikTok (sans @)<input id="iuser" value="petitbourg.village" autocapitalize="off" autocorrect="off"></label>
-  <label>Adresse de l'IA (facultatif)<input id="iia" placeholder="https://petitbourg-ia….workers.dev" autocapitalize="off" autocorrect="off"></label>
-  <label>Clé Euler Stream<input id="ikey" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
+  <label>Clé Gemini pour l'IA (facultatif)<input id="igem" type="password" placeholder="colle ta clé AIza…" autocapitalize="off" autocorrect="off"></label>
+  <label>Clé Euler Stream<input id="ikey" type="password" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
   <label style="display:flex;gap:2vw;align-items:center"><input id="iread" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> La secrétaire lit les commentaires à voix haute</label>
   <label style="display:flex;gap:2vw;align-items:center"><input id="idbg" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> Afficher le diagnostic de connexion (pour les tests)</label>
   <button id="btest" class="alt">🔊 Tester la voix du maire</button>
@@ -225,12 +225,35 @@ const FAQ=[[/combien/i,"__COUNT__"],[/qui es[- ]?tu|t.es qui|tu es qui|c.est qui
  [/anniv/i,"Joyeux anniversaire ! Tout Petitbourg te souhaite une super journée !"]];
 const isQ=t=>/\?|^\s*(qui|quoi|comment|pourquoi|quand|o[uù]|combien|est[- ]ce|c.est quoi|tu |vous )/i.test(t);
 const isHi=t=>/^\s*(salut|bonjour|bonsoir|coucou|hello|hey|yo|wesh|cc|slt)\b[\s!.]*\S{0,12}$/i.test(t);
-// IA (Cloudflare Workers AI) : réponses libres, sinon réponses de secours ci-dessous
-const IA_DEFAULT="";let IA_OK=null;
-async function askAI(q,nick){const url=store.get("pb_ia")||IA_DEFAULT;if(!url)return "";
-  try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),7000);
-    const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q,name:nick,habitants:accepted}),signal:c.signal});clearTimeout(tm);
-    const j=await r.json();const a=String(j.a||"").trim();IA_OK=!!a;if(a&&!BAD.test(a))return a}catch(e){IA_OK=false}return ""}
+// IA Gemini (Google AI Studio, clé gratuite gardée sur ce téléphone). Sinon : réponses prévues.
+const SYS_IA=`Tu es la secrétaire de la mairie de Petitbourg, un petit village de dessin animé en 3D sur TikTok (compte @petitbourg.village).
+Tu réponds en direct, à voix haute, aux spectateurs du live « La douane de Petitbourg ».
+Faits sur Petitbourg :
+- Chaque abonné devient un habitant du village. Le commentaire le plus liké sous une vidéo devient la loi du village.
+- Le maire porte un chapeau haut-de-forme, une moustache et un costume marron. Il tamponne les passeports à la douane.
+- Dans le live, on écrit un commentaire : sa voiture arrive à la douane, la secrétaire lit le message et le maire accepte ou refuse.
+- C'est Noël : grand sapin, neige, le Père Noël est arrivé et danse avec les basketteurs (Tao n°23, Adam n°5, Noa, Lucas) dans la salle de basket.
+- Le village a une salle de concert : les abonnés écrivent les paroles et le village chante leur chanson.
+- Les constructions de maisons sont en pause pendant Noël. Un nouvel épisode sort chaque jour vers midi.
+Règles de réponse :
+- Réponds en français, en tutoyant, en 1 ou 2 phrases courtes (maximum 30 mots), ton joyeux et drôle, adapté à tous les âges.
+- Commence si possible par le prénom de la personne.
+- Pas d'emoji, pas de lien, pas de liste, pas de markdown.
+- N'invente pas de promesses, de dates ou de cadeaux réels. Si tu ne sais pas, réponds avec humour en restant dans l'univers de Petitbourg.
+- Sujets sensibles (politique, religion, santé, argent, sexe, violence, données personnelles) : refuse gentiment en une phrase et ramène la conversation sur Petitbourg.
+- Ne te moque jamais de quelqu'un et ne répète jamais d'insulte.`;
+const GEM_MODELS=["gemini-flash-lite-latest","gemini-flash-latest","gemini-2.5-flash-lite","gemini-2.5-flash"];let IA_OK=null,iaLast=0;
+function tidyIA(t){return String(t||"").replace(/[*_#`>\[\]]/g,"").replace(/https?:\/\/\S+/g,"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").replace(/\s+/g," ").trim().slice(0,240)}
+async function askAI(q,nick){const key=store.get("pb_gem");if(!key)return "";
+  if(Date.now()-iaLast<12000)return ""; iaLast=Date.now(); // quota gratuit : ~5 questions/minute max
+  const body={systemInstruction:{parts:[{text:SYS_IA+"\nContexte du live : "+accepted+" nouveaux habitants acceptés aujourd'hui."}]},
+    contents:[{role:"user",parts:[{text:nick+" écrit dans le chat : « "+q+" »"}]}],generationConfig:{maxOutputTokens:120,temperature:.7}};
+  for(const m of GEM_MODELS){try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),7000);
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:c.signal});clearTimeout(tm);
+    if(r.status===404)continue; const j=await r.json(); const a=tidyIA(j?.candidates?.[0]?.content?.parts?.map(x=>x.text||"").join(" "));
+    IA_OK=!!a; dbgIA(a?("🤖 IA ok ("+m+")"):("🤖 IA : "+(j?.error?.status||r.status))); if(a&&!BAD.test(a))return a; return ""}catch(e){IA_OK=false;dbgIA("🤖 IA injoignable")}}
+  return ""}
+function dbgIA(t){const d=$("dbg");if(d&&d.style.display==="block")d.textContent=(d.textContent.split("\n🤖")[0])+"\n"+t}
 function answer(t){for(const[r,a]of FAQ)if(r.test(t))return a==="__COUNT__"?("Aujourd'hui, "+accepted+" nouveaux habitants sont déjà entrés à Petitbourg !"):a;return "Excellente question ! Je la note pour le conseil municipal de Petitbourg."}
 const IDLE=[
  "Bonsoir à tous ! Ici la secrétaire de la mairie. La douane de Petitbourg est ouverte !",
@@ -369,12 +392,12 @@ function connect(){
   ws.onerror=()=>status("🔴 erreur de connexion");
 }
 function start(isDemo){
-  demo=isDemo; store.set("pb_user",$("iuser").value.trim()); store.set("pb_key",$("ikey").value.trim()); store.set("pb_ia",$("iia").value.trim());
+  demo=isDemo; store.set("pb_user",$("iuser").value.trim()); store.set("pb_key",$("ikey").value.trim()); store.set("pb_gem",$("igem").value.trim());
   $("setup").style.display="none"; unlockAudio(); const mu=$("music"); mu.volume=.3; mu.onended=nextTrack;nextTrack();
   if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});
   if(isDemo)status("🎮 mode démo");else{accepted=0;store.set(DAY,0);$("cnum").textContent=0;if($("idbg").checked)$("dbg").style.display="block";connect()} layout();
 }
-$("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key"); $("iia").value=store.get("pb_ia");
+$("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key"); $("igem").value=store.get("pb_gem");
 $("btest").onclick=async()=>{unlockAudio();await loadVoices();say("ok");await sleep(2600);await readAloud("Petitbourg village dit : bonjour tout le monde !")};
 $("bstart").onclick=()=>start(false); $("bdemo").onclick=()=>start(true);
 let taps=0,tt=0;$("hide").onclick=()=>{taps=(Date.now()-tt<700)?taps+1:1;tt=Date.now();if(taps>=3){$("setup").style.display="flex";demo=true;try{ws&&ws.close()}catch(e){}}};
