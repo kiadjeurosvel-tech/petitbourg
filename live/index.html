@@ -157,6 +157,8 @@ html,body{height:100%;overflow:hidden;background:#140a3a;font-family:"Arial Blac
   <label>Clé Euler Stream<input id="ikey" type="password" placeholder="colle ta clé ici" autocapitalize="off" autocorrect="off"></label>
   <label style="display:flex;gap:2vw;align-items:center"><input id="iread" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> La secrétaire lit les commentaires à voix haute</label>
   <label style="display:flex;gap:2vw;align-items:center"><input id="idbg" type="checkbox" checked style="width:6vw;height:6vw;margin:0"> Afficher le diagnostic de connexion (pour les tests)</label>
+  <button id="btia" class="alt">🤖 Tester l'IA</button>
+  <p id="iastat">IA : colle ta clé Gemini puis appuie sur « Tester l'IA ».</p>
   <button id="btest" class="alt">🔊 Tester la voix du maire</button>
   <p id="vstat">Voix du maire : appuie sur « Tester » pour vérifier le son.</p>
   <button id="bstart">▶ Démarrer (chat en direct)</button>
@@ -253,7 +255,8 @@ async function askAI(q,nick){const key=store.get("pb_gem");if(!key)return "";
     if(r.status===404)continue; const j=await r.json(); const a=tidyIA(j?.candidates?.[0]?.content?.parts?.map(x=>x.text||"").join(" "));
     IA_OK=!!a; dbgIA(a?("🤖 IA ok ("+m+")"):("🤖 IA : "+(j?.error?.status||r.status))); if(a&&!BAD.test(a))return a; return ""}catch(e){IA_OK=false;dbgIA("🤖 IA injoignable")}}
   return ""}
-function dbgIA(t){const d=$("dbg");if(d&&d.style.display==="block")d.textContent=(d.textContent.split("\n🤖")[0])+"\n"+t}
+let IA_LASTERR="";
+function dbgIA(t){IA_LASTERR=t;const d=$("dbg");if(d&&d.style.display==="block")d.textContent=(d.textContent.split("\n🤖")[0])+"\n"+t}
 function answer(t){for(const[r,a]of FAQ)if(r.test(t))return a==="__COUNT__"?("Aujourd'hui, "+accepted+" nouveaux habitants sont déjà entrés à Petitbourg !"):a;return "Excellente question ! Je la note pour le conseil municipal de Petitbourg."}
 const IDLE=[
  "Bonsoir à tous ! Ici la secrétaire de la mairie. La douane de Petitbourg est ouverte !",
@@ -399,6 +402,12 @@ function start(isDemo){
 }
 $("iuser").value=store.get("pb_user")||"petitbourg.village"; $("ikey").value=store.get("pb_key"); $("igem").value=store.get("pb_gem");
 $("btest").onclick=async()=>{unlockAudio();await loadVoices();say("ok");await sleep(2600);await readAloud("Petitbourg village dit : bonjour tout le monde !")};
+$("btia").onclick=async()=>{const k=$("igem").value.trim();store.set("pb_gem",k);const st=$("iastat");
+  if(!k){st.textContent="❌ Aucune clé collée.";return}
+  st.textContent="⏳ Question envoyée à l'IA…";iaLast=0;IA_LASTERR="";
+  const a=await askAI("Qui es-tu et c'est quoi Petitbourg ?","Holy");
+  if(a){st.textContent="✅ L'IA fonctionne ! Réponse : « "+a+" »";unlockAudio();readAloud(a)}
+  else{const e=IA_LASTERR||"";st.textContent="❌ Pas de réponse. "+(/400|INVALID|API_KEY/i.test(e)?"Clé refusée : vérifie qu'elle est bien collée (elle commence par AIza).":/429|RESOURCE|QUOTA/i.test(e)?"Quota dépassé ou compte sans accès gratuit pour l'instant.":/403|PERMISSION/i.test(e)?"Accès refusé pour cette clé.":/injoignable/i.test(e)?"Connexion à Google impossible (réseau).":"Détail : "+e)+" Le jeu utilisera les réponses prévues."}};
 $("bstart").onclick=()=>start(false); $("bdemo").onclick=()=>start(true);
 let taps=0,tt=0;$("hide").onclick=()=>{taps=(Date.now()-tt<700)?taps+1:1;tt=Date.now();if(taps>=3){$("setup").style.display="flex";demo=true;try{ws&&ws.close()}catch(e){}}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{})});
